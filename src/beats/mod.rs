@@ -48,7 +48,7 @@ mod tests {
     /// A band at `times`: a kick or a snare, a hat between, and a chord held from beat to beat.
     fn band(times: &[f64], seconds: f64) -> Audio {
         let sr = f64::from(SR);
-        let mut rng = intone_testkit::XorShift64::new(3);
+        let mut rng = notebend_testkit::XorShift64::new(3);
         let mut out = vec![0.0f64; (seconds * sr) as usize];
         let mut hit = |at: f64, long: f64, level: f64, pitch: Option<f64>| {
             for (k, v) in out.iter_mut().skip((at * sr) as usize).take((long * 6.0 * sr) as usize).enumerate() {
@@ -105,7 +105,7 @@ mod tests {
     #[test]
     fn what_repeats_nowhere_has_no_beat() {
         // Hits at uneven times, a held chord, silence and next to nothing at all.
-        let mut rng = intone_testkit::XorShift64::new(11);
+        let mut rng = notebend_testkit::XorShift64::new(11);
         let mut uneven = vec![0.2];
         while uneven[uneven.len() - 1] < 23.0 {
             uneven.push(uneven[uneven.len() - 1] + rng.uniform(0.12, 1.1));

@@ -49,7 +49,7 @@ pub(crate) fn cosine_ramp(x: &[f64]) -> Vec<f64> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use intone_testkit::XorShift64;
+    use notebend_testkit::XorShift64;
 
     #[test]
     fn hann_tables_rise_from_zero_to_one_and_back() {

@@ -4,7 +4,7 @@
 use super::score::Note;
 use crate::run;
 use clap::ValueEnum;
-use intone_testkit::{fsx, sha256_hex};
+use notebend_testkit::{fsx, sha256_hex};
 use serde::Serialize;
 use std::fmt::Write;
 use std::path::{Path, PathBuf};

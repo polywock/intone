@@ -1,5 +1,5 @@
 // What's the package's own and not the command line's, which tests/cli.rs and the others hold it to with
-// INTONE_CANDIDATE_BIN=bindings/node/intone.js: that a program in WebAssembly finds this machine's files, streams and exit codes.
+// NOTEBEND_CANDIDATE_BIN=bindings/node/notebend.js: that a program in WebAssembly finds this machine's files, streams and exit codes.
 import assert from 'node:assert/strict';
 import {spawn, spawnSync} from 'node:child_process';
 import {copyFileSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, symlinkSync} from 'node:fs';
@@ -8,20 +8,20 @@ import {dirname, join, relative} from 'node:path';
 import {after, test} from 'node:test';
 import {fileURLToPath} from 'node:url';
 // By its name, as whoever installs it has it.
-import {beats, notes} from 'intone';
+import {beats, notes} from 'notebend';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const audio = join(here, '..', '..', 'testdata', 'audio');
-const work = realpathSync(mkdtempSync(join(tmpdir(), 'intone-npm-')));
+const work = realpathSync(mkdtempSync(join(tmpdir(), 'notebend-npm-')));
 after(() => rmSync(work, {recursive: true, force: true}));
 const folder = join(work, 'a singer', 'Zoë');
 mkdirSync(folder, {recursive: true});
 copyFileSync(join(audio, 'tone_a3_220hz.wav'), join(folder, 'tone.wav'));
 copyFileSync(join(audio, 'arabella.mp3'), join(folder, 'voice.mp3'));
 
-const command = [join(here, 'intone.js')];
-const env = {...process.env, INTONE_CACHE_DIR: join(work, 'cache')};
-const intone = (args, more = {}) => spawnSync(process.execPath, [...command, ...args], {cwd: folder, env, maxBuffer: 1e9, ...more});
+const command = [join(here, 'notebend.js')];
+const env = {...process.env, NOTEBEND_CACHE_DIR: join(work, 'cache')};
+const notebend = (args, more = {}) => spawnSync(process.execPath, [...command, ...args], {cwd: folder, env, maxBuffer: 1e9, ...more});
 const said = (ran) => {
 	assert.equal(ran.status, 0, String(ran.stderr));
 	return JSON.parse(ran.stdout);
@@ -29,46 +29,46 @@ const said = (ran) => {
 
 test('finds a file by its name, from a folder above, and by all of its path', () => {
 	const each = ['voice.mp3', './voice.mp3', join('..', 'Zoë', 'voice.mp3'), join(folder, 'voice.mp3'), relative(folder, join(audio, 'arabella.mp3'))];
-	const counts = each.map((file) => said(intone(['--json', 'notes', file])).n_notes);
+	const counts = each.map((file) => said(notebend(['--json', 'notes', file])).n_notes);
 	assert.ok(counts[0] > 5);
 	assert.deepEqual(new Set(counts).size, 1);
 	// Said back as a path this machine has.
-	const {source} = said(intone(['--json', 'notes', join(folder, 'voice.mp3')]));
+	const {source} = said(notebend(['--json', 'notes', join(folder, 'voice.mp3')]));
 	assert.ok(readFileSync(source).length > 1000);
 });
 
 test('takes .. after a link as the folder above where it leads', {skip: process.platform === 'win32'}, () => {
 	symlinkSync(folder, join(work, 'link'));
-	assert.equal(said(intone(['--json', 'notes', 'link/../Zoë/tone.wav'], {cwd: work})).n_notes > 0, true);
+	assert.equal(said(notebend(['--json', 'notes', 'link/../Zoë/tone.wav'], {cwd: work})).n_notes > 0, true);
 });
 
 test('renders beside the file, over what was there, and leaves nothing else', () => {
-	for (const pitch of ['3', '-2']) said(intone(['--json', 'render', 'tone.wav', '-o', 'out.wav', '--pitch', pitch]));
+	for (const pitch of ['3', '-2']) said(notebend(['--json', 'render', 'tone.wav', '-o', 'out.wav', '--pitch', pitch]));
 	assert.equal(readFileSync(join(folder, 'out.wav')).toString('latin1', 0, 4), 'RIFF');
 	assert.deepEqual(readdirSync(folder).sort(), ['out.wav', 'tone.wav', 'voice.mp3']);
-	const [note] = said(intone(['--json', 'notes', 'out.wav'])).notes.filter(({pitch_cents: cents}) => cents);
+	const [note] = said(notebend(['--json', 'notes', 'out.wav'])).notes.filter(({pitch_cents: cents}) => cents);
 	assert.ok(Math.abs(note.pitch_cents - 5500) < 5, `${note.pitch_cents}`);
 });
 
 test('keeps what it found, says so, and clears it', () => {
 	const cache = ['--cache-dir', 'kept', '--json'];
-	const detect = () => said(intone([...cache, 'detect', join(folder, 'tone.wav')], {cwd: work})).cache;
+	const detect = () => said(notebend([...cache, 'detect', join(folder, 'tone.wav')], {cwd: work})).cache;
 	assert.deepEqual([detect(), detect()], ['miss', 'hit']);
-	assert.equal(intone(['--cache-dir', 'kept', 'cache', 'clear'], {cwd: work}).status, 0);
+	assert.equal(notebend(['--cache-dir', 'kept', 'cache', 'clear'], {cwd: work}).status, 0);
 	assert.equal(detect(), 'miss');
 });
 
 test('gives the exit code and the reason of what goes wrong', () => {
-	const missing = intone(['--json', 'notes', 'nobody.wav']);
+	const missing = notebend(['--json', 'notes', 'nobody.wav']);
 	assert.equal(missing.status, 3);
 	assert.match(JSON.parse(missing.stderr).error.message, /nobody\.wav: No such file/);
-	assert.equal(intone(['render']).status, 2);
-	assert.equal(intone(['render', 'tone.wav', '-o', join('nowhere', 'out.wav')]).status, 1);
+	assert.equal(notebend(['render']).status, 2);
+	assert.equal(notebend(['render', 'tone.wav', '-o', join('nowhere', 'out.wav')]).status, 1);
 });
 
 test('tunes a stream as it comes, and as long', () => {
 	const samples = Float32Array.from({length: 48000}, (_, at) => 0.4 * Math.sin((2 * Math.PI * 225 * at) / 48000));
-	const ran = intone(['stream', '--rate', '48000', '--channels', 'mono'], {input: Buffer.from(samples.buffer)});
+	const ran = notebend(['stream', '--rate', '48000', '--channels', 'mono'], {input: Buffer.from(samples.buffer)});
 	assert.equal(ran.status, 0, String(ran.stderr));
 	assert.equal(ran.stdout.length, samples.byteLength);
 	assert.ok(new Float32Array(ran.stdout.buffer.slice(ran.stdout.byteOffset, ran.stdout.byteOffset + ran.stdout.length)).some((sample) => Math.abs(sample) > 0.2));

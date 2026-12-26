@@ -21,9 +21,9 @@
 //! on the same binary, as recorded in `reference.json`.
 //!
 //! ```text
-//! intone-eval golden                                   # the frozen reference, run now
-//! intone-eval golden --bin <reference-binary>          # another reference, run now
-//! intone-eval golden --reference corpus/reference      # a recorded reference run
+//! notebend-eval golden                                   # the frozen reference, run now
+//! notebend-eval golden --bin <reference-binary>          # another reference, run now
+//! notebend-eval golden --reference corpus/reference      # a recorded reference run
 //! ```
 
 mod comparing;
@@ -36,7 +36,7 @@ pub use recording::record;
 use crate::audio_cmp::Measured;
 use crate::intent::IntentScore;
 use crate::run::{Case, InputNull, Outcome, RenderOutcome};
-use intone_testkit::fsx;
+use notebend_testkit::fsx;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
@@ -57,7 +57,7 @@ const TESTDATA: &str = "{testdata}";
 /// The committed golden data: `testdata/golden/`.
 #[must_use]
 pub fn default_dir() -> PathBuf {
-    intone_testkit::testdata().join("golden")
+    notebend_testkit::testdata().join("golden")
 }
 
 /// The default reference build: `<workspace>/.reference/intone-v1`.
@@ -66,7 +66,7 @@ pub fn default_dir() -> PathBuf {
 /// When `testdata/` has no parent directory.
 #[must_use]
 pub fn default_reference() -> PathBuf {
-    intone_testkit::testdata().parent().expect("testdata lives in the workspace").join(".reference/intone-v1")
+    notebend_testkit::testdata().parent().expect("testdata lives in the workspace").join(".reference/intone-v1")
 }
 
 /// One render of the reference, as recorded.
@@ -143,7 +143,7 @@ pub(crate) struct GoldenInput {
 
 /// `c` with its [`TESTDATA`] paths spelled out, ready to render.
 fn resolved(c: &Case) -> Case {
-    let td = intone_testkit::testdata();
+    let td = notebend_testkit::testdata();
     let args = c
         .args
         .iter()

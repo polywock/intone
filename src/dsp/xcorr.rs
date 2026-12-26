@@ -45,7 +45,7 @@ impl CrossCorrelation {
 mod tests {
     use super::*;
     use crate::dsp::test_curves::curve;
-    use intone_testkit::XorShift64;
+    use notebend_testkit::XorShift64;
     use std::f64::consts::TAU;
 
     /// The sizes the tests cover: 4 to 4096.

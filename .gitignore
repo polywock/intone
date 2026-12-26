@@ -2,7 +2,7 @@
 /target
 **/*.rs.bk
 
-# Cargo.lock is kept: intone is a binary/application crate.
+# Cargo.lock is kept: notebend is a binary/application crate.
 
 # macOS
 .DS_Store
@@ -39,7 +39,7 @@ corpus/reports/
 /testdata/audio/local/
 
 # The npm package's build, and copies of it packed to try
-/bindings/node/intone.wasm
+/bindings/node/notebend.wasm
 /bindings/node/LICENSE
 /bindings/node/THIRD-PARTY-NOTICES
 *.tgz

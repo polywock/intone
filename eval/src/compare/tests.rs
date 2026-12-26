@@ -1,5 +1,5 @@
 use super::*;
-use intone_testkit::{ScratchDir, sha256_hex};
+use notebend_testkit::{ScratchDir, sha256_hex};
 
 fn th() -> Thresholds {
     Thresholds::committed().unwrap()
@@ -85,7 +85,8 @@ fn voice(cents: impl Fn(f64) -> f64) -> Audio {
     let data = (0..8000)
         .map(|i| {
             let x = (0.3 * f64::sin(phase)) as f32;
-            phase += std::f64::consts::TAU * intone_testkit::yin::cents_to_hz(cents(f64::from(i) / 16000.0)) / 16000.0;
+            phase +=
+                std::f64::consts::TAU * notebend_testkit::yin::cents_to_hz(cents(f64::from(i) / 16000.0)) / 16000.0;
             x
         })
         .collect();

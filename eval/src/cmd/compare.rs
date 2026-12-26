@@ -1,9 +1,9 @@
-//! `intone-eval compare`.
+//! `notebend-eval compare`.
 
 use crate::cli::CompareArgs;
 use crate::thresholds::Thresholds;
 use crate::{compare, noise_floor, report, run};
-use intone_testkit::fsx;
+use notebend_testkit::fsx;
 use std::process::ExitCode;
 use std::time::Instant;
 

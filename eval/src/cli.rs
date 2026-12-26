@@ -1,11 +1,11 @@
-//! The `intone-eval` command line: its arguments, and the dispatch to the commands ([`crate::cmd`]).
+//! The `notebend-eval` command line: its arguments, and the dispatch to the commands ([`crate::cmd`]).
 
 use crate::{cmd, golden, noise_floor, run, thresholds, workspace};
 use clap::{Args, Parser, Subcommand, ValueEnum};
 use std::path::PathBuf;
 use std::process::ExitCode;
 
-/// Evaluation harness for Intone builds.
+/// Evaluation harness for Notebend builds.
 #[derive(Parser)]
 #[command(version, about)]
 struct Cli {
@@ -239,7 +239,7 @@ pub(crate) enum TempoSet {
     Holdout,
 }
 
-impl From<TempoSet> for intone_testkit::tempo_truth::Set {
+impl From<TempoSet> for notebend_testkit::tempo_truth::Set {
     fn from(set: TempoSet) -> Self {
         match set {
             TempoSet::Dev => Self::Dev,
@@ -382,7 +382,7 @@ pub(crate) fn main() -> ExitCode {
         Cmd::OnsetTruth(args) => cmd::onset_truth::run(args),
     };
     result.unwrap_or_else(|e| {
-        eprintln!("intone-eval: {e}");
+        eprintln!("notebend-eval: {e}");
         ExitCode::from(2)
     })
 }
@@ -393,7 +393,7 @@ mod tests {
 
     /// The shifts `tempo-consistency` is given by `extra` arguments, or how parsing them fails.
     fn shifts(extra: &[&str]) -> Result<Vec<f64>, String> {
-        let base = ["intone-eval", "tempo-consistency", "--bin", "b", "--reference", "r", "--out", "o"];
+        let base = ["notebend-eval", "tempo-consistency", "--bin", "b", "--reference", "r", "--out", "o"];
         match Cli::try_parse_from(base.iter().chain(extra)) {
             Ok(Cli { cmd: Cmd::TempoConsistency(args) }) => Ok(args.shifts),
             Ok(_) => Err("another command".into()),
@@ -414,7 +414,7 @@ mod tests {
     #[test]
     fn notes_consistency_lengths_default_to_six_off_every_grid() {
         let parse = |extra: &[&str]| {
-            let base = ["intone-eval", "notes-consistency", "--bin", "b", "--reference", "r", "--out", "o"];
+            let base = ["notebend-eval", "notes-consistency", "--bin", "b", "--reference", "r", "--out", "o"];
             match Cli::try_parse_from(base.iter().chain(extra)) {
                 Ok(Cli { cmd: Cmd::NotesConsistency(a) }) => Ok((a.shifts, a.noise_leads, a.trims)),
                 Ok(_) => Err("another command".to_string()),

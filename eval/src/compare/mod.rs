@@ -21,9 +21,9 @@ use crate::run::{self, InputKind, InputRun, Layout, MatrixCase, NullTest, RunRec
 use crate::stats::Summary;
 use crate::thresholds::{Op, Thresholds};
 use crate::truth::{self, TruthScore, TruthSummary};
-use intone_testkit::fsx;
-use intone_testkit::synth::GroundTruth;
-use intone_testkit::wav::{self, Audio};
+use notebend_testkit::fsx;
+use notebend_testkit::synth::GroundTruth;
+use notebend_testkit::wav::{self, Audio};
 use serde::Serialize;
 use std::collections::BTreeMap;
 use std::path::Path;

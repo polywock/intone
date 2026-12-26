@@ -5,7 +5,7 @@ use crate::render::control::build_elements;
 use crate::render::model::prepare;
 use crate::render::point_curve::PointCurve;
 use crate::render::settings::{Edits, MacroSettings, NoteEdit};
-use intone_testkit::XorShift64;
+use notebend_testkit::XorShift64;
 
 #[test]
 fn a_read_rate_beyond_a_block_a_frame_renders_every_block_it_passes() {

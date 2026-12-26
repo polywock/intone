@@ -43,7 +43,7 @@ pub(crate) fn autocorrelation(frame: &[f64], size: usize) -> Vec<f64> {
 mod tests {
     use super::*;
     use crate::dsp::test_curves::curve;
-    use intone_testkit::{XorShift64, assert_f64_eq};
+    use notebend_testkit::{XorShift64, assert_f64_eq};
     use std::f64::consts::TAU;
 
     /// The linear autocorrelation of `x` (cut to `n` samples) at `lag`, summed directly.

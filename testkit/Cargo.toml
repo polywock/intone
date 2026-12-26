@@ -1,13 +1,13 @@
 [package]
-name = "intone-testkit"
+name = "notebend-testkit"
 version = "0.1.0"
 edition = "2024"
-description = "Test helpers shared by Intone's unit and integration tests and the evaluation harness: the case manifest, generators, WAVE, FFT, synthetic singing, YIN"
+description = "Test helpers shared by Notebend's unit and integration tests and the evaluation harness: the case manifest, generators, WAVE, FFT, synthetic singing, YIN"
 publish = false
 
 [dependencies]
 serde = { version = "1.0.229", features = ["derive"] }
-# Same features as intone: JSON key order and exact float round-trips.
+# Same features as notebend: JSON key order and exact float round-trips.
 serde_json = { version = "1.0.154", features = ["preserve_order", "float_roundtrip"] }
 sha2 = "0.11.1"
 

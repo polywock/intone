@@ -1,15 +1,15 @@
 //! The build against the frozen reference on the test inputs, through the golden data in
 //! `testdata/golden/`.
 //!
-//! Runs `intone-eval compare`'s code (`intone_eval::golden`), with its commands, thresholds
+//! Runs `notebend-eval compare`'s code (`notebend_eval::golden`), with its commands, thresholds
 //! (`eval/thresholds.toml`) and noise-floor verdict. A build `compare` accepts passes here on every
-//! platform. `INTONE_CANDIDATE_BIN` replaces the binary under test.
+//! platform. `NOTEBEND_CANDIDATE_BIN` replaces the binary under test.
 //!
 //! By default the inputs of `cases.json` and its fast clips; `--include-ignored` adds the other
 //! clips.
 
-use intone_eval::{NoiseFloor, golden};
-use intone_testkit::{ScratchDir, candidate_bin, cases};
+use notebend_eval::{NoiseFloor, golden};
+use notebend_testkit::{ScratchDir, candidate_bin, cases};
 use serde_json::Value;
 
 /// Compares the build with the golden data on `names`, and checks that every recorded render of
@@ -18,7 +18,7 @@ fn compare(tag: &str, names: &[&str]) {
     let dir = ScratchDir::new(tag);
     let only: Vec<String> = names.iter().map(|n| format!("cases.{n}")).collect();
     let opts = golden::Options { only: only.clone(), ..golden::Options::default() };
-    let v = golden::compare(&candidate_bin(env!("CARGO_BIN_EXE_intone")), &dir, &opts)
+    let v = golden::compare(&candidate_bin(env!("CARGO_BIN_EXE_notebend")), &dir, &opts)
         .unwrap_or_else(|e| panic!("golden: {e}"));
     eprintln!("{}", v.summary());
     assert!(v.pass, "{}\n(the full report: {})", v.summary(), v.report.display());
@@ -58,7 +58,7 @@ fn the_golden_data_covers_the_test_cases() {
     assert_eq!(
         g["binary_sha256"],
         nf.reference_sha256(),
-        "the golden data and the noise floor must come from one reference binary (after promoting one, measure its noise floor: intone-eval noise-floor)"
+        "the golden data and the noise floor must come from one reference binary (after promoting one, measure its noise floor: notebend-eval noise-floor)"
     );
     let m = cases::manifest();
     let inputs = g["inputs"].as_array().unwrap();
@@ -78,7 +78,7 @@ fn the_golden_data_covers_the_test_cases() {
         for c in cases::cases_of(&inp.name) {
             assert!(renders.contains_key(&format!("case.{}", c.case)), "{}: no golden render of {}", inp.name, c.case);
         }
-        for c in intone_eval::synth::MatrixCase::ALL {
+        for c in notebend_eval::synth::MatrixCase::ALL {
             assert!(renders.contains_key(c.name()), "{}: no golden render of the matrix case {c}", inp.name);
         }
     }

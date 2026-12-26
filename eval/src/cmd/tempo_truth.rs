@@ -1,4 +1,4 @@
-//! `intone-eval tempo-truth`: scores builds' tempo maps against a tempo-truth set, with the
+//! `notebend-eval tempo-truth`: scores builds' tempo maps against a tempo-truth set, with the
 //! measures of [`crate::tempo`]: at the level the beats are counted at, then at the notated level
 //! (as written). A failed run, or one that finds no tempo, scores zero.
 
@@ -9,8 +9,8 @@ use crate::tempo::{
     self, Alignment, BEAT_TOLERANCE_S, BPM_TOLERANCE, Build, Detected, FailedRun, Level, RIGHT_F, TEMPO_FACTORS,
     TempoMap, Timing, levels_text, opt_score, score, timing_text, write_failed_runs, yes_no,
 };
-use intone_testkit::fsx;
-use intone_testkit::tempo_truth::{self, Set, TempoScenario, TempoTruth};
+use notebend_testkit::fsx;
+use notebend_testkit::tempo_truth::{self, Set, TempoScenario, TempoTruth};
 use serde::Serialize;
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::Write;
@@ -491,7 +491,7 @@ fn scenario_row(name: &str, truth: &[f64], label: &str, r: &ScenarioRow) -> Stri
 #[cfg(test)]
 mod tests {
     use super::*;
-    use intone_testkit::tempo_truth::{Meter, TempoSection};
+    use notebend_testkit::tempo_truth::{Meter, TempoSection};
 
     /// A map with a quarter every `quarter_s` from `t0`, in `meter` from the first quarter.
     fn steady(t0: f64, quarter_s: f64, meter: Option<(u32, u32)>) -> TempoMap {

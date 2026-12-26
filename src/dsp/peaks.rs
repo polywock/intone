@@ -144,7 +144,7 @@ pub(crate) fn extrema(v: &[f64]) -> Vec<Extremum> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use intone_testkit::XorShift64;
+    use notebend_testkit::XorShift64;
     use std::f64::consts::TAU;
 
     #[test]

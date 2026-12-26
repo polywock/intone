@@ -37,9 +37,9 @@ const waiting = (call) => {
 };
 
 let compiled;
-/** Intone, started, and what it exports. It has the arguments and the variables it's given, and none otherwise. */
+/** Notebend, started, and what it exports. It has the arguments and the variables it's given, and none otherwise. */
 export const start = (args = [], env = {}) => {
-	const module = (compiled ??= new WebAssembly.Module(fs.readFileSync(new URL('./intone.wasm', import.meta.url))));
+	const module = (compiled ??= new WebAssembly.Module(fs.readFileSync(new URL('./notebend.wasm', import.meta.url))));
 	let memory;
 	// Looked at anew each time, as memory that grows is another buffer.
 	const view = () => new DataView(memory.buffer);

@@ -1,7 +1,7 @@
-//! The build's notes against hand-annotated singing, scored by `intone_eval::accuracy` on the
+//! The build's notes against hand-annotated singing, scored by `notebend_eval::accuracy` on the
 //! `voiced` reading (no sibilant head or tail, as annotators start a note where voicing starts),
-//! pooled over all notes. Development sets only: Molina et al. (ISMIR 2014, `$INTONE_MOLINA_DIR`)
-//! and the Children's Song Dataset's Korean songs (`$INTONE_CSD_DIR`).
+//! pooled over all notes. Development sets only: Molina et al. (ISMIR 2014, `$NOTEBEND_MOLINA_DIR`)
+//! and the Children's Song Dataset's Korean songs (`$NOTEBEND_CSD_DIR`).
 //!
 //! CSD English is never scored here: it is held out for one final judgment (`eval/REFERENCE.md`).
 //! The datasets are not in git; a missing one makes its test pass without checking.
@@ -11,11 +11,11 @@
 //! COnPOff, COnP and COn (F-measures at 50 ms), the merged, split and spurious shares, and the
 //! octave errors, next to `reference-v1`'s values. Margins: 0.01 F-measure, 1 point per share.
 //!
-//! `INTONE_CANDIDATE_BIN` replaces the binary under test.
+//! `NOTEBEND_CANDIDATE_BIN` replaces the binary under test.
 
-use intone_eval::accuracy::{self, SingingDevSet, SingingScores};
-use intone_testkit::floors::Floors;
-use intone_testkit::{ScratchDir, candidate_bin};
+use notebend_eval::accuracy::{self, SingingDevSet, SingingScores};
+use notebend_testkit::floors::Floors;
+use notebend_testkit::{ScratchDir, candidate_bin};
 use std::path::PathBuf;
 
 /// The floors of one set: COnPOff, COnP and COn at least; merged, split and spurious shares and
@@ -56,7 +56,7 @@ fn check(set: SingingDevSet, var: &str, recordings: usize, l: &Limits) {
         return;
     }
     let dir = ScratchDir::new("singing-truth");
-    let bin = candidate_bin(env!("CARGO_BIN_EXE_intone"));
+    let bin = candidate_bin(env!("CARGO_BIN_EXE_notebend"));
     let s: SingingScores = accuracy::singing_truth_dev(&bin, set, &data, &dir)
         .unwrap_or_else(|e| panic!("singing truth ({}): {e}", set.name()));
     let mut f =
@@ -77,11 +77,11 @@ fn check(set: SingingDevSet, var: &str, recordings: usize, l: &Limits) {
 
 #[test]
 fn molina_meets_the_singing_floors() {
-    check(SingingDevSet::Molina, "INTONE_MOLINA_DIR", 38, &MOLINA);
+    check(SingingDevSet::Molina, "NOTEBEND_MOLINA_DIR", 38, &MOLINA);
 }
 
 #[test]
 #[ignore = "local data, about 6 s (run with --include-ignored)"]
 fn csd_korean_meets_the_singing_floors() {
-    check(SingingDevSet::CsdKorean, "INTONE_CSD_DIR", 100, &CSD_KOREAN);
+    check(SingingDevSet::CsdKorean, "NOTEBEND_CSD_DIR", 100, &CSD_KOREAN);
 }

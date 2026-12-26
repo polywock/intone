@@ -2,7 +2,7 @@
 //! follows from the original's, their time mappings, and where they and their notes live.
 
 use crate::run::Layout;
-use intone_testkit::wav::Audio;
+use notebend_testkit::wav::Audio;
 use std::collections::BTreeSet;
 use std::path::Path;
 

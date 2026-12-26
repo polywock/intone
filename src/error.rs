@@ -3,7 +3,7 @@
 use crate::cache::EntryError;
 use std::path::{Path, PathBuf};
 
-/// Why an Intone operation failed.
+/// Why a Notebend operation failed.
 #[derive(Debug, thiserror::Error)]
 #[non_exhaustive]
 pub enum Error {
@@ -40,7 +40,7 @@ pub enum Error {
     },
     /// The entry's lock was held past the timeout.
     #[error(
-        "cache: timed out after {timeout_s} s waiting for the lock {} (another intone process is detecting)",
+        "cache: timed out after {timeout_s} s waiting for the lock {} (another notebend process is detecting)",
         lock.display()
     )]
     LockTimeout {
@@ -119,7 +119,7 @@ mod tests {
         let timeout = Error::LockTimeout { lock: "k.lock".into(), timeout_s: 3 };
         assert_eq!(
             timeout.to_string(),
-            "cache: timed out after 3 s waiting for the lock k.lock (another intone process is detecting)"
+            "cache: timed out after 3 s waiting for the lock k.lock (another notebend process is detecting)"
         );
     }
 }

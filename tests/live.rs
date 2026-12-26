@@ -1,8 +1,8 @@
 //! The live path measured on audio, independently of its pitch detector.
-use intone::live::{LiveError, Processor, Settings};
-use intone::settings::RetuneMode;
-use intone_testkit::stats::percentile;
-use intone_testkit::{synth, yin};
+use notebend::live::{LiveError, Processor, Settings};
+use notebend::settings::RetuneMode;
+use notebend_testkit::stats::percentile;
+use notebend_testkit::{synth, yin};
 use std::f64::consts::TAU;
 
 fn tone(sr: u32, duration: f64, cents: impl Fn(f64) -> f64) -> Vec<f32> {
@@ -186,10 +186,10 @@ fn a_legato_change_restarts_the_attack_and_a_held_new_pitch_can_cross_the_margin
 
 #[test]
 fn uneven_vibrato_on_a_vocal_holds_its_tone_and_keeps_its_movement_on_request() {
-    use intone_testkit::cases::{audio_path, input};
+    use notebend_testkit::cases::{audio_path, input};
     // This A4 changes both speed and depth and includes a brief interruption.
     // Measure the rendered sound with YIN, independently of the live detector.
-    let clip = intone::load(audio_path(input("music_vibrato_wide"))).unwrap();
+    let clip = notebend::load(audio_path(input("music_vibrato_wide"))).unwrap();
     let sr = clip.sr();
     let input = &clip.mono()[..5 * sr as usize];
     let measure = |keep| {
@@ -211,7 +211,7 @@ fn uneven_vibrato_on_a_vocal_holds_its_tone_and_keeps_its_movement_on_request() 
 fn confidence_reduces_the_requested_shift_on_a_voice_in_noise() {
     let mut clear = Processor::new(48000, 1, hard()).unwrap();
     let mut weighted = Processor::new(48000, 1, Settings { retune_confidence: 100.0, ..hard() }).unwrap();
-    let mut rng = intone_testkit::XorShift64::new(47);
+    let mut rng = notebend_testkit::XorShift64::new(47);
     let mut weights = Vec::new();
     for k in 0..400 {
         let mut block = [0.0f32; 240];

@@ -1,14 +1,14 @@
 {
-  "name": "intone",
+  "name": "notebend",
   "version": "0.1.0",
   "description": "Melodic note detection and note-level re-rendering of vocal recordings",
   "keywords": ["audio", "pitch", "vocals", "singing", "notes", "autotune", "beats", "wasm", "cli"],
   "license": "MIT",
-  "repository": { "type": "git", "url": "git+https://github.com/polywock/intone.git", "directory": "bindings/node" },
+  "repository": { "type": "git", "url": "git+https://github.com/polywock/notebend.git", "directory": "bindings/node" },
   "type": "module",
-  "bin": { "intone": "intone.js" },
+  "bin": { "notebend": "notebend.js" },
   "exports": { "types": "./index.d.ts", "default": "./index.js" },
-  "files": ["index.js", "index.d.ts", "intone.js", "wasi.js", "intone.wasm", "LICENSE", "THIRD-PARTY-NOTICES"],
+  "files": ["index.js", "index.d.ts", "notebend.js", "wasi.js", "notebend.wasm", "LICENSE", "THIRD-PARTY-NOTICES"],
   "engines": { "node": ">=20" },
   "scripts": {
     "build": "node build.js",

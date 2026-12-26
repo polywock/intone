@@ -1,6 +1,6 @@
-# Developing Intone
+# Developing Notebend
 
-How Intone is built, tested and evaluated. Changing what it detects or renders follows
+How Notebend is built, tested and evaluated. Changing what it detects or renders follows
 [eval/REFERENCE.md](../eval/REFERENCE.md); the test data is described in
 [testdata/README.md](../testdata/README.md) and the local corpus in
 [corpus/README.md](../corpus/README.md).
@@ -11,42 +11,42 @@ Rust 1.89 or later (stable) builds the library and the command line. CI builds a
 silicon), Linux (x86-64) and Windows (x86-64).
 
 ```
-cargo build --release --locked     # produces target/release/intone
+cargo build --release --locked     # produces target/release/notebend
 ```
 
 ### The command for Node
 
 `bindings/node` is this crate compiled for WebAssembly (`wasm32-wasip1`) as one file with two uses, and the
-JavaScript around it. `intone.js` is the command: its options, help and errors are all this crate's.
+JavaScript around it. `notebend.js` is the command: its options, help and errors are all this crate's.
 `index.js` is a library of `notes` and `beats` for programs that decode their own audio, over the
 functions in its `src/lib.rs`. `wasi.js` answers the system calls: it knows files, streams and the
-clock and nothing of Intone.
+clock and nothing of Notebend.
 
 ```
 rustup target add wasm32-wasip1
 cd bindings/node
-npm run build                      # intone.wasm, which isn't committed
+npm run build                      # notebend.wasm, which isn't committed
 npm test                           # paths, streams, exit codes and the library
 npm pack                           # the package, as someone would install it
 ```
 
 Test it as the native command is tested with
-`INTONE_CANDIDATE_BIN=$PWD/bindings/node/intone.js cargo test --test cli --test golden` from the root.
+`NOTEBEND_CANDIDATE_BIN=$PWD/bindings/node/notebend.js cargo test --test cli --test golden` from the root.
 `tests/inputs.rs` is for the native build, as it holds the command to this library bit for bit.
 
 ## Repository layout
 
-* `src/` is the `intone` crate: the library, and the command line in `src/cli` (the `cli` feature).
+* `src/` is the `notebend` crate: the library, and the command line in `src/cli` (the `cli` feature).
 * `bindings/` has a crate for each other place it runs: `node` and `browser`. Each only passes
-  samples, settings and files along. What Intone hears or renders belongs in `src/`.
+  samples, settings and files along. What Notebend hears or renders belongs in `src/`.
 * `tests/`, `testdata/`, `testkit/`, `eval/`, `corpus/` and `tools/` are for developing it.
 
 ## Library layout
 
 The crate root holds the pipeline functions and the values they pass on; `settings`, `tempo`,
-`pitch` and `wav` group the vocabulary of one step each. `intone::cache::Cache` is the detection
-cache the command line uses, and `intone::notes_doc::notes_document` builds the `notes --json`
-document. The command line is the default `cli` feature (`intone::cli::main`, which the binary
+`pitch` and `wav` group the vocabulary of one step each. `notebend::cache::Cache` is the detection
+cache the command line uses, and `notebend::notes_doc::notes_document` builds the `notes --json`
+document. The command line is the default `cli` feature (`notebend::cli::main`, which the binary
 calls): `cargo build --lib --no-default-features` builds the library without it (and without `clap`).
 
 ### Pitch correction and live audio
@@ -85,14 +85,14 @@ and 45 ElevenLabs clips of singing, speech, sound effects and timed speech, with
 data; [testdata/README.md](../testdata/README.md)):
 
 * **Golden comparison** (`tests/golden.rs`): the build runs on the test inputs and clips of
-  `testdata/cases/cases.json` (the render matrix of `intone-eval compare` plus the 54 render cases
+  `testdata/cases/cases.json` (the render matrix of `notebend-eval compare` plus the 54 render cases
   of `cases.json`), and is compared with the frozen reference's results on them, kept in
   `testdata/golden/` (notes documents, musical context, render measurements; about 18 MB). The
   comparison is the harness's own code: the measurements, thresholds and noise floor of
-  `intone-eval compare` (below), so what `compare` accepts passes, on every platform. By default
+  `notebend-eval compare` (below), so what `compare` accepts passes, on every platform. By default
   it covers the inputs and the fast clips; `--include-ignored` adds the other clips.
 * **Accuracy floors** (`tests/tempo_truth.rs`, `tests/onset_truth.rs`, `tests/consistency.rs`),
-  scored by the harness's own code (`intone_eval::accuracy`): the tempo map against the
+  scored by the harness's own code (`notebend_eval::accuracy`): the tempo map against the
   tempo-truth **dev** set (50 synthetic scenarios: tempo, beat F, beats and downbeats right, beat
   offsets, and the scenarios with words); note onsets against the committed timed speech (recall,
   |error| median and p95 and extra notes per word, for the onset at -20 dB and at voicing); and the
@@ -172,13 +172,13 @@ A test whose input is slow is `#[ignore]`d with a reason; `--include-ignored` ru
 print why they checked nothing and pass:
 
 * `tests/onset_truth.rs` also scores the full local onset truth (`corpus/onset_truth.json`, 72
-  clips at 44.1 and 48 kHz; `INTONE_CORPUS_DIR` overrides the corpus directory);
+  clips at 44.1 and 48 kHz; `NOTEBEND_CORPUS_DIR` overrides the corpus directory);
 * `tests/singing_truth.rs` scores hand-annotated singing on the development sets, Molina and CSD
   Korean (COnPOff, COnP, COn, merged, split and spurious notes, octave errors; the CSD one is
   `#[ignore]`d, about 6 s); the datasets are non-commercial and local
-  (`corpus/audio/singing-truth/`, or `INTONE_MOLINA_DIR` and `INTONE_CSD_DIR`).
+  (`corpus/audio/singing-truth/`, or `NOTEBEND_MOLINA_DIR` and `NOTEBEND_CSD_DIR`).
 
-`INTONE_CANDIDATE_BIN=<binary>` points the command-line, golden, ground-truth and accuracy tests at another
+`NOTEBEND_CANDIDATE_BIN=<binary>` points the command-line, golden, ground-truth and accuracy tests at another
 binary (a deliberately broken build, or the reference itself, which passes them all). Test helpers
 shared by the unit and integration tests live in `testkit/`, a workspace member that is not
 published; [testdata/README.md](../testdata/README.md) describes the test data and how to regenerate the clips, the onset
@@ -186,7 +186,7 @@ subset and the golden data.
 
 ## Evaluation harness
 
-`eval/` (`intone-eval`, not published) checks that a build stays measurably comparable to the frozen
+`eval/` (`notebend-eval`, not published) checks that a build stays measurably comparable to the frozen
 reference build (tag `reference-v1`, binary `.reference/intone-v1`; [eval/REFERENCE.md](../eval/REFERENCE.md)
 describes it), and that it is right where the right answer is known.
 How an algorithm change is judged is in [eval/REFERENCE.md](../eval/REFERENCE.md) ("Changing an algorithm"); the local
@@ -197,12 +197,12 @@ inputs of `testdata/cases/cases.json`, and 20 synthetic singing scenarios with e
 
 ```
 cargo build --release
-cargo run --release -p intone-eval -- reference --bin .reference/intone-v1 --out corpus/reference
-cargo run --release -p intone-eval -- compare --reference corpus/reference \
-    --candidate-bin target/release/intone --out corpus/reports/candidate
-cargo run --release -p intone-eval -- truth --bin target/release/intone \
+cargo run --release -p notebend-eval -- reference --bin .reference/intone-v1 --out corpus/reference
+cargo run --release -p notebend-eval -- compare --reference corpus/reference \
+    --candidate-bin target/release/notebend --out corpus/reports/candidate
+cargo run --release -p notebend-eval -- truth --bin target/release/notebend \
     --out corpus/reports/truth --reference corpus/reference
-cargo run --release -p intone-eval -- noise-floor --bin .reference/intone-v1 \
+cargo run --release -p notebend-eval -- noise-floor --bin .reference/intone-v1 \
     --reference corpus/reference --out corpus/reports/noise-floor
 ```
 
@@ -252,12 +252,12 @@ margin over their noise floor; the pooled medians of the render metrics stay abs
 5 cents). `report.md` lists the tolerated checks and the budgets; `compare --strict` uses the
 absolute limits alone, and a noise floor measured on another reference binary is ignored.
 
-`intone-eval golden [--bin <reference-binary>] [--reference <run-dir>]` writes the golden data of
+`notebend-eval golden [--bin <reference-binary>] [--reference <run-dir>]` writes the golden data of
 the tests from a reference build (by default the frozen one; [testdata/README.md](../testdata/README.md) has the details), and
-`intone-eval golden-compare --candidate-bin <binary> --out <dir>` runs the golden comparison of
+`notebend-eval golden-compare --candidate-bin <binary> --out <dir>` runs the golden comparison of
 the tests from the command line (`--strict`: absolute limits alone).
 
-`intone-eval singing-truth --bin <binary> [--bin ...] [--baselines] --out <dir>` scores note
+`notebend-eval singing-truth --bin <binary> [--bin ...] [--baselines] --out <dir>` scores note
 boundaries in real singing, which the synthetic truth cannot: each build's sung notes (`notes --json
 --no-cache`; neither silent nor wholly sibilant) against the hand-annotated notes of Molina et al.'s
 dataset (ISMIR 2014; 38 recordings of children and untrained adults, 2154 notes; CC BY-NC-ND 4.0, so
@@ -266,7 +266,7 @@ It reports mir_eval's note measures (COnPOff, COnP and COn, at 50 ms and at 20 m
 tolerance, notes paired by a maximum one-to-one matching), the matched notes' onset, offset and pitch
 errors, and Molina's error categories (only-bad-onset/pitch/offset, split, merged, spurious, missed),
 per recording and pooled per singer group two ways (over all notes, and the mean over recordings),
-with Intone's notes taken whole and without their sibilant head and tail (the annotators put an
+with Notebend's notes taken whole and without their sibilant head and tail (the annotators put an
 onset where the voicing starts). `--baselines` adds the three published systems whose
 transcriptions come with the dataset; each later `--bin` is compared with the first, recording by
 recording, with 90 % bootstrap intervals; `report.md` records the digest of the dataset's files.
@@ -279,14 +279,14 @@ published systems' transcriptions, so `--baselines` is Molina's alone.
 `uv run tools/corpus/singing_truth_mir_eval.py <dir>/report.json` scores every transcription of a
 report again with mir_eval itself and fails on any difference over 1e-9.
 
-`intone-eval onset-truth --bin <binary> [--bin ...] --out <dir> [--truth FILE] [--root DIR]`
+`notebend-eval onset-truth --bin <binary> [--bin ...] --out <dir> [--truth FILE] [--root DIR]`
 scores note onsets against timed speech (`corpus/onset_truth.json` by default, or the subset
 committed with the tests, `testdata/cases/onset_truth.json` with `--root testdata --rates 44100`),
 and compares each later build with the first, truth by truth: the truths only one matches, the
 onsets that moved closer or farther, and the mean change of |error| with a 90 % bootstrap interval
 over clips.
 
-`cargo test -p intone-eval` runs the harness end to end on two scenarios: a build compared with
+`cargo test -p notebend-eval` runs the harness end to end on two scenarios: a build compared with
 itself must show no difference at all, a build 0.5 dB louder must fail, and a noise floor measured
 on the build must pass its own perturbed runs (calibration and held out) while candidates 0.5 dB
 louder, 5 cents sharp or with a 50-cent formant shift still fail.

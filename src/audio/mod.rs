@@ -188,7 +188,7 @@ fn read_samples(path: &Path) -> Result<Interleaved> {
 #[cfg(not(feature = "decode"))]
 mod decode {
     pub(super) fn decode(_: &std::path::Path, _: Vec<u8>) -> Result<super::Interleaved, String> {
-        Err("this build of Intone reads WAVE files only".into())
+        Err("this build of Notebend reads WAVE files only".into())
     }
 }
 
@@ -243,7 +243,7 @@ mod tests {
     #[test]
     fn mp3_without_a_lame_header_loses_the_decoder_delay_but_keeps_its_length() {
         // 286 MPEG frames of 1152 samples; the first 529 (decoder delay) dropped, silence appended.
-        let a = load(intone_testkit::cases::audio_path(intone_testkit::cases::input("arabella"))).unwrap();
+        let a = load(notebend_testkit::cases::audio_path(notebend_testkit::cases::input("arabella"))).unwrap();
         assert_eq!((a.sr(), a.n_channels(), a.frames()), (44100, 1, 286 * 1152));
         assert!(a.samples()[a.samples().len() - 529..].iter().all(|&v| v == 0.0));
         assert!(a.samples()[a.samples().len() - 530] != 0.0);
@@ -265,7 +265,7 @@ mod tests {
         let mut file = b"RIFF".to_vec();
         file.extend_from_slice(&(wave.len() as u32).to_le_bytes());
         file.extend_from_slice(&wave);
-        let dir = intone_testkit::ScratchDir::new("adpcm");
+        let dir = notebend_testkit::ScratchDir::new("adpcm");
         let p = dir.join("adpcm.wav");
         std::fs::write(&p, file).unwrap();
         let e = load(&p).unwrap_err().to_string();
@@ -274,7 +274,7 @@ mod tests {
 
     #[test]
     fn files_that_are_not_audio_are_audio_errors() {
-        let dir = intone_testkit::ScratchDir::new("not-audio");
+        let dir = notebend_testkit::ScratchDir::new("not-audio");
         let p = dir.join("notes.mp3");
         std::fs::write(&p, b"these are not the samples you are looking for").unwrap();
         let e = load(&p).unwrap_err();

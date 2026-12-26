@@ -225,60 +225,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "intone"
-version = "0.1.0"
-dependencies = [
- "bincode",
- "clap",
- "intone-eval",
- "intone-testkit",
- "libc",
- "realfft",
- "serde",
- "serde_json",
- "sha2",
- "symphonia",
- "thiserror",
-]
-
-[[package]]
-name = "intone-browser"
-version = "0.1.0"
-dependencies = [
- "intone",
- "rustfft",
-]
-
-[[package]]
-name = "intone-eval"
-version = "0.1.0"
-dependencies = [
- "clap",
- "intone",
- "intone-testkit",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "intone-node"
-version = "0.1.0"
-dependencies = [
- "intone",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "intone-testkit"
-version = "0.1.0"
-dependencies = [
- "serde",
- "serde_json",
- "sha2",
-]
-
-[[package]]
 name = "is_terminal_polyfill"
 version = "1.70.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -313,6 +259,60 @@ name = "memchr"
 version = "2.8.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
+
+[[package]]
+name = "notebend"
+version = "0.1.0"
+dependencies = [
+ "bincode",
+ "clap",
+ "libc",
+ "notebend-eval",
+ "notebend-testkit",
+ "realfft",
+ "serde",
+ "serde_json",
+ "sha2",
+ "symphonia",
+ "thiserror",
+]
+
+[[package]]
+name = "notebend-browser"
+version = "0.1.0"
+dependencies = [
+ "notebend",
+ "rustfft",
+]
+
+[[package]]
+name = "notebend-eval"
+version = "0.1.0"
+dependencies = [
+ "clap",
+ "notebend",
+ "notebend-testkit",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "notebend-node"
+version = "0.1.0"
+dependencies = [
+ "notebend",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "notebend-testkit"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "sha2",
+]
 
 [[package]]
 name = "num-complex"

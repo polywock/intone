@@ -1,15 +1,15 @@
-# Intone for Node
+# Notebend for Node
 
 Finds the notes in a sung recording and renders it with them changed: pitch, timing, tone, tuning,
-harmonies. The same command as the native `intone`, and a library, as WebAssembly: one file for macOS, Linux and
+harmonies. The same command as the native `notebend`, and a library, as WebAssembly: one file for macOS, Linux and
 Windows, with nothing else to install. It needs Node 20 or later.
 
 ```
-npm install -g intone
-intone notes voice.mp3
-intone render voice.mp3 -o out.wav --note 3:pitch=-1
-intone beats song.mp3
-intone --help
+npm install -g notebend
+notebend notes voice.mp3
+notebend render voice.mp3 -o out.wav --note 3:pitch=-1
+notebend beats song.mp3
+notebend --help
 ```
 
 It reads WAV, MP3, AAC / M4A, ALAC, FLAC, Ogg Vorbis and AIFF, and writes WAV.
@@ -17,7 +17,7 @@ It reads WAV, MP3, AAC / M4A, ALAC, FLAC, Ogg Vorbis and AIFF, and writes WAV.
 ## As a library
 
 ```js
-import {notes, beats} from 'intone';
+import {notes, beats} from 'notebend';
 
 const take = notes([samples], 48000);       // one Float32Array for each channel, one or two
 take.notes[3];                              // {from: 1.2, to: 1.9, cents: 7058}
@@ -40,11 +40,11 @@ of singing, so give a long one to a worker.
 - **There are no file locks,** so several processes that start on one new file each work it out. They
   come to the same.
 
-`intone render --help` has every option.
+`notebend render --help` has every option.
 
 ## Build it
 
-With Rust and Node, from `bindings/node` in [the repository](https://github.com/polywock/intone):
+With Rust and Node, from `bindings/node` in [the repository](https://github.com/polywock/notebend):
 
 ```
 rustup target add wasm32-wasip1

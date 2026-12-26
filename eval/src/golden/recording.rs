@@ -10,13 +10,13 @@ use crate::intent::{self, Analysis};
 use crate::notes::{Detection, strip_keys};
 use crate::run::{self, Case, CaseKind, InputRec, InputRun, Layout, MatrixCase, Outcome, RenderOutcome, RunRecord};
 use crate::thresholds::Thresholds;
-use intone_testkit::{fsx, wav};
+use notebend_testkit::{fsx, wav};
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::time::Instant;
 
-/// Runs `bin` on the test inputs into `dir` as `intone-eval reference` does; inputs over
+/// Runs `bin` on the test inputs into `dir` as `notebend-eval reference` does; inputs over
 /// [`MAX_MEASURED_S`] are not rendered.
 fn reference_run(bin: &Path, dir: &Path, inputs: &[InputRec], jobs: usize) -> Result<RunRecord, String> {
     let l = Layout::new(dir);
@@ -37,9 +37,9 @@ fn reference_run(bin: &Path, dir: &Path, inputs: &[InputRec], jobs: usize) -> Re
 
 /// The `cases.json` render cases of input `name`, as golden cases (paths relative to [`TESTDATA`]).
 fn manifest_cases(name: &str) -> Vec<Case> {
-    let td = intone_testkit::testdata();
+    let td = notebend_testkit::testdata();
     let rel = |p: &Path| format!("{TESTDATA}/{}", p.strip_prefix(&td).unwrap_or(p).display()).replace('\\', "/");
-    intone_testkit::cases::cases_of(name)
+    notebend_testkit::cases::cases_of(name)
         .into_iter()
         .map(|c| {
             let mut args = Vec::new();
@@ -47,7 +47,7 @@ fn manifest_cases(name: &str) -> Vec<Case> {
                 args.extend(["--edits".to_string(), rel(e)]);
             }
             if c.given_timeline {
-                let t = intone_testkit::cases::input(name).given_timeline.as_ref().expect("a timeline");
+                let t = notebend_testkit::cases::input(name).given_timeline.as_ref().expect("a timeline");
                 args.extend(["--given-timeline".to_string(), rel(t)]);
             }
             args.extend(c.args.iter().cloned());
@@ -101,8 +101,8 @@ pub fn record(bin: Option<&Path>, ref_dir: Option<&Path>, out: &Path, jobs: usiz
     let g = GoldenRecord {
         schema_version: SCHEMA_VERSION,
         about: format!(
-            "The frozen reference's results on the test inputs of testdata/cases/cases.json: what `intone-eval compare` \
-             measures of them (see eval/src/golden/mod.rs). Written by `intone-eval golden` from {} and the reference run; \
+            "The frozen reference's results on the test inputs of testdata/cases/cases.json: what `notebend-eval compare` \
+             measures of them (see eval/src/golden/mod.rs). Written by `notebend-eval golden` from {} and the reference run; \
              read by the golden tests (tests/golden.rs).",
             file_name(&bin)
         ),

@@ -1,4 +1,4 @@
-//! `intone-eval truth`, and the ground-truth scores `reference` writes too.
+//! `notebend-eval truth`, and the ground-truth scores `reference` writes too.
 //!
 //! Every synthetic scenario is listed, scored or with the reason it is not (its `notes` failed, or
 //! its document cannot be read). Against a reference, both builds are pooled over the scenarios
@@ -12,7 +12,7 @@ use crate::pair::Pair;
 use crate::thresholds::{Op, Thresholds};
 use crate::truth::{self, TruthScore, TruthSummary};
 use crate::{compare, report, run};
-use intone_testkit::fsx;
+use notebend_testkit::fsx;
 use serde::Serialize;
 use std::fmt::Write;
 use std::path::Path;
@@ -207,7 +207,7 @@ pub(crate) fn run(args: &TruthArgs) -> Result<ExitCode, String> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use intone_testkit::ScratchDir;
+    use notebend_testkit::ScratchDir;
 
     fn th() -> Thresholds {
         Thresholds::committed().unwrap()
@@ -229,7 +229,7 @@ mod tests {
         std::fs::create_dir_all(dir.join("notes")).unwrap();
         let mut inputs = Vec::new();
         for (name, exit) in [("bass_scale", Some(0)), ("staccato", Some(3))] {
-            let (inp, _) = run::write_synth_input(&dir, &intone_testkit::synth::scenario(name).unwrap()).unwrap();
+            let (inp, _) = run::write_synth_input(&dir, &notebend_testkit::synth::scenario(name).unwrap()).unwrap();
             let doc = crate::notes::fixtures::doc(&[(0.0, 0.5, None), (0.5, 1.0, Some(4000.0))]);
             std::fs::write(l.notes(&inp.id), serde_json::to_vec(&doc).unwrap()).unwrap();
             let notes = run::Outcome { exit, ..run::Outcome::default() };
@@ -244,7 +244,7 @@ mod tests {
         }
         let rec = run::RunRecord {
             schema_version: run::RUN_SCHEMA_VERSION,
-            binary: "intone".into(),
+            binary: "notebend".into(),
             binary_sha256: String::new(),
             version: String::new(),
             cases: Vec::new(),

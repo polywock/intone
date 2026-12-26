@@ -3,7 +3,7 @@
 
 use crate::analysis::Detection;
 use crate::musical::MusicalContext;
-use intone_testkit::{OncePerInput, cases};
+use notebend_testkit::{OncePerInput, cases};
 
 /// Detection and context of test input `name`, computed once per process.
 pub(crate) fn pipeline(name: &str) -> &'static (Detection, MusicalContext) {

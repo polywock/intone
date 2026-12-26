@@ -265,14 +265,14 @@ fn offsets_are_signed_and_reach_a_quarter_of_the_beat() {
 
 #[test]
 fn builds_sharing_a_file_name_are_numbered() {
-    let dir = intone_testkit::ScratchDir::new("tempo-builds");
-    let bins: Vec<PathBuf> = ["a/intone", "b/intone", "v7"].iter().map(|b| dir.join(b)).collect();
+    let dir = notebend_testkit::ScratchDir::new("tempo-builds");
+    let bins: Vec<PathBuf> = ["a/notebend", "b/notebend", "v7"].iter().map(|b| dir.join(b)).collect();
     for b in &bins {
         fsx::create_dir_all(b.parent().unwrap()).unwrap();
         fsx::write(b, "x").unwrap();
     }
     let builds = Build::all(&bins).unwrap();
-    assert_eq!(builds.iter().map(|b| b.label.as_str()).collect::<Vec<_>>(), ["intone-1", "intone-2", "v7"]);
-    assert!(builds.iter().all(|b| b.binary.is_absolute() && b.binary_sha256 == intone_testkit::sha256_hex(b"x")));
+    assert_eq!(builds.iter().map(|b| b.label.as_str()).collect::<Vec<_>>(), ["notebend-1", "notebend-2", "v7"]);
+    assert!(builds.iter().all(|b| b.binary.is_absolute() && b.binary_sha256 == notebend_testkit::sha256_hex(b"x")));
     assert!(Build::all(&[dir.join("missing")]).unwrap_err().contains("missing"));
 }

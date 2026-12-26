@@ -142,7 +142,7 @@ pub(crate) fn markdown(r: &Report) -> String {
 /// The verdict, what was compared, and the headline numbers.
 fn write_summary(s: &mut String, r: &Report) {
     let failed = r.checks.iter().filter(|c| !c.pass).count();
-    let _ = writeln!(s, "# intone-eval report\n");
+    let _ = writeln!(s, "# notebend-eval report\n");
     let _ = writeln!(
         s,
         "**Verdict: {}** ({} checks, {} failed)\n",

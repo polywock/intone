@@ -131,7 +131,7 @@ impl CliError {
         if json {
             eprintln!("{}", serde_json::json!({ "error": self }));
         } else {
-            eprintln!("intone: error: {}", self.message);
+            eprintln!("notebend: error: {}", self.message);
         }
     }
 }
@@ -142,7 +142,7 @@ pub(super) fn warn(e: &Error, recovery: &str, json: bool) {
     if json {
         eprintln!("{}", serde_json::json!({ "warning": { "code": classify(e).0, "message": message } }));
     } else {
-        eprintln!("intone: warning: {message}");
+        eprintln!("notebend: warning: {message}");
     }
 }
 

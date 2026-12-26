@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "about": "Inputs and render cases of the per-input tests (tests/inputs.rs) and the golden data (tests/golden.rs, testdata/golden/). Paths are relative to testdata/. Render cases are CLI arguments of `intone render <audio> -o out.wav [--edits FILE] [--given-timeline FILE] ARGS`. The ElevenLabs clips are listed apart (`clips`): the per-input tests, the golden data and the accuracy tests cover them, the library's own unit tests (src/) only the seven `inputs`.",
+ "about": "Inputs and render cases of the per-input tests (tests/inputs.rs) and the golden data (tests/golden.rs, testdata/golden/). Paths are relative to testdata/. Render cases are CLI arguments of `notebend render <audio> -o out.wav [--edits FILE] [--given-timeline FILE] ARGS`. The ElevenLabs clips are listed apart (`clips`): the per-input tests, the golden data and the accuracy tests cover them, the library's own unit tests (src/) only the seven `inputs`.",
  "inputs": [
   {
    "name": "arabella",

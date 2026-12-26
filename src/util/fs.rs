@@ -72,7 +72,7 @@ mod tests {
 
     #[test]
     fn atomic_writes_replace_the_file_and_leave_no_temporary() {
-        let dir = intone_testkit::ScratchDir::new("atomic-write");
+        let dir = notebend_testkit::ScratchDir::new("atomic-write");
         let p = dir.join("out.bin");
         write_atomically(&p, b"first").unwrap();
         write_atomically(&p, b"second").unwrap();

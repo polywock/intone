@@ -1,9 +1,9 @@
-//! `intone-eval noise-floor`.
+//! `notebend-eval noise-floor`.
 
 use crate::cli::NoiseFloorArgs;
 use crate::thresholds::Thresholds;
 use crate::{compare, noise_floor, run};
-use intone_testkit::fsx;
+use notebend_testkit::fsx;
 use std::process::ExitCode;
 use std::time::Instant;
 

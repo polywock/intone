@@ -176,7 +176,7 @@ fn smooth_regions(env: &mut [f64], half_width: &[f64], bounds: &[f64], hop: f64)
 #[cfg(test)]
 pub(super) mod tests {
     use super::*;
-    use intone_testkit::XorShift64;
+    use notebend_testkit::XorShift64;
 
     fn noise(seed: u64, n: usize, scale: f64) -> Vec<f64> {
         let mut rng = XorShift64::new(seed);

@@ -1,32 +1,32 @@
-//! End-to-end checks of the `intone-eval` command line on two small synthetic scenarios: a build
+//! End-to-end checks of the `notebend-eval` command line on two small synthetic scenarios: a build
 //! against itself reports no difference, an audible change fails, ground-truth scoring runs, and
 //! the noise floor tolerates the reference's own perturbed runs but not audible changes.
 //!
-//! They drive `$INTONE_BIN`, or else `target/<profile>/intone`; without a binary they fail.
+//! They drive `$NOTEBEND_BIN`, or else `target/<profile>/notebend`; without a binary they fail.
 
-use intone_testkit::ScratchDir;
+use notebend_testkit::ScratchDir;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
-/// The `intone` binary to evaluate: `$INTONE_BIN`, or the nearest `intone` above this test.
-fn intone() -> PathBuf {
-    if let Some(p) = std::env::var_os("INTONE_BIN") {
+/// The `notebend` binary to evaluate: `$NOTEBEND_BIN`, or the nearest `notebend` above this test.
+fn notebend() -> PathBuf {
+    if let Some(p) = std::env::var_os("NOTEBEND_BIN") {
         let p = PathBuf::from(p);
-        assert!(p.is_file(), "INTONE_BIN: no file {}", p.display());
+        assert!(p.is_file(), "NOTEBEND_BIN: no file {}", p.display());
         return p;
     }
-    let starts = [std::env::current_exe().ok(), Some(PathBuf::from(env!("CARGO_BIN_EXE_intone-eval")))];
+    let starts = [std::env::current_exe().ok(), Some(PathBuf::from(env!("CARGO_BIN_EXE_notebend-eval")))];
     starts
         .iter()
         .flatten()
         .flat_map(|p| p.ancestors().skip(1))
-        .map(|d| d.join(format!("intone{}", std::env::consts::EXE_SUFFIX)))
+        .map(|d| d.join(format!("notebend{}", std::env::consts::EXE_SUFFIX)))
         .find(|p| p.is_file())
-        .expect("no intone binary next to the build: build it (`cargo build -p intone`, with this test's profile) or set INTONE_BIN")
+        .expect("no notebend binary next to the build: build it (`cargo build -p notebend`, with this test's profile) or set NOTEBEND_BIN")
 }
 
 fn eval() -> Command {
-    Command::new(env!("CARGO_BIN_EXE_intone-eval"))
+    Command::new(env!("CARGO_BIN_EXE_notebend-eval"))
 }
 
 /// `reference` on two short scenarios into `<dir>/ref`.
@@ -61,7 +61,7 @@ fn report(dir: &Path) -> serde_json::Value {
 
 #[test]
 fn a_build_compared_with_itself_has_no_difference() {
-    let bin = intone();
+    let bin = notebend();
     let dir = ScratchDir::new("eval-self");
     let refdir = reference(&bin, &dir);
     let out = dir.join("cmp");
@@ -79,7 +79,7 @@ fn a_build_compared_with_itself_has_no_difference() {
     assert_eq!(r["pass"], true);
     assert_eq!(r["differences"]["total"], 0, "{}", r["differences"]);
     // Each scenario through the whole render matrix.
-    assert_eq!(r["differences"]["renders"], 2 * intone_eval::synth::MatrixCase::ALL.len());
+    assert_eq!(r["differences"]["renders"], 2 * notebend_eval::synth::MatrixCase::ALL.len());
     // Equal up to rounding in the duration-weighted pooling.
     let coverage = r["agreement_coverage"].as_f64().unwrap();
     assert!((coverage - 1.0).abs() < 1e-9, "agreement coverage {coverage}");
@@ -171,7 +171,7 @@ fn failed_checks(r: &serde_json::Value) -> Vec<String> {
 #[test]
 #[cfg(unix)]
 fn the_noise_floor_passes_its_seeds_and_fails_audible_changes() {
-    let bin = intone();
+    let bin = notebend();
     let dir = ScratchDir::new("eval-noise-floor");
     let refdir = reference(&bin, &dir);
     let nf = dir.join("noise_floor_summary.json");
@@ -230,7 +230,7 @@ fn the_noise_floor_passes_its_seeds_and_fails_audible_changes() {
 #[test]
 #[cfg(unix)]
 fn an_audible_change_fails() {
-    let bin = intone();
+    let bin = notebend();
     let dir = ScratchDir::new("eval-gain");
     let refdir = reference(&bin, &dir);
     let louder = wrapper(&dir, "louder.sh", &bin, LOUDER);

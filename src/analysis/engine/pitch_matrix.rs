@@ -528,7 +528,7 @@ pub(super) fn rescue_register(m: &mut PitchMatrix, register: &Register, block: &
 #[cfg(test)]
 mod tests {
     use super::*;
-    use intone_testkit::XorShift64;
+    use notebend_testkit::XorShift64;
     use std::f64::consts::TAU;
 
     #[test]

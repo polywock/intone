@@ -1,8 +1,8 @@
 //! Summaries of error distributions (percentiles and a maximum), and bootstrap intervals.
 
-use intone_testkit::rng::XorShift64;
-pub(crate) use intone_testkit::stats::percentile;
-use intone_testkit::stats::percentile_sorted;
+use notebend_testkit::rng::XorShift64;
+pub(crate) use notebend_testkit::stats::percentile;
+use notebend_testkit::stats::percentile_sorted;
 use serde::Serialize;
 
 /// Distribution of a non-negative error: count, median, 95th percentile, max.

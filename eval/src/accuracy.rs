@@ -1,4 +1,4 @@
-//! Accuracy measures for Intone's accuracy floors (`tests/`): the headline scores of
+//! Accuracy measures for Notebend's accuracy floors (`tests/`): the headline scores of
 //! `tempo-truth`, `onset-truth`, `notes-consistency`, `tempo-consistency` and `singing-truth`.
 //!
 //! The held-out sets are not offered: a test running them on every build would make them
@@ -56,7 +56,7 @@ pub fn tempo_truth_dev(bin: &Path, out: &Path) -> Result<TempoTruthDev, String> 
 /// Committed onset truth file, and the directory its files are relative to (`testdata/`).
 #[must_use]
 pub fn committed_onset_truth() -> (PathBuf, PathBuf) {
-    let td = intone_testkit::testdata();
+    let td = notebend_testkit::testdata();
     (td.join("cases/onset_truth.json"), td)
 }
 

@@ -73,7 +73,7 @@ SHA-256, the ElevenLabs endpoint, the prompt (music, sound effects) or the text,
   `testdata/`, its SHA-256 and its input name).
 
 Rates are the clips' own (16 to 96 kHz), 24-bit like the corpus WAVs. FLAC is lossless and has no
-encoder delay: Intone detects every whole clip exactly as its corpus WAV, so the onset truth
+encoder delay: Notebend detects every whole clip exactly as its corpus WAV, so the onset truth
 holds to the sample.
 
 | clip | kind | source | rate, channels | duration | size | excerpt |
@@ -159,7 +159,7 @@ The renders are `compare`'s matrix (ten cases) plus every render case of `cases.
 longer than 60 s (`girl_humming`) keeps its detection only. About 18 MB in all (562 renders of 52
 inputs), no audio.
 
-`tests/golden.rs` runs the build on the inputs and clips as `intone-eval compare` runs a candidate
+`tests/golden.rs` runs the build on the inputs and clips as `notebend-eval compare` runs a candidate
 and applies `compare`'s checks with its thresholds (`eval/thresholds.toml`) and noise floor
 (`eval/noise_floor_summary.json`). By default it covers the seven inputs and the fast clips (about
 4 s); the other clips are an `#[ignore]`d test of their own (about 5 s more). The noise floor covers
@@ -176,13 +176,13 @@ regenerates it, from any reference build. Record it on macOS on Apple silicon, w
 data was recorded: the binary differs between platforms in the last bits (`eval/REFERENCE.md`).
 
 ```
-cargo run --release -p intone-eval -- golden [--bin <reference-binary>] [--reference <run-dir>]
+cargo run --release -p notebend-eval -- golden [--bin <reference-binary>] [--reference <run-dir>]
 ```
 
 * with neither option, it runs the frozen reference, `.reference/intone-v1`, on the test inputs;
 * `--bin <binary>` runs another reference build instead (say, a promoted build);
 * `--reference <run-dir>` takes the detections and renders from a recorded reference run (written
-  by `intone-eval reference`, with the `cases.*` inputs, e.g. `corpus/reference`); its binary is
+  by `notebend-eval reference`, with the `cases.*` inputs, e.g. `corpus/reference`); its binary is
   the one its `run.json` names, unless `--bin` names it (it must be the same binary). The run must
   have every input and clip, as `corpus/reference` does.
 
@@ -190,9 +190,9 @@ The binary also renders the `cases.json` cases (a reference run does not have th
 detect what a recorded run holds. `golden/reference.json` records which binary produced the data:
 its file name, SHA-256 and `--version`, as `run.json` and `eval/noise_floor_summary.json` do. The
 noise floor applies only when it was measured on that same binary; after promoting a new reference,
-measure it again (`intone-eval noise-floor`), or the golden comparison, like `compare`, holds every
+measure it again (`notebend-eval noise-floor`), or the golden comparison, like `compare`, holds every
 check to its absolute limit (and `tests/golden.rs` reports the mismatch). Both ways of recording
 the frozen reference give byte-identical files.
 
 A build is compared with the golden data by `cargo test --release --test golden`, or by
-`intone-eval golden-compare --candidate-bin <binary> --out <dir>` (report in `<dir>/report.md`).
+`notebend-eval golden-compare --candidate-bin <binary> --out <dir>` (report in `<dir>/report.md`).

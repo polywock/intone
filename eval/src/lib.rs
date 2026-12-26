@@ -1,4 +1,4 @@
-//! `intone-eval`: the evaluation harness, as a binary and a library. It drives two Intone
+//! `notebend-eval`: the evaluation harness, as a binary and a library. It drives two Notebend
 //! builds through their command lines, so a reference and a candidate are treated alike.
 //!
 //! * **Agreement with the reference**: detection, context and rendered audio, against per-metric
@@ -7,23 +7,23 @@
 //!   render against its intent (a `--pitch 3` render must be 300 cents higher, by YIN).
 //!
 //! ```text
-//! intone-eval reference --bin <reference-binary> --out <dir>
-//! intone-eval compare --reference <dir> --candidate-bin <binary> --out <dir> [--thresholds FILE]
+//! notebend-eval reference --bin <reference-binary> --out <dir>
+//! notebend-eval compare --reference <dir> --candidate-bin <binary> --out <dir> [--thresholds FILE]
 //!     [--noise-floor FILE | --strict]
-//! intone-eval truth --bin <binary> --out <dir> [--reference <dir>]
-//! intone-eval noise-floor --bin <reference-binary> --reference <dir> --out <dir> [--seeds N]
-//! intone-eval tempo-truth --bin <binary> [--bin <binary> ...] --out <dir> [--set dev|holdout]
-//! intone-eval tempo-consistency --bin <binary> [--bin <binary> ...] --reference <dir> --out <dir>
-//! intone-eval notes-consistency --bin <binary> [--bin <binary> ...] --reference <dir> --out <dir>
-//! intone-eval singing-truth [--bin <binary> ...] [--baselines] --out <dir> [--set molina] [--data <dir>]
-//! intone-eval onset-truth --bin <binary> [--bin <binary> ...] --out <dir> [--truth FILE] [--root DIR]
-//! intone-eval golden [--bin <reference-binary> | --reference <dir>] [--out <dir>]
-//! intone-eval golden-compare --candidate-bin <binary> --out <dir> [--strict]
+//! notebend-eval truth --bin <binary> --out <dir> [--reference <dir>]
+//! notebend-eval noise-floor --bin <reference-binary> --reference <dir> --out <dir> [--seeds N]
+//! notebend-eval tempo-truth --bin <binary> [--bin <binary> ...] --out <dir> [--set dev|holdout]
+//! notebend-eval tempo-consistency --bin <binary> [--bin <binary> ...] --reference <dir> --out <dir>
+//! notebend-eval notes-consistency --bin <binary> [--bin <binary> ...] --reference <dir> --out <dir>
+//! notebend-eval singing-truth [--bin <binary> ...] [--baselines] --out <dir> [--set molina] [--data <dir>]
+//! notebend-eval onset-truth --bin <binary> [--bin <binary> ...] --out <dir> [--truth FILE] [--root DIR]
+//! notebend-eval golden [--bin <reference-binary> | --reference <dir>] [--out <dir>]
+//! notebend-eval golden-compare --candidate-bin <binary> --out <dir> [--strict]
 //! ```
 //!
 //! Exit status: 0 when every check passes, 1 when a threshold fails, 2 on a usage or I/O error.
 //!
-//! As a library it also serves Intone's tests: [`golden`], [`synth`], the null test ([`null`],
+//! As a library it also serves Notebend's tests: [`golden`], [`synth`], the null test ([`null`],
 //! [`NullLimits`]), the committed [`NoiseFloor`], and the [`accuracy`] measures.
 
 /// `Display` and `FromStr` of fieldless enums, by the names serde gives their variants.
@@ -84,7 +84,7 @@ fn file_name(p: &Path) -> String {
     p.file_name().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default()
 }
 
-/// The `intone-eval` command line; returns its exit status.
+/// The `notebend-eval` command line; returns its exit status.
 pub fn cli_main() -> ExitCode {
     cli::main()
 }

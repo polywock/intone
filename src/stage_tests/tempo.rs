@@ -13,8 +13,8 @@ use crate::musical::tempo::{TrackedBeats, detect_tempo, track_beats};
 use crate::rational::Rational32;
 use crate::testutil::pipeline;
 use crate::util::index::signed;
-use intone_testkit::cases::{self, Input};
-use intone_testkit::{OncePerInput, XorShift64};
+use notebend_testkit::cases::{self, Input};
+use notebend_testkit::{OncePerInput, XorShift64};
 
 fn inputs() -> &'static [Input] {
     &cases::manifest().inputs
@@ -593,9 +593,9 @@ fn agreement(original: &Performance, varied: &Performance, r: Retiming) -> Agree
     }
 }
 
-/// The audio files listed in `INTONE_TEMPO_DELTA_INPUTS`, one a line; `None` when it is unset.
+/// The audio files listed in `NOTEBEND_TEMPO_DELTA_INPUTS`, one a line; `None` when it is unset.
 fn delta_inputs() -> Option<Vec<String>> {
-    let list = std::env::var("INTONE_TEMPO_DELTA_INPUTS").ok()?;
+    let list = std::env::var("NOTEBEND_TEMPO_DELTA_INPUTS").ok()?;
     let text = std::fs::read_to_string(list).unwrap();
     Some(text.lines().filter(|l| !l.trim().is_empty()).map(str::to_string).collect())
 }
@@ -604,10 +604,10 @@ fn detect_path(path: &str) -> Analysis {
     crate::detect_file(path).unwrap_or_else(|e| panic!("{path}: {e}"))
 }
 
-/// Diagnostic: share of inputs (paths in `INTONE_TEMPO_DELTA_INPUTS`, one a line) whose tempo and
+/// Diagnostic: share of inputs (paths in `NOTEBEND_TEMPO_DELTA_INPUTS`, one a line) whose tempo and
 /// beats survive small shifts or speed changes. The notes are retimed, not re-detected.
 #[test]
-#[ignore = "diagnostic: INTONE_TEMPO_DELTA_INPUTS names a list of audio files"]
+#[ignore = "diagnostic: NOTEBEND_TEMPO_DELTA_INPUTS names a list of audio files"]
 fn tempo_under_small_changes_of_the_detected_notes() {
     let Some(paths) = delta_inputs() else { return };
     let speed = |speed: f64| Retiming { shift: 0.0, speed };
@@ -729,17 +729,17 @@ fn first_difference(t: &TracePair, speed: f64) -> &'static str {
     }
 }
 
-/// Diagnostic: tracker decisions per input, as is and moved by `INTONE_TEMPO_DELTA_S` (1 ms by
-/// default) and sped up by `INTONE_TEMPO_DELTA_SPEED`, or detected again with
-/// `INTONE_TEMPO_AUDIO_SHIFT` s of silence first.
+/// Diagnostic: tracker decisions per input, as is and moved by `NOTEBEND_TEMPO_DELTA_S` (1 ms by
+/// default) and sped up by `NOTEBEND_TEMPO_DELTA_SPEED`, or detected again with
+/// `NOTEBEND_TEMPO_AUDIO_SHIFT` s of silence first.
 #[test]
-#[ignore = "diagnostic: INTONE_TEMPO_DELTA_INPUTS names a list of audio files"]
+#[ignore = "diagnostic: NOTEBEND_TEMPO_DELTA_INPUTS names a list of audio files"]
 fn tracker_decisions_under_a_small_shift() {
     let Some(paths) = delta_inputs() else { return };
     let env = |name: &str| std::env::var(name).ok().map(|s| s.parse::<f64>().unwrap());
-    let delta = env("INTONE_TEMPO_DELTA_S").unwrap_or(0.001);
-    let speed = env("INTONE_TEMPO_DELTA_SPEED").unwrap_or(1.0);
-    let audio_shift = env("INTONE_TEMPO_AUDIO_SHIFT");
+    let delta = env("NOTEBEND_TEMPO_DELTA_S").unwrap_or(0.001);
+    let speed = env("NOTEBEND_TEMPO_DELTA_SPEED").unwrap_or(1.0);
+    let audio_shift = env("NOTEBEND_TEMPO_AUDIO_SHIFT");
     let traces: Vec<TracePair> = crate::util::par::map(paths.len(), |i| {
         let analysis = detect_path(&paths[i]);
         match audio_shift {

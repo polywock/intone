@@ -293,7 +293,7 @@ mod tests {
             ModelElement { silent: true, ..element(15000, 2000, Sibilance::None, true) },
         ];
         let n = 17000;
-        let mut rng = intone_testkit::XorShift64::new(11);
+        let mut rng = notebend_testkit::XorShift64::new(11);
         let mut source = Channels::zeros(2, n);
         for ch in 0..2 {
             source.channel_mut(ch).iter_mut().for_each(|v| *v = rng.signed() as f32 * 0.5);

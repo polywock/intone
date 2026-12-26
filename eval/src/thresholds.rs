@@ -93,7 +93,7 @@ impl Table {
 
     /// Reads and parses `path`.
     pub(crate) fn read(path: &Path) -> Result<Table, String> {
-        Table::parse(&intone_testkit::fsx::read_to_string(path)?).map_err(intone_testkit::fsx::at(path))
+        Table::parse(&notebend_testkit::fsx::read_to_string(path)?).map_err(notebend_testkit::fsx::at(path))
     }
 
     fn take(&self, used: &mut Vec<String>, key: &str) -> Result<f64, String> {

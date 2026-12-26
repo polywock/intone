@@ -198,7 +198,7 @@ mod tests {
         use crate::cli::args::Cli;
         use clap::Parser;
         for empty in ["", ","] {
-            let argv = ["intone", "render", "in.wav", "-o", "out.wav", "--snap-scale", empty];
+            let argv = ["notebend", "render", "in.wav", "-o", "out.wav", "--snap-scale", empty];
             let e = Cli::try_parse_from(argv).map(|_| ()).unwrap_err();
             assert_eq!(e.kind(), clap::error::ErrorKind::ValueValidation, "{empty:?}");
         }

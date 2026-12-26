@@ -1,7 +1,7 @@
 //! Melodic note detection, note-level re-rendering and live pitch correction.
 //!
-//! Intone detects the notes in a melodic recording, such as a vocal, with the song's tuning,
-//! tempo and key, and re-renders the audio with per-note edits and macro tools. The `intone`
+//! Notebend detects the notes in a melodic recording, such as a vocal, with the song's tuning,
+//! tempo and key, and re-renders the audio with per-note edits and macro tools. The `notebend`
 //! binary is a thin command-line layer over this library. `--no-default-features`
 //! builds the library alone.
 //!
@@ -21,7 +21,7 @@
 //!
 //! [`detect_file`] runs steps 1 to 3 at once, and [`cache::Cache`] stores its [`Analysis`] on disk,
 //! so a file is detected once however many processes ask. [`notes_doc::notes_document`] builds the
-//! notes JSON document that `intone notes --json` prints. Every fallible step returns [`Result`],
+//! notes JSON document that `notebend notes --json` prints. Every fallible step returns [`Result`],
 //! with [`Error`] saying what went wrong.
 //!
 //! # Modules
@@ -35,23 +35,23 @@
 //! Print the notes, raise each by a minor third, and write 24-bit stereo WAVE:
 //!
 //! ```no_run
-//! use intone::settings::{Edits, MacroSettings, NoteEdit};
-//! use intone::wav::{Channels, SampleFormat, Wav};
+//! use notebend::settings::{Edits, MacroSettings, NoteEdit};
+//! use notebend::wav::{Channels, SampleFormat, Wav};
 //!
-//! let analysis = intone::detect_file("voice.mp3")?;
+//! let analysis = notebend::detect_file("voice.mp3")?;
 //! for note in analysis.detection.notes() {
-//!     match note.pitch_center.and_then(intone::pitch::pitch_name) {
+//!     match note.pitch_center.and_then(notebend::pitch::pitch_name) {
 //!         Some((name, cents)) => println!("{:>8} samples  {name} {cents:+.0} ct", note.start),
 //!         None => println!("{:>8} samples  no pitch", note.start),
 //!     }
 //! }
 //! let edits = Edits::All(NoteEdit { pitch_cents: 300.0, ..NoteEdit::default() });
-//! let samples = intone::render(
+//! let samples = notebend::render(
 //!     &analysis.detection,
 //!     &edits,
 //!     &MacroSettings::default(),
 //!     Some(&analysis.context),
-//!     intone::EXPORT_RATE,
+//!     notebend::EXPORT_RATE,
 //! )?;
 //! Wav::encode(&samples, SampleFormat::I24, Channels::Stereo).write("out.wav")?;
 //! # Ok::<(), Box<dyn std::error::Error>>(())
@@ -59,7 +59,7 @@
 //!
 //! # Platforms
 //!
-//! Intone builds with stable Rust on macOS, Linux and Windows. Results can differ in the last
+//! Notebend builds with stable Rust on macOS, Linux and Windows. Results can differ in the last
 //! bits between platforms' libm, so the tempo map and key can differ on some inputs.
 
 mod analysis;

@@ -290,10 +290,10 @@ fn note_chains(seg: &Segment, links: &ChainLinks, chains: &[Vec<Node>], best: &[
 }
 
 /// Test diagnostic: prints the chains and the frames' candidates of a segment inside
-/// `INTONE_DEBUG_CHAINS` (`from,to` seconds of the block) when it is set.
+/// `NOTEBEND_DEBUG_CHAINS` (`from,to` seconds of the block) when it is set.
 #[cfg(test)]
 fn debug_chains(seg: &Segment, step: f64, links: &ChainLinks, chains: &[Vec<Node>], best: &[Node]) {
-    let Ok(w) = std::env::var("INTONE_DEBUG_CHAINS") else { return };
+    let Ok(w) = std::env::var("NOTEBEND_DEBUG_CHAINS") else { return };
     let v: Vec<f64> = w.split(',').map(|x| x.parse().unwrap()).collect();
     if seg.end < v[0] || v[1] < seg.start {
         return;

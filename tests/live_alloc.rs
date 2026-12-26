@@ -1,7 +1,7 @@
 //! Isolate the counting allocator from every other test binary. The callback must
 //! neither allocate nor free, including on the first block and during automation.
 
-use intone::live::{Processor, Settings};
+use notebend::live::{Processor, Settings};
 use std::alloc::{GlobalAlloc, Layout, System};
 use std::cell::Cell;
 use std::f32::consts::TAU;

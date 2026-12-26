@@ -1,12 +1,12 @@
-# Intone for Global Speed
+# Notebend for Global Speed
 
-Build from the Intone root with Rust and Cargo. The browser uses the local
+Build from the Notebend root with Rust and Cargo. The browser uses the local
 `staticCh/intone.wasm` asset. A normal Global Speed build needs no Rust tools.
 
 ```sh
 rustup target add wasm32-unknown-unknown
-cargo build --locked -p intone-browser --profile web --target wasm32-unknown-unknown
-install -m 644 target/wasm32-unknown-unknown/web/intone_browser.wasm ../gs/staticCh/intone.wasm
+cargo build --locked -p notebend-browser --profile web --target wasm32-unknown-unknown
+install -m 644 target/wasm32-unknown-unknown/web/notebend_browser.wasm ../gs/staticCh/intone.wasm
 cd ../gs
 npm run dev
 node --test tools/e2e/voice.test.mjs

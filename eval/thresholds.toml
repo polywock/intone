@@ -1,4 +1,4 @@
-# Pass/fail limits of `intone-eval compare` (and `truth`). Each metric has its own limit.
+# Pass/fail limits of `notebend-eval compare` (and `truth`). Each metric has its own limit.
 # Distributions are held to a percentile; a single flipped note counts against the flip budget.
 #
 # Two tiers. The reference does not agree with itself: under -100 dBFS dither it changes keys,

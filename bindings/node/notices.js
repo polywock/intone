@@ -1,4 +1,4 @@
-// THIRD-PARTY-NOTICES, for what's compiled into intone.wasm: each library's licence as its author wrote it, and where its
+// THIRD-PARTY-NOTICES, for what's compiled into notebend.wasm: each library's licence as its author wrote it, and where its
 // source is, which Symphonia's licence asks for.
 import {execFileSync} from 'node:child_process';
 import {readFileSync, readdirSync} from 'node:fs';
@@ -22,7 +22,7 @@ function compiledIn(root) {
 		found.add(id);
 		for (const {pkg, dep_kinds: kinds} of nodes.get(id).deps) if (kinds.some(({kind}) => kind === null)) visit(pkg);
 	};
-	visit(packages.find(({name}) => name === 'intone-node').id);
+	visit(packages.find(({name}) => name === 'notebend-node').id);
 	return [...found].map((id) => byId.get(id)).filter(({source}) => source).sort((a, b) => a.name.localeCompare(b.name));
 }
 
@@ -51,7 +51,7 @@ export function notices(root) {
 	texts.set(`Copyright (c) 2005-2020 Rich Felker, et al.\nCopyright (c) wasi-libc contributors\n\n${terms}`, ['wasi-libc and the parts of musl in it, MIT: https://github.com/WebAssembly/wasi-libc']);
 	const line = '-'.repeat(80);
 	return [
-		'intone.wasm has these libraries compiled into it, unchanged. Each is its authors\', under the licence below it, and\nits source is at the address beside it.',
+		'notebend.wasm has these libraries compiled into it, unchanged. Each is its authors\', under the licence below it, and\nits source is at the address beside it.',
 		...[...texts].map(([text, of]) => `${of.join('\n')}\n\n${text}`),
 	].join(`\n\n${line}\n\n`) + '\n';
 }

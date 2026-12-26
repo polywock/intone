@@ -10,11 +10,11 @@ use std::thread::{Scope, ScopedJoinHandle};
 /// Worker threads get the 8 MiB stack of a main thread rather than the 2 MiB of a spawned one.
 const WORKER_STACK: usize = 8 << 20;
 
-/// Threads to use: `INTONE_THREADS` if positive, else [`std::thread::available_parallelism`],
+/// Threads to use: `NOTEBEND_THREADS` if positive, else [`std::thread::available_parallelism`],
 /// capped on macOS at the performance cores (efficiency cores would hold up each join).
 pub(crate) fn threads() -> usize {
     static N: OnceLock<usize> = OnceLock::new();
-    *N.get_or_init(|| parse_threads(std::env::var("INTONE_THREADS").ok().as_deref()).unwrap_or_else(default_threads))
+    *N.get_or_init(|| parse_threads(std::env::var("NOTEBEND_THREADS").ok().as_deref()).unwrap_or_else(default_threads))
 }
 
 fn parse_threads(v: Option<&str>) -> Option<usize> {
@@ -59,7 +59,7 @@ fn spawn_worker<'scope, T: Send + 'scope>(
     scope: &'scope Scope<'scope, '_>,
     f: impl FnOnce() -> T + Send + 'scope,
 ) -> std::io::Result<ScopedJoinHandle<'scope, T>> {
-    std::thread::Builder::new().name("intone-worker".into()).stack_size(WORKER_STACK).spawn_scoped(scope, f)
+    std::thread::Builder::new().name("notebend-worker".into()).stack_size(WORKER_STACK).spawn_scoped(scope, f)
 }
 
 /// Runs `a` on a worker thread and `b` here; in turn if one thread is allowed or none can spawn.

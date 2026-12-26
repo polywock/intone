@@ -1,14 +1,14 @@
 //! The command line's contract: JSON documents and their keys, error codes and exit statuses,
 //! and the WAVE output formats.
 
-use intone_testkit::cases::{audio_path, input};
-use intone_testkit::{ScratchDir, candidate_bin, sha256_hex};
+use notebend_testkit::cases::{audio_path, input};
+use notebend_testkit::{ScratchDir, candidate_bin, sha256_hex};
 use std::ffi::OsStr;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
 
 fn bin() -> Command {
-    Command::new(candidate_bin(env!("CARGO_BIN_EXE_intone")))
+    Command::new(candidate_bin(env!("CARGO_BIN_EXE_notebend")))
 }
 /// The binary with its detection cache in `cache`.
 fn with_cache(cache: &Path) -> Command {
@@ -139,7 +139,7 @@ fn a_corrupt_cache_entry_is_replaced_with_a_warning_on_stderr() {
             serde_json::from_slice::<serde_json::Value>(&o.stdout).unwrap();
         } else {
             assert!(
-                stderr.starts_with("intone: warning: cache: ") && stderr.ends_with("replacing the entry\n"),
+                stderr.starts_with("notebend: warning: cache: ") && stderr.ends_with("replacing the entry\n"),
                 "{stderr}"
             );
         }
@@ -155,10 +155,10 @@ fn cache_path_reports_entries_and_clear_removes_them() {
     assert_eq!(keys(&v), ["command", "root"]);
     assert_eq!(v["command"], "cache path");
     assert_eq!(v["root"], cd.display().to_string());
-    let o = bin().env("INTONE_CACHE_DIR", dir.join("env")).args(["cache", "path"]).output().unwrap();
+    let o = bin().env("NOTEBEND_CACHE_DIR", dir.join("env")).args(["cache", "path"]).output().unwrap();
     assert_eq!(String::from_utf8_lossy(&o.stdout).trim(), dir.join("env").display().to_string());
     let o = bin()
-        .env("INTONE_CACHE_DIR", dir.join("env"))
+        .env("NOTEBEND_CACHE_DIR", dir.join("env"))
         .arg("--cache-dir")
         .arg(&cd)
         .args(["cache", "path"])

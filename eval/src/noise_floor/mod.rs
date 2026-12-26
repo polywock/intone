@@ -25,8 +25,8 @@ use crate::pair::{BinaryId, Pair};
 use crate::run::{self, InputRec};
 use crate::stats;
 use crate::thresholds::{Op, Thresholds};
-use intone_testkit::wav::{self, Audio};
-use intone_testkit::{XorShift64, fsx, sha256_hex};
+use notebend_testkit::wav::{self, Audio};
+use notebend_testkit::{XorShift64, fsx, sha256_hex};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
@@ -705,7 +705,7 @@ pub(crate) fn measure(
 fn about(refr: RefRun<'_>, runs: usize) -> String {
     let dir = refr.dir.strip_prefix(crate::workspace()).unwrap_or(refr.dir);
     format!(
-        "The reference's own noise floor: {} compared with its recorded run ({}) under {runs} imperceptible perturbations of every input. Written by `intone-eval noise-floor`; read by `compare` for the two-tier verdict of eval/thresholds.toml ([noise_floor]).",
+        "The reference's own noise floor: {} compared with its recorded run ({}) under {runs} imperceptible perturbations of every input. Written by `notebend-eval noise-floor`; read by `compare` for the two-tier verdict of eval/thresholds.toml ([noise_floor]).",
         file_name(&refr.record.binary),
         dir.display()
     )

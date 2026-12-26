@@ -14,9 +14,9 @@
 
 use crate::loudness::integrated_lufs;
 use crate::stats::{SILENCE_DB, Summary, db10, mean, percentile};
-use intone_testkit::fft::{Fft, hann};
-use intone_testkit::wav::Audio;
-use intone_testkit::yin::{YinFrame, hz_to_cents};
+use notebend_testkit::fft::{Fft, hann};
+use notebend_testkit::wav::Audio;
+use notebend_testkit::yin::{YinFrame, hz_to_cents};
 use serde::{Deserialize, Serialize};
 
 /// Render-vs-reference metrics of one file.
@@ -454,7 +454,7 @@ pub(crate) fn compare_measured(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use intone_testkit::yin::track;
+    use notebend_testkit::yin::track;
 
     fn sine(sr: u32, hz: f64, amp: f64, n: usize) -> Vec<f32> {
         (0..n).map(|i| (amp * (2.0 * std::f64::consts::PI * hz * i as f64 / f64::from(sr)).sin()) as f32).collect()
@@ -474,7 +474,7 @@ mod tests {
     fn a_small_gain_change_gives_the_expected_residual() {
         let sr = 48000;
         // Noise, so every bin is well above the LSD floor.
-        let mut rng = intone_testkit::XorShift64::new(3);
+        let mut rng = notebend_testkit::XorShift64::new(3);
         let a = Audio { sr, channels: 2, data: (0..96000).map(|_| (0.2 * rng.signed()) as f32).collect() };
         // -40 dB: c = 1.01 r.
         let b = Audio { sr, channels: 2, data: a.data.iter().map(|x| x * 1.01).collect() };

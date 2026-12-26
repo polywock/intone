@@ -1,5 +1,5 @@
 """Shared helpers for the evaluation corpus: manifest I/O, ffmpeg conversion, hashing, and the
-records of the onset ground truth (`onset_truth.py` writes them, `intone-eval onset-truth` reads them).
+records of the onset ground truth (`onset_truth.py` writes them, `notebend-eval onset-truth` reads them).
 
 The corpus lives in `corpus/`. `corpus/manifest.json` is committed and records, for every clip, where
 it came from (URL and license, or the generation prompt), how it was cut and converted, and the

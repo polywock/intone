@@ -1,4 +1,4 @@
-//! RIFF/WAVE reading and writing, independent of Intone's codec: integer PCM (8 to 32 bit) and
+//! RIFF/WAVE reading and writing, independent of Notebend's codec: integer PCM (8 to 32 bit) and
 //! IEEE float, plain or extensible.
 
 use std::path::Path;

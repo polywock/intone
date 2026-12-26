@@ -1,12 +1,12 @@
-# Using Intone
+# Using Notebend
 
-The full reference of the `intone` command: every option, the files it reads and writes, its
+The full reference of the `notebend` command: every option, the files it reads and writes, its
 JSON output, the cache and the exit codes. The [README](../README.md) has a shorter tour.
 
 ## Commands
 
 ```
-intone [--cache-dir DIR] [--json] [--no-cache] [--lock-timeout SECS] <command>
+notebend [--cache-dir DIR] [--json] [--no-cache] [--lock-timeout SECS] <command>
 
   detect <audio> [--force]          detect and cache a file (optional warm-up)
   notes  <audio> [INDEX]            list the notes, or show one note in full
@@ -19,12 +19,12 @@ intone [--cache-dir DIR] [--json] [--no-cache] [--lock-timeout SECS] <command>
 
 | global option | meaning | default |
 |---|---|---|
-| `--cache-dir DIR` | cache directory (see [Cache](#cache)) | `$INTONE_CACHE_DIR`, else `intone` in the temporary directory |
+| `--cache-dir DIR` | cache directory (see [Cache](#cache)) | `$NOTEBEND_CACHE_DIR`, else `notebend` in the temporary directory |
 | `--json` | print one JSON document on stdout, and errors and warnings as JSON on stderr | off |
 | `--no-cache` | detect without reading or writing the cache | off |
 | `--lock-timeout SECS` | seconds to wait for another process that is detecting the same file | 1800 |
 
-`intone --help` and `intone <command> --help` describe every option; `-h` gives a summary.
+`notebend --help` and `notebend <command> --help` describe every option; `-h` gives a summary.
 
 For live audio, see [the stream format and Rust callback](live.md).
 
@@ -34,14 +34,14 @@ File input can be WAV (PCM or float, read directly), or MP3, AAC / M4A, ALAC, FL
 ## Notes
 
 ```
-$ intone notes voice.mp3
+$ notebend notes voice.mp3
 tuning +36.00 ct   tempo 117.33 BPM   key A# Major
 index    start s  length s  pitch         F1 Hz  F2 Hz  F3 Hz  sibilant Hz  flags
     0      0.000     0.156  B3 +41ct        464   1637   2738            -
     1      0.156     0.218  B3 +17ct        765   1626   2124        821/-  sibilant-part
     ...
-$ intone notes voice.mp3 3            # note 3 in full
-$ intone --json notes voice.mp3       # all notes as JSON
+$ notebend notes voice.mp3 3            # note 3 in full
+$ notebend --json notes voice.mp3       # all notes as JSON
 ```
 
 Notes cover the whole file in time order, including silent stretches. Indices start at 0. Pitches use
@@ -69,12 +69,12 @@ The other columns describe the note's timbre; `-` stands for what a note does no
 ## Beats
 
 ```
-$ intone beats song.mp3
+$ notebend beats song.mp3
 tempo 128.00 BPM   34 beats   confidence 0.95
 0.214
 0.683
 ...
-$ intone --json beats song.mp3        # {"bpm": 128.0, "beats": [0.214, ...], "confidence": 0.95}
+$ notebend --json beats song.mp3        # {"bpm": 128.0, "beats": [0.214, ...], "confidence": 0.95}
 ```
 
 `notes` hears one melody and finds its tempo in the notes. `beats` takes any music, with drums and
@@ -92,41 +92,41 @@ and the output ends with the last note, so timing edits can make it longer or sh
 
 ```
 # edits applied to every note
-intone render voice.mp3 -o out.wav --pitch 3                          # up a minor third (semitones)
-intone render voice.mp3 -o out.wav --modulation 50 --drift 0         # vibrato % (100 = unchanged)
-intone render voice.mp3 -o out.wav --formant -250 --amplitude -6     # cents, dB
+notebend render voice.mp3 -o out.wav --pitch 3                          # up a minor third (semitones)
+notebend render voice.mp3 -o out.wav --modulation 50 --drift 0         # vibrato % (100 = unchanged)
+notebend render voice.mp3 -o out.wav --formant -250 --amplitude -6     # cents, dB
 
 # per note (repeatable; overrides the global options for that note)
-intone render voice.mp3 -o out.wav --pitch 2 --note 3:pitch=-1,formant=100 --note 7:amplitude=-3
+notebend render voice.mp3 -o out.wav --pitch 2 --note 3:pitch=-1,formant=100 --note 7:amplitude=-3
 
 # pitch correction and tools (slider %)
-intone render voice.mp3 -o out.wav --pitch-center 100 --pitch-drift 50
-intone render voice.mp3 -o out.wav --pitch-center 100 --snap-to-key
-intone render voice.mp3 -o out.wav --snap-scale 0,2,4,5,7,9,11       # snap to C major
-intone render voice.mp3 -o out.wav --leveling-loud 50 --leveling-quiet 100
-intone render voice.mp3 -o out.wav --quantize 1/16:100               # or auto:100
-intone render voice.mp3 -o out.wav --attack-speed 50 --attack-notes 2,5
-intone render voice.mp3 -o out.wav --fade-in --fade-out --fade-notes 1 --sibilant -50
-intone render voice.mp3 -o out.wav --de-ess 60                        # tame the "s", keep the "sh"
-intone render voice.mp3 -o out.wav --contour -100                     # the melody mirrored (0: a monotone)
-intone render voice.mp3 -o out.wav --formant-follow -60               # high notes from a larger voice
-intone render voice.mp3 -o out.wav --pitch-center 100 --modulation 0 --pitch-transition 0   # pitch that steps
-intone render voice.mp3 -o out.wav --retune 0 --key A:minor            # hard-tuned to A minor
-intone render voice.mp3 -o out.wav --retune 0 --preserve-vibrato 100   # lock the center and keep the vibrato
-intone render voice.mp3 -o out.wav --retune 12 --humanize 70 --flex-tune 25 --retune-confidence 80
-intone render voice.mp3 -o out.wav --vibrato 40                       # vibrato on held notes (40:6 for 6 Hz)
-intone render voice.mp3 -o out.wav --arpeggio 1/16                    # held notes stepped through the key's chords
-intone render voice.mp3 -o out.wav --harmony 3,5:40 --bloom 100       # a third and a fifth above, on held notes
-intone render voice.mp3 -o out.wav --double 50                        # a second take under the lead
-intone render voice.mp3 -o out.wav --voice-size 12 --pitch 5 --vowel-guard   # a smaller, higher voice
-intone render voice.mp3 -o out.wav --retune 0 --modulation 0 --scatter 2:50  # a robotic voice leaping between syllables
-intone render voice.mp3 -o out.wav --ring 1.5:50                      # metallic, in tune
-intone render voice.mp3 -o out.wav --sub 60 --wobble 300              # an octave under, the vowel wobbling
-intone render voice.mp3 -o out.wav --gate 1/16 --freeze 0.3           # chopped on sixteenths, long notes frozen
-intone render voice.mp3 -o out.wav --preset machine --ring 2:40       # a named sound, with a flag on top
+notebend render voice.mp3 -o out.wav --pitch-center 100 --pitch-drift 50
+notebend render voice.mp3 -o out.wav --pitch-center 100 --snap-to-key
+notebend render voice.mp3 -o out.wav --snap-scale 0,2,4,5,7,9,11       # snap to C major
+notebend render voice.mp3 -o out.wav --leveling-loud 50 --leveling-quiet 100
+notebend render voice.mp3 -o out.wav --quantize 1/16:100               # or auto:100
+notebend render voice.mp3 -o out.wav --attack-speed 50 --attack-notes 2,5
+notebend render voice.mp3 -o out.wav --fade-in --fade-out --fade-notes 1 --sibilant -50
+notebend render voice.mp3 -o out.wav --de-ess 60                        # tame the "s", keep the "sh"
+notebend render voice.mp3 -o out.wav --contour -100                     # the melody mirrored (0: a monotone)
+notebend render voice.mp3 -o out.wav --formant-follow -60               # high notes from a larger voice
+notebend render voice.mp3 -o out.wav --pitch-center 100 --modulation 0 --pitch-transition 0   # pitch that steps
+notebend render voice.mp3 -o out.wav --retune 0 --key A:minor            # hard-tuned to A minor
+notebend render voice.mp3 -o out.wav --retune 0 --preserve-vibrato 100   # lock the center and keep the vibrato
+notebend render voice.mp3 -o out.wav --retune 12 --humanize 70 --flex-tune 25 --retune-confidence 80
+notebend render voice.mp3 -o out.wav --vibrato 40                       # vibrato on held notes (40:6 for 6 Hz)
+notebend render voice.mp3 -o out.wav --arpeggio 1/16                    # held notes stepped through the key's chords
+notebend render voice.mp3 -o out.wav --harmony 3,5:40 --bloom 100       # a third and a fifth above, on held notes
+notebend render voice.mp3 -o out.wav --double 50                        # a second take under the lead
+notebend render voice.mp3 -o out.wav --voice-size 12 --pitch 5 --vowel-guard   # a smaller, higher voice
+notebend render voice.mp3 -o out.wav --retune 0 --modulation 0 --scatter 2:50  # a robotic voice leaping between syllables
+notebend render voice.mp3 -o out.wav --ring 1.5:50                      # metallic, in tune
+notebend render voice.mp3 -o out.wav --sub 60 --wobble 300              # an octave under, the vowel wobbling
+notebend render voice.mp3 -o out.wav --gate 1/16 --freeze 0.3           # chopped on sixteenths, long notes frozen
+notebend render voice.mp3 -o out.wav --preset machine --ring 2:40       # a named sound, with a flag on top
 
 # all settings from a file, with flags on top
-intone render voice.mp3 -o out.wav --edits edits.json --pitch-center 100
+notebend render voice.mp3 -o out.wav --edits edits.json --pitch-center 100
 ```
 
 Note edits, for every note or (with `--note`) for one:
@@ -425,7 +425,7 @@ triplets (`1/8T`), or `auto` to choose it from the tempo. Other grids, such as `
 | `--channels MODE` | `stereo`, `mono` | `stereo` |
 
 ```
-intone render voice.mp3 -o out.wav --pitch 1 --rate 44100 --bits 16 --channels mono
+notebend render voice.mp3 -o out.wav --pitch 1 --rate 44100 --bits 16 --channels mono
 ```
 
 * Rendering happens at the output rate, so nothing is resampled afterwards.
@@ -496,10 +496,10 @@ anchors are needed, increasing in both quarter and time.
 Detection takes time; a render from cached detection takes milliseconds. `detect`, `notes` and `render`
 share one cache.
 
-* **Location**: `--cache-dir DIR`, else `$INTONE_CACHE_DIR`, else a `intone` folder in the
+* **Location**: `--cache-dir DIR`, else `$NOTEBEND_CACHE_DIR`, else a `notebend` folder in the
   temporary directory (`$TMPDIR` on macOS and Linux, `%TEMP%` on Windows).
 * **Keys** are based on the file's contents, so renaming or moving a file keeps its cache entry. Changing
-  the file or upgrading Intone creates a new entry.
+  the file or upgrading Notebend creates a new entry.
 * **Concurrency**: several processes can use the cache at once. If one is already detecting a file, the
   others wait for it (up to `--lock-timeout` seconds, default 1800).
 * **In Node** there are no file locks, so several processes that start on one new file each detect it.
@@ -586,7 +586,7 @@ warning `code` `unsupported`.
 | 5 | a feature this tool does not support (see Limitations) |
 | 8 | `cache path --check`: the file is not cached |
 
-A reader that closes the output early (`intone notes voice.mp3 | head`) is not an error: the command
+A reader that closes the output early (`notebend notes voice.mp3 | head`) is not an error: the command
 stops quietly and exits 0.
 
 ## Effects

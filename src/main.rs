@@ -1,5 +1,5 @@
-//! The `intone` binary: [`intone::cli::main`].
+//! The `notebend` binary: [`notebend::cli::main`].
 
 fn main() -> std::process::ExitCode {
-    intone::cli::main()
+    notebend::cli::main()
 }

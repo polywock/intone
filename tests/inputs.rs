@@ -5,20 +5,20 @@
 //! Through the library, the unedited render of each input is its source, and an edit of one note
 //! leaves the notes well after it as the unedited render has them.
 
-use intone::cache::{Cache, CacheKey};
-use intone::notes_doc::notes_document;
-use intone::settings::{Edits, MacroSettings, NoteEdit};
-use intone::{Detection, MusicalContext};
-use intone_eval::NullLimits;
-use intone_testkit::cases::{self, Case, Input, audio_path, case_args, cases_of, input};
-use intone_testkit::{OncePerInput, ScratchDir, sha256_hex, wav};
+use notebend::cache::{Cache, CacheKey};
+use notebend::notes_doc::notes_document;
+use notebend::settings::{Edits, MacroSettings, NoteEdit};
+use notebend::{Detection, MusicalContext};
+use notebend_eval::NullLimits;
+use notebend_testkit::cases::{self, Case, Input, audio_path, case_args, cases_of, input};
+use notebend_testkit::{OncePerInput, ScratchDir, sha256_hex, wav};
 use serde_json::Value;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
-/// `intone --cache-dir <cache> --json`, for a command to be added.
-fn intone_json(cache: &Path) -> Command {
-    let mut c = Command::new(env!("CARGO_BIN_EXE_intone"));
+/// `notebend --cache-dir <cache> --json`, for a command to be added.
+fn notebend_json(cache: &Path) -> Command {
+    let mut c = Command::new(env!("CARGO_BIN_EXE_notebend"));
     c.arg("--cache-dir").arg(cache).arg("--json");
     c
 }
@@ -54,10 +54,15 @@ impl<'a> Cli<'a> {
         Cli { inp, audio: audio_path(inp).display().to_string(), dir, cache }
     }
 
-    /// The JSON document of a successful `intone --json <args>`.
+    /// The JSON document of a successful `notebend --json <args>`.
     fn run(&self, args: &[String]) -> Value {
-        let o = intone_json(&self.cache).args(args).output().unwrap();
-        assert!(o.status.success(), "intone {args:?} failed ({:?}): {}", o.status, String::from_utf8_lossy(&o.stderr));
+        let o = notebend_json(&self.cache).args(args).output().unwrap();
+        assert!(
+            o.status.success(),
+            "notebend {args:?} failed ({:?}): {}",
+            o.status,
+            String::from_utf8_lossy(&o.stderr)
+        );
         serde_json::from_slice(&o.stdout).unwrap()
     }
 
@@ -68,7 +73,7 @@ impl<'a> Cli<'a> {
         let d = self.run(&["detect".into(), audio.clone()]);
         assert_eq!(d["cache"], "miss", "{}: cold cache", inp.name);
         let doc = self.run(&["notes".into(), audio.clone()]);
-        assert_eq!(doc["schema_version"], intone::notes_doc::NOTES_SCHEMA_VERSION);
+        assert_eq!(doc["schema_version"], notebend::notes_doc::NOTES_SCHEMA_VERSION);
         assert_eq!(doc["source"], *audio, "{}: notes document source", inp.name);
         let key = CacheKey::for_file(Path::new(audio)).unwrap();
         assert_eq!(key.audio_sha256(), inp.sha256, "{}: input sha256", inp.name);
@@ -163,27 +168,27 @@ fn first_sound(x: &[f32], sr: u32, level: f64) -> f64 {
 fn pipeline(name: &str) -> &'static (Detection, MusicalContext) {
     static DETECTED: OncePerInput<(Detection, MusicalContext)> = OncePerInput::new();
     DETECTED.get_or_init(name, || {
-        let audio = intone::load(audio_path(input(name))).unwrap_or_else(|e| panic!("{name}: load: {e}"));
-        let det = intone::detect(audio).unwrap_or_else(|e| panic!("{name}: detect: {e}"));
-        let ctx = intone::analyze_context(&det).unwrap_or_else(|e| panic!("{name}: context: {e}"));
+        let audio = notebend::load(audio_path(input(name))).unwrap_or_else(|e| panic!("{name}: load: {e}"));
+        let det = notebend::detect(audio).unwrap_or_else(|e| panic!("{name}: detect: {e}"));
+        let ctx = notebend::analyze_context(&det).unwrap_or_else(|e| panic!("{name}: context: {e}"));
         (det, ctx)
     })
 }
 
-/// The null test of `got` against `want` (interleaved alike), as `intone-eval` measures it.
-fn null(got: &[f32], want: &[f32], channels: usize, sr: u32) -> intone_eval::Null {
+/// The null test of `got` against `want` (interleaved alike), as `notebend-eval` measures it.
+fn null(got: &[f32], want: &[f32], channels: usize, sr: u32) -> notebend_eval::Null {
     assert_eq!(got.len(), want.len(), "null of renders of different lengths");
     let audio = |data: &[f32]| wav::Audio { sr, channels: u16::try_from(channels).unwrap(), data: data.to_vec() };
-    intone_eval::null(&audio(want), &audio(got)).unwrap()
+    notebend_eval::null(&audio(want), &audio(got)).unwrap()
 }
 
 /// The unedited render at the source's own rate.
 fn unedited(det: &Detection, ctx: &MusicalContext) -> Vec<f32> {
     let sr = det.audio().sr();
-    intone::render(det, &Edits::default(), &MacroSettings::default(), Some(ctx), sr).unwrap().into_samples()
+    notebend::render(det, &Edits::default(), &MacroSettings::default(), Some(ctx), sr).unwrap().into_samples()
 }
 
-/// The unedited render must match the source within `intone-eval`'s identity null limits.
+/// The unedited render must match the source within `notebend-eval`'s identity null limits.
 fn check_identity(name: &str, det: &Detection, identity: &[f32]) {
     let audio = det.audio();
     assert_eq!(identity.len(), audio.samples().len(), "{name}: identity render length");
@@ -215,7 +220,8 @@ fn check_locality(name: &str, det: &Detection, ctx: &MusicalContext, identity: &
     let mut edits = vec![None; k + 1];
     edits[k] = Some(NoteEdit { pitch_cents: 100.0, ..NoteEdit::default() });
     let audio = det.audio();
-    let edited = intone::render(det, &Edits::PerNote(edits), &MacroSettings::default(), Some(ctx), audio.sr()).unwrap();
+    let edited =
+        notebend::render(det, &Edits::PerNote(edits), &MacroSettings::default(), Some(ctx), audio.sr()).unwrap();
     assert_eq!(edited.samples().len(), identity.len(), "{name}: edited render length");
     let from = notes[k + UNREACHED_AFTER].start as usize * audio.n_channels();
     let n = null(&edited.samples()[from..], &identity[from..], audio.n_channels(), audio.sr());
@@ -237,7 +243,7 @@ fn check_input(name: &str) {
     check_cli(input(name), det, ctx);
 }
 
-intone_testkit::input_tests!(
+notebend_testkit::input_tests!(
     check_input;
     fast: arabella_input, tone_a3_220hz_input, tts_indian_input, sfx_knocks_input;
     slow: girl_humming_input, man_nonsense_input, miguel_input, squeeky_alien_input, tone_a2_110hz_input,
@@ -285,7 +291,7 @@ fn manifest_is_complete() {
         assert!(seen.insert((&c.input, &c.case)), "{}/{}: duplicate case", c.input, c.case);
     }
     // Every edits file of `cases/edits/<input>/` is the edits of one of the input's cases.
-    let edits_dir = intone_testkit::testdata().join("cases/edits");
+    let edits_dir = notebend_testkit::testdata().join("cases/edits");
     let mut files: Vec<PathBuf> = std::fs::read_dir(&edits_dir)
         .unwrap()
         .flat_map(|d| std::fs::read_dir(d.unwrap().path()).unwrap())
@@ -309,7 +315,7 @@ fn cold_cache_parallel_renders_detect_once() {
         ["pitch_up3", "formant_down250", "pitch_center100_drift0", "attack_speed_up50", "fade_in", "pitch_down6"];
     let render = |edit: &str, out: &Path| {
         let case = cases_of("arabella").into_iter().find(|c| c.case == *edit).unwrap();
-        let mut cmd = intone_json(&cache);
+        let mut cmd = notebend_json(&cache);
         cmd.arg("render").arg(audio).arg("-o").arg(out);
         cmd.args(case_args(case));
         cmd.stdout(std::process::Stdio::piped()).stderr(std::process::Stdio::piped());

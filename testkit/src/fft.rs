@@ -1,6 +1,6 @@
 //! Plain radix-2 complex FFT in `f64`, for the pitch tracker and evaluation spectra.
 //!
-//! Independent of Intone's FFT on purpose.
+//! Independent of Notebend's FFT on purpose.
 
 /// A precomputed FFT of one power-of-two size.
 #[derive(Clone, Debug)]

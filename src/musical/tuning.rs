@@ -185,13 +185,13 @@ mod tests {
 
     #[test]
     fn the_tuning_of_the_test_inputs_is_a_whole_cent_offset_of_their_histogram() {
-        intone_testkit::cases::manifest().inputs.iter().filter(|i| i.fast).for_each(|i| check(&i.name));
+        notebend_testkit::cases::manifest().inputs.iter().filter(|i| i.fast).for_each(|i| check(&i.name));
     }
 
     #[test]
     #[ignore = "slow inputs (run with --include-ignored)"]
     fn the_tuning_of_the_slow_test_inputs_is_a_whole_cent_offset_of_their_histogram() {
-        intone_testkit::cases::manifest().inputs.iter().filter(|i| !i.fast).for_each(|i| check(&i.name));
+        notebend_testkit::cases::manifest().inputs.iter().filter(|i| !i.fast).for_each(|i| check(&i.name));
     }
 
     #[test]

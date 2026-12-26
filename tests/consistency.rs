@@ -1,6 +1,6 @@
 //! The build's notes and tempo maps on the committed ElevenLabs clips under changes whose effect is
 //! known, with no labels: the same music must give the same result wherever the analysis frames
-//! fall. Measured by `intone-eval notes-consistency` and `tempo-consistency` on the 25 clips
+//! fall. Measured by `notebend-eval notes-consistency` and `tempo-consistency` on the 25 clips
 //! (`testdata/cases/cases.json`). Variations:
 //!
 //! * **speed**: the same samples declared at another rate;
@@ -17,11 +17,11 @@
 //!
 //! These are stability measures, not correctness: the truth tests judge right from wrong.
 //!
-//! `INTONE_CANDIDATE_BIN` replaces the binary under test.
+//! `NOTEBEND_CANDIDATE_BIN` replaces the binary under test.
 
-use intone_eval::accuracy::{self, NotesConsistency, TempoConsistency, TempoScores};
-use intone_testkit::floors::Floors;
-use intone_testkit::{ScratchDir, candidate_bin, cases};
+use notebend_eval::accuracy::{self, NotesConsistency, TempoConsistency, TempoScores};
+use notebend_testkit::floors::Floors;
+use notebend_testkit::{ScratchDir, candidate_bin, cases};
 
 /// Shift, noise-lead and trim lengths, seconds: none a multiple of 0.2 s.
 const LENGTHS: [f64; 4] = [0.07, 0.31, 0.53, 0.89];
@@ -124,7 +124,7 @@ fn check_tempo(f: &mut Floors, t: &TempoConsistency) {
 #[test]
 fn committed_clips_meet_the_consistency_floors() {
     let dir = ScratchDir::new("consistency");
-    let bin = candidate_bin(env!("CARGO_BIN_EXE_intone"));
+    let bin = candidate_bin(env!("CARGO_BIN_EXE_notebend"));
     let inputs = clips();
     let mut f = Floors::new("consistency");
     let n = accuracy::notes_consistency(&bin, &inputs, &LENGTHS, &LENGTHS, &LENGTHS, &dir.join("notes"))

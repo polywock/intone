@@ -1,7 +1,7 @@
 use super::*;
 use crate::analysis::PostInfo;
 use crate::util::index::signed;
-use intone_testkit::XorShift64;
+use notebend_testkit::XorShift64;
 use std::f64::consts::TAU;
 
 /// Formant (frequency, bandwidth) pairs in Hz of three vowels.

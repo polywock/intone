@@ -1,5 +1,5 @@
 [package]
-name = "intone-node"
+name = "notebend-node"
 version = "0.1.0"
 edition = "2024"
 license = "MIT"
@@ -9,7 +9,7 @@ publish = false
 crate-type = ["cdylib"]
 
 [dependencies]
-intone = { path = "../.." }
+notebend = { path = "../.." }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1.0.154"
 

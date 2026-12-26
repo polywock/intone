@@ -18,10 +18,10 @@
 use crate::notes::{Detection, TempoMap};
 use crate::stats::median;
 use crate::thresholds::{Op, Thresholds};
-use intone::settings::MacroSettings;
-use intone_testkit::synth::GroundTruth;
-use intone_testkit::wav::Audio;
-use intone_testkit::yin::{Yin, YinConfig, YinFrame, hz_to_cents};
+use notebend::settings::MacroSettings;
+use notebend_testkit::synth::GroundTruth;
+use notebend_testkit::wav::Audio;
+use notebend_testkit::yin::{Yin, YinConfig, YinFrame, hz_to_cents};
 use serde::{Deserialize, Serialize};
 
 /// What a render case asks for.

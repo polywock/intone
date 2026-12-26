@@ -2,7 +2,7 @@
 members = [".", "testkit", "eval", "bindings/browser", "bindings/node"]
 
 [package]
-name = "intone"
+name = "notebend"
 version = "0.1.0"
 edition = "2024"
 # The cache's file locks need Rust 1.89.
@@ -14,13 +14,13 @@ publish = false
 
 [features]
 default = ["cli"]
-# The `intone` command line; `--no-default-features` drops `clap` and `symphonia`.
+# The `notebend` command line; `--no-default-features` drops `clap` and `symphonia`.
 cli = ["dep:clap", "decode"]
 # Loading files other than WAVE. A host that decodes its own audio needs none of it.
 decode = ["dep:symphonia"]
 
 [[bin]]
-name = "intone"
+name = "notebend"
 path = "src/main.rs"
 required-features = ["cli"]
 
@@ -40,9 +40,9 @@ libc = "0.2.191"
 
 [dev-dependencies]
 # Shared test helpers.
-intone-testkit = { path = "testkit" }
+notebend-testkit = { path = "testkit" }
 # Golden and ground-truth tests.
-intone-eval = { path = "eval" }
+notebend-eval = { path = "eval" }
 
 # Unwinding: a panic exits with status 101, and `util::par` re-raises worker panics.
 [profile.release]

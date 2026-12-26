@@ -94,11 +94,11 @@ fn dump(path: &std::path::Path) -> Value {
     })
 }
 
-/// Writes each listed file's steps (`INTONE_DIAG_INPUTS`) to `INTONE_DIAG_OUT/<stem>.json`.
+/// Writes each listed file's steps (`NOTEBEND_DIAG_INPUTS`) to `NOTEBEND_DIAG_OUT/<stem>.json`.
 #[test]
-#[ignore = "diagnostic: INTONE_DIAG_INPUTS names a list of audio files"]
+#[ignore = "diagnostic: NOTEBEND_DIAG_INPUTS names a list of audio files"]
 fn note_boundary_steps() {
-    let (Ok(list), Ok(out)) = (std::env::var("INTONE_DIAG_INPUTS"), std::env::var("INTONE_DIAG_OUT")) else {
+    let (Ok(list), Ok(out)) = (std::env::var("NOTEBEND_DIAG_INPUTS"), std::env::var("NOTEBEND_DIAG_OUT")) else {
         return;
     };
     let paths: Vec<std::path::PathBuf> =

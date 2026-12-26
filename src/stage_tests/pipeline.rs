@@ -16,7 +16,7 @@ use crate::render::settings::{Edits, MacroSettings, TempoSpec};
 use crate::render::{EXPORT_RATE, control, curves, model, scheduling, tools};
 use crate::testutil::pipeline;
 use crate::util::index::signed;
-use intone_testkit::cases::{self, Input, cases_of, input};
+use notebend_testkit::cases::{self, Input, cases_of, input};
 
 /// The flag bits a separation may carry.
 const KNOWN_FLAGS: u8 = SepFlags::ANY_ONSET.union(SepFlags::PITCH_CHANGE).union(SepFlags::SIBILANT).bits();
@@ -290,7 +290,7 @@ fn check_input(name: &str) {
     check_render(name, det, ctx);
 }
 
-intone_testkit::input_tests!(
+notebend_testkit::input_tests!(
     check_input;
     fast: arabella_input, tone_a3_220hz_input;
     slow: girl_humming_input, man_nonsense_input, miguel_input, squeeky_alien_input, tone_a2_110hz_input,

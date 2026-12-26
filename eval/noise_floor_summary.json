@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "about": "The reference's own noise floor: intone-v1 compared with its recorded run (corpus/reference) under 12 imperceptible perturbations of every input. Written by `intone-eval noise-floor`; read by `compare` for the two-tier verdict of eval/thresholds.toml ([noise_floor]).",
+  "about": "The reference's own noise floor: intone-v1 compared with its recorded run (corpus/reference) under 12 imperceptible perturbations of every input. Written by `notebend-eval noise-floor`; read by `compare` for the two-tier verdict of eval/thresholds.toml ([noise_floor]).",
   "reference": {
     "path": "intone-v1",
     "sha256": "3a835eac57bc3a5fac75e685738c5b1dd509bdc7db229377d31d1617fed8625b"

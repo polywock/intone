@@ -521,7 +521,7 @@ fn absorb(keep: &mut Separation, dropped: &Separation) {
 mod tests {
     use super::*;
     use crate::analysis::engine::envelope::tests::reference_point_rms;
-    use intone_testkit::XorShift64;
+    use notebend_testkit::XorShift64;
 
     /// Quiet noise with loud noise bursts of 3000 samples every 9000, the first at sample 0.
     fn signal(seed: u64, n: usize) -> Vec<f64> {

@@ -1,5 +1,5 @@
 //! Independent f0 tracker (YIN, de Cheveigné & Kawahara 2002), so evaluation can check rendered
-//! audio without trusting Intone's own pitch detection.
+//! audio without trusting Notebend's own pitch detection.
 //!
 //! Per frame: the difference function over a window, its cumulative-mean normalization, the first
 //! dip below [`YinConfig::threshold`], and a parabolic refinement. The period is then re-measured

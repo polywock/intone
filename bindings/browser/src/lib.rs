@@ -3,7 +3,7 @@
 mod formant;
 
 use formant::Formant;
-use intone::live::{Processor, Settings};
+use notebend::live::{Processor, Settings};
 use std::{cell::RefCell, f64::consts::TAU};
 
 const FRAMES: usize = 128;

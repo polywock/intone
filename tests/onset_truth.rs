@@ -1,12 +1,12 @@
 //! The build's note onsets against timed speech: ElevenLabs TTS whose word onsets were measured
-//! acoustically (`tools/corpus/onset_truth.py`), scored by `intone_eval::accuracy::onset_truth`.
+//! acoustically (`tools/corpus/onset_truth.py`), scored by `notebend_eval::accuracy::onset_truth`.
 //! Gold onsets of words that
 //! start with a voiced sound, under two definitions: `energy_20` (envelope 20 dB below the word's
 //! peak) and `voicing` (voicing starts).
 //!
 //! * [`committed_timed_speech_meets_the_onset_floors`]: the committed clips, always.
 //! * [`local_onset_truth_meets_the_onset_floors`]: the full local set, when its audio is there
-//!   (`$INTONE_CORPUS_DIR`); otherwise it says why and passes.
+//!   (`$NOTEBEND_CORPUS_DIR`); otherwise it says why and passes.
 //!
 //! # The floors
 //!
@@ -16,11 +16,11 @@
 //! Onsets moved 10 ms earlier break recall and the median under both definitions; 10 ms later,
 //! the `energy_20` p95; boundaries jittered 3 to 12 ms, the medians.
 //!
-//! `INTONE_CANDIDATE_BIN` replaces the binary under test.
+//! `NOTEBEND_CANDIDATE_BIN` replaces the binary under test.
 
-use intone_eval::accuracy::{self, TierScores};
-use intone_testkit::floors::Floors;
-use intone_testkit::{ScratchDir, candidate_bin};
+use notebend_eval::accuracy::{self, TierScores};
+use notebend_testkit::floors::Floors;
+use notebend_testkit::{ScratchDir, candidate_bin};
 use std::path::{Path, PathBuf};
 
 /// Floors on one definition.
@@ -71,7 +71,7 @@ fn check(f: &mut Floors, key: &str, t: &TierScores, l: &Limits) {
 /// Scores the candidate on `truth` (relative to `root`) at `rates`, holding it to `limits`.
 fn score(test: &'static str, truth: &Path, root: &Path, rates: &[&str], limits: [&Limits; 2]) {
     let dir = ScratchDir::new("onset-truth");
-    let bin = candidate_bin(env!("CARGO_BIN_EXE_intone"));
+    let bin = candidate_bin(env!("CARGO_BIN_EXE_notebend"));
     let keys = ["energy_20", "voicing"];
     let r = accuracy::onset_truth(&bin, truth, root, rates, &keys, &dir).unwrap_or_else(|e| panic!("{test}: {e}"));
     let mut f = Floors::new(test);
@@ -92,9 +92,9 @@ fn committed_timed_speech_meets_the_onset_floors() {
     score("onset truth (committed)", &truth, &root, &["44100"], [&committed::ENERGY_20, &committed::VOICING]);
 }
 
-/// The local corpus: `$INTONE_CORPUS_DIR`, or the workspace's `corpus/`.
+/// The local corpus: `$NOTEBEND_CORPUS_DIR`, or the workspace's `corpus/`.
 fn local_corpus() -> (PathBuf, PathBuf) {
-    match std::env::var_os("INTONE_CORPUS_DIR") {
+    match std::env::var_os("NOTEBEND_CORPUS_DIR") {
         Some(dir) => (PathBuf::from(&dir).join("onset_truth.json"), PathBuf::from(dir)),
         None => accuracy::local_onset_truth(),
     }
@@ -107,7 +107,7 @@ fn local_onset_truth_meets_the_onset_floors() {
     if !truth.exists() || !probe.is_dir() {
         eprintln!(
             "local onset truth: SKIPPED, nothing checked: no {} or no {} (the corpus audio is local; set \
-             INTONE_CORPUS_DIR to a corpus directory that has it)",
+             NOTEBEND_CORPUS_DIR to a corpus directory that has it)",
             truth.display(),
             probe.display()
         );

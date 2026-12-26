@@ -1021,7 +1021,7 @@ pub enum RetuneMode {
     /// Follow each detected note through vibrato, with hysteresis between scale tones.
     #[default]
     Modern,
-    /// Intone's original effect. Choose the nearest tone at each voiced point.
+    /// Notebend's original effect. Choose the nearest tone at each voiced point.
     Classic,
 }
 

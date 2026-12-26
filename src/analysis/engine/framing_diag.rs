@@ -47,10 +47,10 @@ fn counterpart(p: &Pitched, other: &[Pitched]) -> &'static str {
     }
 }
 
-/// Diagnostic: for `INTONE_FRAMING_INPUTS`, the pitched onsets the first block creates as is and
-/// after `INTONE_FRAMING_SHIFT` points of silence, and what the other run has in their place.
+/// Diagnostic: for `NOTEBEND_FRAMING_INPUTS`, the pitched onsets the first block creates as is and
+/// after `NOTEBEND_FRAMING_SHIFT` points of silence, and what the other run has in their place.
 #[test]
-#[ignore = "diagnostic: INTONE_FRAMING_INPUTS names a list of audio files"]
+#[ignore = "diagnostic: NOTEBEND_FRAMING_INPUTS names a list of audio files"]
 fn pitched_onsets_under_framing() {
     let Some(paths) = input_paths() else { return };
     let points: f64 = shift_points(0.5);
@@ -136,18 +136,18 @@ pub(crate) fn first_block_separations(
     (seps, span.len as f64 / sr - shift, recorded)
 }
 
-/// Diagnostic: block `INTONE_BLOCK` of `INTONE_FRAMING_FILE` after `INTONE_FRAMING_SHIFT`
-/// points of silence. Prints its segments and, over `INTONE_DEBUG_CHAINS` (`from,to` seconds,
-/// which also makes the tracker print chains), cents and quality every `INTONE_DEBUG_EVERY`
+/// Diagnostic: block `NOTEBEND_BLOCK` of `NOTEBEND_FRAMING_FILE` after `NOTEBEND_FRAMING_SHIFT`
+/// points of silence. Prints its segments and, over `NOTEBEND_DEBUG_CHAINS` (`from,to` seconds,
+/// which also makes the tracker print chains), cents and quality every `NOTEBEND_DEBUG_EVERY`
 /// points.
 #[test]
-#[ignore = "diagnostic: INTONE_FRAMING_FILE names an audio file"]
+#[ignore = "diagnostic: NOTEBEND_FRAMING_FILE names an audio file"]
 fn octave_debug_block() {
-    let Ok(path) = std::env::var("INTONE_FRAMING_FILE") else { return };
-    let k: usize = std::env::var("INTONE_BLOCK").map_or(0, |s| s.parse().expect("a block"));
+    let Ok(path) = std::env::var("NOTEBEND_FRAMING_FILE") else { return };
+    let k: usize = std::env::var("NOTEBEND_BLOCK").map_or(0, |s| s.parse().expect("a block"));
     let points: f64 = shift_points(0.0);
-    let every: usize = std::env::var("INTONE_DEBUG_EVERY").map_or(10, |s| s.parse().expect("points"));
-    let window: Vec<f64> = std::env::var("INTONE_DEBUG_CHAINS")
+    let every: usize = std::env::var("NOTEBEND_DEBUG_EVERY").map_or(10, |s| s.parse().expect("points"));
+    let window: Vec<f64> = std::env::var("NOTEBEND_DEBUG_CHAINS")
         .map_or(vec![0.0, 10.0], |w| w.split(',').map(|x| x.parse().unwrap()).collect());
     let a = load(std::path::Path::new(&path));
     let sr = f64::from(a.sr);

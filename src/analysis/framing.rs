@@ -48,23 +48,23 @@ pub(crate) fn load(path: &Path) -> Audio {
     crate::audio::load(path).unwrap_or_else(|e| panic!("{}: {e}", path.display()))
 }
 
-/// The audio files listed in the file `INTONE_FRAMING_INPUTS` names; `None` when it is unset.
+/// The audio files listed in the file `NOTEBEND_FRAMING_INPUTS` names; `None` when it is unset.
 pub(crate) fn input_paths() -> Option<Vec<PathBuf>> {
-    let list = std::env::var("INTONE_FRAMING_INPUTS").ok()?;
+    let list = std::env::var("NOTEBEND_FRAMING_INPUTS").ok()?;
     Some(std::fs::read_to_string(list).expect("the list").lines().map(PathBuf::from).collect())
 }
 
-/// The shift `INTONE_FRAMING_SHIFT` gives, in grid points, else `default`.
+/// The shift `NOTEBEND_FRAMING_SHIFT` gives, in grid points, else `default`.
 pub(crate) fn shift_points<T: FromStr>(default: T) -> T
 where
     T::Err: std::fmt::Debug,
 {
-    std::env::var("INTONE_FRAMING_SHIFT").map_or(default, |s| s.parse().expect("a number of points"))
+    std::env::var("NOTEBEND_FRAMING_SHIFT").map_or(default, |s| s.parse().expect("a number of points"))
 }
 
-/// Whether `INTONE_FRAMING_VERBOSE` asks for details.
+/// Whether `NOTEBEND_FRAMING_VERBOSE` asks for details.
 pub(crate) fn verbose() -> bool {
-    std::env::var("INTONE_FRAMING_VERBOSE").is_ok()
+    std::env::var("NOTEBEND_FRAMING_VERBOSE").is_ok()
 }
 
 /// Which of sorted times `a` and `b` match within [`TOLERANCE_S`], one to one, closest first.
@@ -215,8 +215,8 @@ fn notes_move_with_half_a_grid_point_of_silence() {
     let names = ["arabella", "girl_humming", "man_nonsense", "miguel", "squeeky_alien"];
     let paths: Vec<PathBuf> = names
         .iter()
-        .filter(|n| !intone_testkit::cases::is_absent(n))
-        .map(|n| intone_testkit::cases::audio_path(intone_testkit::cases::input(n)).to_path_buf())
+        .filter(|n| !notebend_testkit::cases::is_absent(n))
+        .map(|n| notebend_testkit::cases::audio_path(notebend_testkit::cases::input(n)).to_path_buf())
         .collect();
     let pooled = pooled_agreement(&paths, 0.5);
     let of = |step: &str| pooled.iter().find(|(s, _)| *s == step).map(|&(_, c)| c.f()).expect("a step");
@@ -228,9 +228,9 @@ fn notes_move_with_half_a_grid_point_of_silence() {
 const SEPARATIONS_FLOOR: f64 = 0.91;
 const NOTES_FLOOR: f64 = 0.88;
 
-/// Diagnostic: per-step agreement over the files in `INTONE_FRAMING_INPUTS`, after the shift.
+/// Diagnostic: per-step agreement over the files in `NOTEBEND_FRAMING_INPUTS`, after the shift.
 #[test]
-#[ignore = "diagnostic: INTONE_FRAMING_INPUTS names a list of audio files"]
+#[ignore = "diagnostic: NOTEBEND_FRAMING_INPUTS names a list of audio files"]
 fn framing_by_step() {
     let Some(paths) = input_paths() else { return };
     let points: f64 = shift_points(0.5);
@@ -320,7 +320,7 @@ fn mismatches(path: &Path, points: f64) -> (MismatchTally, Vec<String>) {
 
 /// Diagnostic: unmatched refined starts by separation kind, and whether one moved (<50 ms).
 #[test]
-#[ignore = "diagnostic: INTONE_FRAMING_INPUTS names a list of audio files"]
+#[ignore = "diagnostic: NOTEBEND_FRAMING_INPUTS names a list of audio files"]
 fn framing_mismatch_kinds() {
     let Some(paths) = input_paths() else { return };
     let points: f64 = shift_points(0.5);
@@ -339,11 +339,11 @@ fn framing_mismatch_kinds() {
     }
 }
 
-/// Diagnostic: detects `INTONE_FRAMING_FILE`, as is and after the shift.
+/// Diagnostic: detects `NOTEBEND_FRAMING_FILE`, as is and after the shift.
 #[test]
-#[ignore = "diagnostic: INTONE_FRAMING_FILE names an audio file"]
+#[ignore = "diagnostic: NOTEBEND_FRAMING_FILE names an audio file"]
 fn framing_debug_one() {
-    let Ok(path) = std::env::var("INTONE_FRAMING_FILE") else { return };
+    let Ok(path) = std::env::var("NOTEBEND_FRAMING_FILE") else { return };
     let points: f64 = shift_points(0.5);
     let a = load(Path::new(&path));
     let frames = lead_frames(points, f64::from(a.sr));
@@ -492,13 +492,13 @@ impl ChosenStarts {
 }
 
 /// Diagnostic: first-block chosen starts, as is and shifted, with the shifted run given the curves
-/// named in `INTONE_ORACLES` (sets split by `;`, names by `,`).
+/// named in `NOTEBEND_ORACLES` (sets split by `;`, names by `,`).
 #[test]
-#[ignore = "diagnostic: INTONE_FRAMING_INPUTS names a list of audio files"]
+#[ignore = "diagnostic: NOTEBEND_FRAMING_INPUTS names a list of audio files"]
 fn framing_oracles() {
     let Some(paths) = input_paths() else { return };
     let points: f64 = shift_points(0.5);
-    let oracles: Vec<Vec<String>> = std::env::var("INTONE_ORACLES")
+    let oracles: Vec<Vec<String>> = std::env::var("NOTEBEND_ORACLES")
         .unwrap_or_default()
         .split(';')
         .map(|set| set.split(',').filter(|n| !n.is_empty()).map(String::from).collect())
@@ -578,11 +578,11 @@ impl AddAssign for CurveDiff {
 
 /// Diagnostic: point-for-point differences of the first block's curves, as is and shifted.
 #[test]
-#[ignore = "diagnostic: INTONE_FRAMING_INPUTS names a list of audio files"]
+#[ignore = "diagnostic: NOTEBEND_FRAMING_INPUTS names a list of audio files"]
 fn framing_curve_diffs() {
     let Some(paths) = input_paths() else { return };
     let points: usize = shift_points(1);
-    let voiced_only = std::env::var("INTONE_VOICED_ONLY").is_ok();
+    let voiced_only = std::env::var("NOTEBEND_VOICED_ONLY").is_ok();
     let names = ["first_quality", "quality", "cents", "period", "stable", "energy", "low_ratio", "high_ratio"];
     let per_file: Vec<Vec<CurveDiff>> = par::map(paths.len(), |k| {
         let a = load(&paths[k]);
@@ -628,7 +628,7 @@ fn segment_relation(w: &Segment, i: &Segment, path: &Path) -> &'static str {
 
 /// Diagnostic: pitch relation of segments starting within 10 ms, and whether the anchor moved.
 #[test]
-#[ignore = "diagnostic: INTONE_FRAMING_INPUTS names a list of audio files"]
+#[ignore = "diagnostic: NOTEBEND_FRAMING_INPUTS names a list of audio files"]
 fn framing_segment_pitches() {
     let Some(paths) = input_paths() else { return };
     let points: f64 = shift_points(1.0);
@@ -681,7 +681,7 @@ fn holding_segments(was: &BlockRun, is: &BlockRun, t: f64) -> &'static str {
 
 /// Diagnostic: voiced points off by over 50 cents after the shift, by segment relation.
 #[test]
-#[ignore = "diagnostic: INTONE_FRAMING_INPUTS names a list of audio files"]
+#[ignore = "diagnostic: NOTEBEND_FRAMING_INPUTS names a list of audio files"]
 fn framing_cents_differences() {
     let Some(paths) = input_paths() else { return };
     let points: usize = shift_points(1);
@@ -726,7 +726,7 @@ fn chain_relation(cw: &ChainChoice, ci: &ChainChoice) -> &'static str {
 /// Diagnostic: segments starting together but tracked over 50 cents apart after the shift, and
 /// whether the runs chose differently among the same chains or saw different ones.
 #[test]
-#[ignore = "diagnostic: INTONE_FRAMING_INPUTS names a list of audio files"]
+#[ignore = "diagnostic: NOTEBEND_FRAMING_INPUTS names a list of audio files"]
 fn framing_chain_choices() {
     let Some(paths) = input_paths() else { return };
     let points: f64 = shift_points(1.0);
@@ -817,7 +817,7 @@ fn stability_peak(c: &Curves, lead_s: f64, a: f64, b: f64) -> f64 {
 
 /// Diagnostic: stable runs with no overlap in the other run, with lengths and peaks.
 #[test]
-#[ignore = "diagnostic: INTONE_FRAMING_INPUTS names a list of audio files"]
+#[ignore = "diagnostic: NOTEBEND_FRAMING_INPUTS names a list of audio files"]
 fn framing_stable_runs() {
     let Some(paths) = input_paths() else { return };
     let points: f64 = shift_points(10.24);
@@ -894,7 +894,7 @@ impl AddAssign for CentsChanges {
 
 /// Diagnostic: how tracked pitch moves under TPDF dither at −100 dBFS RMS, by cents difference.
 #[test]
-#[ignore = "diagnostic: INTONE_FRAMING_INPUTS names a list of audio files"]
+#[ignore = "diagnostic: NOTEBEND_FRAMING_INPUTS names a list of audio files"]
 fn dither_cents_differences() {
     let Some(paths) = input_paths() else { return };
     // Per file: changes on the grid, and on the slices.
@@ -903,7 +903,7 @@ fn dither_cents_differences() {
         let sr = f64::from(a.sr);
         // The sum of two uniform draws of this half width has an RMS of 1e-5.
         let h = 1e-5 * 1.5f64.sqrt();
-        let mut g = intone_testkit::XorShift64::new(0x5eed + k as u64);
+        let mut g = notebend_testkit::XorShift64::new(0x5eed + k as u64);
         let dithered: Vec<f32> = a.mono.iter().map(|&x| x + (h * (g.signed() + g.signed())) as f32).collect();
         let (e0, e1) = (engine::analyze(&a.mono, sr).unwrap(), engine::analyze(&dithered, sr).unwrap());
         let grid = CentsChanges::of(&e0.cents, &e0.curves.quality, &e1.cents, &e1.curves.quality);

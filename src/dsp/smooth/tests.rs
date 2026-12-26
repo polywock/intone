@@ -3,7 +3,7 @@
 use super::*;
 use crate::dsp::test_curves::curve;
 use crate::util::index::{get_signed, index_of, signed};
-use intone_testkit::{XorShift64, assert_f64_eq};
+use notebend_testkit::{XorShift64, assert_f64_eq};
 use std::f64::consts::{FRAC_PI_2, TAU};
 
 #[test]

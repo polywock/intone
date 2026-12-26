@@ -2,10 +2,10 @@
 //! (precision in [`super`]).
 
 use crate::audio_cmp::{BandFrames, F0Frame, Measured};
-use intone_testkit::yin::{cents_to_hz, hz_to_cents};
+use notebend_testkit::yin::{cents_to_hz, hz_to_cents};
 use std::collections::BTreeMap;
 
-const MAGIC: &[u8] = b"intone-golden-measures 1\n";
+const MAGIC: &[u8] = b"notebend-golden-measures 1\n";
 
 /// Steps of the stored band energies, per dB.
 const DB_STEPS: f64 = 32.0;
@@ -163,18 +163,18 @@ pub(super) fn decode(b: &[u8]) -> Result<BTreeMap<String, Measured>, String> {
 mod tests {
     use super::*;
     use crate::audio_cmp;
-    use intone_testkit::wav;
+    use notebend_testkit::wav;
 
     #[test]
     fn measures_round_trip_within_their_precision() {
-        let mut rng = intone_testkit::XorShift64::new(11);
+        let mut rng = notebend_testkit::XorShift64::new(11);
         let sr = 48000;
         let a = wav::Audio {
             sr,
             channels: 2,
             data: (0..2 * 30000).map(|i| (0.3 * rng.signed() * f64::from(i % 7)) as f32).collect(),
         };
-        let yin = intone_testkit::yin::track(&a.mono(), sr);
+        let yin = notebend_testkit::yin::track(&a.mono(), sr);
         let mut m = audio_cmp::measure(&a, &yin);
         m.bands.total[3] = 0.0;
         let mut map = BTreeMap::new();
@@ -219,7 +219,7 @@ mod tests {
         };
         let r = tone(220.0, 0.2);
         let c = tone(220.0 * 2f64.powf(2.0 / 1200.0), 0.2 * 10f64.powf(0.3 / 20.0));
-        let (yr, yc) = (intone_testkit::yin::track(&r.mono(), sr), intone_testkit::yin::track(&c.mono(), sr));
+        let (yr, yc) = (notebend_testkit::yin::track(&r.mono(), sr), notebend_testkit::yin::track(&c.mono(), sr));
         let mask = [(0.2, 0.9), (1.1, 1.8)];
         let mut map = BTreeMap::new();
         map.insert("r".to_string(), audio_cmp::measure(&r, &yr));

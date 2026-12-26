@@ -820,12 +820,12 @@ mod tests {
 
     #[test]
     fn key_intermediates_rank_the_detected_key() {
-        intone_testkit::cases::manifest().inputs.iter().filter(|i| i.fast).for_each(|i| check(&i.name));
+        notebend_testkit::cases::manifest().inputs.iter().filter(|i| i.fast).for_each(|i| check(&i.name));
     }
 
     #[test]
     #[ignore = "slow inputs (run with --include-ignored)"]
     fn key_intermediates_rank_the_detected_key_on_slow_inputs() {
-        intone_testkit::cases::manifest().inputs.iter().filter(|i| !i.fast).for_each(|i| check(&i.name));
+        notebend_testkit::cases::manifest().inputs.iter().filter(|i| !i.fast).for_each(|i| check(&i.name));
     }
 }

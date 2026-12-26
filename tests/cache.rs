@@ -4,20 +4,20 @@
 //! The processes are this test binary again, running only [`child_process`], which looks the file
 //! up through [`Cache::get_or_create`] with a slow, logging detection.
 
-use intone::cache::{Cache, CacheKey, CacheStatus};
-use intone_testkit::cases::{audio_path, input};
-use intone_testkit::{ScratchDir, sha256_hex};
+use notebend::cache::{Cache, CacheKey, CacheStatus};
+use notebend_testkit::cases::{audio_path, input};
+use notebend_testkit::{ScratchDir, sha256_hex};
 use std::io::Write;
 use std::path::PathBuf;
 use std::process::{Command, Stdio};
 use std::time::Duration;
 
 /// Set (to the cache directory) in the environment of a child process.
-const CHILD_CACHE_DIR: &str = "INTONE_TEST_CHILD_CACHE_DIR";
+const CHILD_CACHE_DIR: &str = "NOTEBEND_TEST_CHILD_CACHE_DIR";
 /// The input file the child looks up.
-const CHILD_AUDIO: &str = "INTONE_TEST_CHILD_AUDIO";
+const CHILD_AUDIO: &str = "NOTEBEND_TEST_CHILD_AUDIO";
 /// The file the child's detection appends a line to.
-const CHILD_LOG: &str = "INTONE_TEST_CHILD_LOG";
+const CHILD_LOG: &str = "NOTEBEND_TEST_CHILD_LOG";
 /// How long the child's detection sleeps, so that the others find it running.
 const DETECT_DELAY: Duration = Duration::from_millis(400);
 /// Starts the line a child reports its result on: `<prefix> <cache status> <entry SHA-256>`.
@@ -35,7 +35,7 @@ fn child_process() {
         let mut f = std::fs::OpenOptions::new().create(true).append(true).open(&log).expect("open the detect log");
         writeln!(f, "detect pid={}", std::process::id()).expect("write the detect log");
         std::thread::sleep(DETECT_DELAY);
-        intone::detect_file(&audio)
+        notebend::detect_file(&audio)
     };
     let (entry, status) = Cache::new(cache_dir).get_or_create(&key, &audio, detect, || {}).unwrap();
     let hash = sha256_hex(&bincode::serialize(&entry).unwrap());

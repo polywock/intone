@@ -1,7 +1,7 @@
 //! The binary cache entry: a magic string, the cache format, the payload length and its SHA-256,
 //! then the bincode payload.
 
-use super::{CACHE_FORMAT, CacheKey, INTONE_VERSION};
+use super::{CACHE_FORMAT, CacheKey, NOTEBEND_VERSION};
 use crate::Analysis;
 use crate::util::par;
 use serde::{Deserialize, Serialize};
@@ -9,7 +9,7 @@ use sha2::{Digest, Sha256};
 use std::path::Path;
 use std::time::{SystemTime, UNIX_EPOCH};
 
-const MAGIC: &[u8; 13] = b"INTONE-CACHE\0";
+const MAGIC: &[u8; 15] = b"NOTEBEND-CACHE\0";
 const SUM_LEN: usize = 32;
 
 /// The human-readable `meta.json` written next to each entry.
@@ -18,7 +18,7 @@ pub(super) struct EntryMeta {
     pub(super) key: String,
     pub(super) audio_sha256: String,
     pub(super) source_path: String,
-    pub(super) intone_version: String,
+    pub(super) notebend_version: String,
     pub(super) cache_format: u32,
     /// When the entry was stored, in whole seconds since the Unix epoch.
     pub(super) created_unix: u64,
@@ -35,7 +35,7 @@ impl EntryMeta {
             key: key.key.clone(),
             audio_sha256: key.audio_sha256.clone(),
             source_path: source_path.display().to_string(),
-            intone_version: INTONE_VERSION.into(),
+            notebend_version: NOTEBEND_VERSION.into(),
             cache_format: CACHE_FORMAT,
             // A clock before 1970 reads as 1970.
             created_unix: SystemTime::now().duration_since(UNIX_EPOCH).map_or(0, |d| d.as_secs()),
@@ -49,7 +49,7 @@ impl EntryMeta {
 #[non_exhaustive]
 pub enum EntryError {
     /// The file does not start like a cache entry.
-    #[error("not an intone cache entry")]
+    #[error("not a notebend cache entry")]
     NotAnEntry,
     /// The entry was written by a build with another entry layout.
     #[error("cache format {0}, expected {CACHE_FORMAT}")]
@@ -107,8 +107,8 @@ mod tests {
         let good = encode_entry(&data).unwrap();
         assert_eq!(parse_entry(&good).unwrap(), data);
         let msg = |b: &[u8]| parse_entry(b).unwrap_err().to_string();
-        assert_eq!(msg(&good[..20]), "not an intone cache entry");
-        assert_eq!(msg(b"INTONE-CACHE"), "not an intone cache entry");
+        assert_eq!(msg(&good[..20]), "not a notebend cache entry");
+        assert_eq!(msg(b"NOTEBEND-CACHE"), "not a notebend cache entry");
         let mut other = good.clone();
         let wrong = (CACHE_FORMAT as u8).wrapping_add(1);
         other[MAGIC.len()] = wrong;

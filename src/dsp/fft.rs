@@ -115,7 +115,7 @@ mod tests {
     use super::*;
 
     fn signal(n: usize, seed: u32) -> Vec<f64> {
-        let mut rng = intone_testkit::XorShift64::new(u64::from(seed));
+        let mut rng = notebend_testkit::XorShift64::new(u64::from(seed));
         (0..n).map(|_| rng.uniform(-0.5, 0.5)).collect()
     }
 

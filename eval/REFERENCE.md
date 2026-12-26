@@ -1,8 +1,8 @@
 # The reference build
 
-`intone-eval compare` and the golden tests (`tests/golden.rs`) hold every build to one frozen
+`notebend-eval compare` and the golden tests (`tests/golden.rs`) hold every build to one frozen
 **reference build**: its recorded run over the corpus (`corpus/reference`, rebuilt by
-`intone-eval reference`), its noise floor (`eval/noise_floor_summary.json`) and the golden data
+`notebend-eval reference`), its noise floor (`eval/noise_floor_summary.json`) and the golden data
 of the test inputs (`testdata/golden/`). The frozen binary lives in `.reference/` (gitignored) and
 is rebuilt from its tag.
 
@@ -19,7 +19,7 @@ seeds pass. Against its own run it passes `compare` with 0 differences.
 English (`singing-truth --set csd-en`, 100 songs) are scored once per change, after the work, to
 judge it; they must stay out of every test, which would make them development sets. The accuracy
 floors in `tests/` use the tempo-truth dev set, Molina and CSD Korean only, and
-`intone_eval::accuracy` offers no entry for the held-out sets.
+`notebend_eval::accuracy` offers no entry for the held-out sets.
 
 A reference changes only on evidence that the new build is at least as right where the right answer
 is known. Every other build is held to the current one.
@@ -76,7 +76,7 @@ The merged build becomes `reference-vN`, with `N` one more than the current refe
 1. Tag the merge `reference-vN`, build it and record it as in
    [Rebuilding a reference](#rebuilding-a-reference): its binary, recorded run, noise floor and
    golden data.
-2. Point everything that names the reference at it (`git grep -e reference-v -e intone-v`): the
+2. Point everything that names the reference at it (`git grep -e reference-v -e intone-v -e notebend-v`): the
    table above, `eval/thresholds.toml`, the golden binary path (`eval/src/golden/mod.rs`),
    `testdata/README.md` and the docs of the accuracy floors.
 3. The accuracy floors in `tests/` record the reference's scores: record the new ones, and raise
@@ -89,18 +89,18 @@ The commit message of the promotion records the evidence: the measures of
 
 ## Rebuilding a reference
 
-`reference-v1` was built before this repository's first commit, so its source isn't here. Its binary is kept
-locally, and what it found is in `testdata/golden/`.
+`reference-v1` was built before this repository's first commit, when this was called Intone,
+so its source isn't here. Its binary is kept locally, and what it found is in `testdata/golden/`.
 
 The frozen binary is rebuilt from its tag, then its recorded run, its noise floor and the golden
 data from the binary (for `reference-vN`):
 
 ```
-git checkout reference-vN && cargo build --release && cp target/release/intone .reference/intone-vN
-cargo run --release -p intone-eval -- reference --bin .reference/intone-vN --out corpus/reference
-cargo run --release -p intone-eval -- noise-floor --bin .reference/intone-vN \
+git checkout reference-vN && cargo build --release && cp target/release/notebend .reference/notebend-vN
+cargo run --release -p notebend-eval -- reference --bin .reference/notebend-vN --out corpus/reference
+cargo run --release -p notebend-eval -- noise-floor --bin .reference/notebend-vN \
     --reference corpus/reference --out corpus/reports/noise-floor
-cargo run --release -p intone-eval -- golden --bin .reference/intone-vN
+cargo run --release -p notebend-eval -- golden --bin .reference/notebend-vN
 ```
 
 The noise floor's defaults are 9 dither seeds, the last two held out.

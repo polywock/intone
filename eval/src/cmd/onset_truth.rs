@@ -1,4 +1,4 @@
-//! `intone-eval onset-truth`: scores the note onsets of builds against timed speech
+//! `notebend-eval onset-truth`: scores the note onsets of builds against timed speech
 //! (`corpus/onset_truth.json`, or the subset in `testdata/cases/onset_truth.json`).
 //!
 //! Each build runs `notes --json --no-cache` on every clip at every rate; the start of each note
@@ -28,8 +28,8 @@ use crate::cli::OnsetTruthArgs;
 use crate::run;
 use crate::stats::{Interval, resamples};
 use crate::tempo::{Build, notes_document};
-use intone_testkit::fsx;
-use intone_testkit::stats::percentile_sorted;
+use notebend_testkit::fsx;
+use notebend_testkit::stats::percentile_sorted;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::collections::{BTreeMap, BTreeSet};

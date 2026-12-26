@@ -9,7 +9,7 @@
   keeps the clips' records as they are, with `files` holding that copy alone (its path relative to
   `testdata/`, the FLAC's SHA-256, and its input name in `cases.json`).
 
-Every file is FLAC (`flac -8`, lossless: Intone detects a whole clip exactly as its corpus WAV).
+Every file is FLAC (`flac -8`, lossless: Notebend detects a whole clip exactly as its corpus WAV).
 The FLAC bytes, and so the SHA-256s in `cases.json`, depend on the `flac` version (its vendor
 string); after regenerating, regenerate the golden data too (`testdata/README.md`).
 

@@ -1,11 +1,11 @@
-//! Test helpers for Intone's unit and integration tests, and the evaluation harness (`eval/`):
+//! Test helpers for Notebend's unit and integration tests, and the evaluation harness (`eval/`):
 //! WAVE files ([`wav`]), FFT ([`fft`]), seeded generators ([`XorShift64`]), synthetic singing with
 //! exact ground truth ([`synth`]), an independent YIN tracker ([`yin`]), percentiles ([`stats`]),
 //! file helpers ([`fsx`]) and accuracy floors ([`floors`]). Test-only: the per-input test generator
 //! ([`input_tests!`]), scratch directories ([`ScratchDir`]), test data ([`testdata`]) and
 //! bit-exact comparisons ([`assert_f64_eq`]).
 //!
-//! Nothing here knows Intone's types.
+//! Nothing here knows Notebend's types.
 
 pub mod cases;
 pub mod fft;
@@ -139,7 +139,7 @@ pub const fn input_name(test: &'static str) -> &'static str {
 /// Fresh empty scratch directory (unique per process and thread).
 fn scratch(tag: &str) -> PathBuf {
     let thread = format!("{:?}", std::thread::current().id()).replace(|c: char| !c.is_ascii_alphanumeric(), "");
-    let d = std::env::temp_dir().join(format!("intone-test-{tag}-{}-{thread}", std::process::id()));
+    let d = std::env::temp_dir().join(format!("notebend-test-{tag}-{}-{thread}", std::process::id()));
     let _ = std::fs::remove_dir_all(&d);
     std::fs::create_dir_all(&d).unwrap();
     d
@@ -179,9 +179,9 @@ impl Drop for ScratchDir {
     }
 }
 
-/// The binary under test: `$INTONE_CANDIDATE_BIN` if set, else `built`.
+/// The binary under test: `$NOTEBEND_CANDIDATE_BIN` if set, else `built`.
 pub fn candidate_bin(built: &str) -> PathBuf {
-    std::env::var_os("INTONE_CANDIDATE_BIN").map_or_else(|| PathBuf::from(built), PathBuf::from)
+    std::env::var_os("NOTEBEND_CANDIDATE_BIN").map_or_else(|| PathBuf::from(built), PathBuf::from)
 }
 
 /// `v` narrowed to `f32`.

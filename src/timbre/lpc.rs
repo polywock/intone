@@ -145,7 +145,7 @@ fn roots(c: &[f64]) -> Option<Vec<Complex64>> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use intone_testkit::XorShift64;
+    use notebend_testkit::XorShift64;
 
     /// Predictor order: one less than its lags.
     fn order(lpc: &BandLpc) -> usize {

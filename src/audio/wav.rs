@@ -447,7 +447,7 @@ mod tests {
 
     #[test]
     fn wav_bytes_round_trip_with_the_canonical_layout() {
-        let mut rng = intone_testkit::XorShift64::new(7);
+        let mut rng = notebend_testkit::XorShift64::new(7);
         for n_channels in [1usize, 2, 3] {
             let samples: Vec<f32> = (0..301 * n_channels).map(|_| rng.signed() as f32 * 1.2).collect();
             let r = Interleaved::new(44100, n_channels, samples).unwrap();

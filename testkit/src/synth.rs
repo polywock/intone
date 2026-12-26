@@ -154,7 +154,7 @@ pub struct Scenario {
     pub noises: Vec<NoiseEvent>,
     /// The tempo the notes were written at, if they follow a beat grid.
     pub bpm: Option<f64>,
-    /// Key as Intone names it (`"A# Major"`), if clearly in one.
+    /// Key as Notebend names it (`"A# Major"`), if clearly in one.
     pub key: Option<&'static str>,
 }
 
@@ -1023,7 +1023,7 @@ fn repeated_consonants() -> Scenario {
     let mut s = Score::new("repeated_consonants", "the same pitch repeated, separated only by 's' and 'sh'", 44100, 8);
     s.attack_s = 0.02;
     s.release_s = 0.015;
-    // Vibrato: Intone ignores sibilants when a file's pitch is very steady.
+    // Vibrato: Notebend ignores sibilants when a file's pitch is very steady.
     s.vibrato = Some(vib(5.5, 35.0, 0.08));
     s.note(55.0, 0.35);
     for i in 0..7 {

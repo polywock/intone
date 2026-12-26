@@ -25,7 +25,7 @@ use std::time::{Duration, Instant};
 /// Bump when a stored type, the notes document or detection output changes. The key uses this and
 /// the package version, not the build, so old builds' entries would otherwise be read back.
 const CACHE_FORMAT: u32 = 64;
-const INTONE_VERSION: &str = env!("CARGO_PKG_VERSION");
+const NOTEBEND_VERSION: &str = env!("CARGO_PKG_VERSION");
 /// Temp and trash dirs older than this belong to a dead process; newer ones may be live.
 const STALE_AGE: Duration = Duration::from_secs(3600);
 /// How long [`Cache::get_or_create`] waits for another process's detection, by default.
@@ -74,7 +74,7 @@ impl CacheKey {
     #[must_use]
     pub fn for_bytes(bytes: &[u8]) -> CacheKey {
         let audio_sha256 = crate::util::sha256_hex(bytes);
-        let key = format!("{audio_sha256}-f{CACHE_FORMAT}-v{INTONE_VERSION}");
+        let key = format!("{audio_sha256}-f{CACHE_FORMAT}-v{NOTEBEND_VERSION}");
         CacheKey { audio_sha256, key }
     }
 
@@ -119,13 +119,13 @@ impl std::fmt::Debug for Cache {
 }
 
 impl Cache {
-    /// Default directory: `$INTONE_CACHE_DIR` if set and non-empty, else `intone` in the temp dir.
+    /// Default directory: `$NOTEBEND_CACHE_DIR` if set and non-empty, else `notebend` in the temp dir.
     #[must_use]
     pub fn default_root() -> PathBuf {
-        if let Some(p) = std::env::var_os("INTONE_CACHE_DIR").filter(|v| !v.is_empty()) {
+        if let Some(p) = std::env::var_os("NOTEBEND_CACHE_DIR").filter(|v| !v.is_empty()) {
             return PathBuf::from(p);
         }
-        std::env::temp_dir().join("intone")
+        std::env::temp_dir().join("notebend")
     }
 
     /// The cache in directory `root` (created on first store), waiting [`DEFAULT_LOCK_TIMEOUT`] for

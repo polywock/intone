@@ -1,4 +1,4 @@
-//! The commands of `intone-eval` ([`crate::cli`] parses their arguments).
+//! The commands of `notebend-eval` ([`crate::cli`] parses their arguments).
 
 pub(crate) mod compare;
 pub(crate) mod golden;

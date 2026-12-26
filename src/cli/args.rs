@@ -48,9 +48,9 @@ pub(super) enum ChannelMode {
 /// key, and re-renders it with per-note edits and pitch-correction tools. `notes` and `render`
 /// detect a file on first use and cache the result. `stream` tunes live PCM as it arrives.
 #[derive(Parser, Debug)]
-#[command(name = "intone", version, after_long_help = EXIT_CODES)]
+#[command(name = "notebend", version, after_long_help = EXIT_CODES)]
 pub(super) struct Cli {
-    /// Cache directory [default: $`INTONE_CACHE_DIR`, else intone in the temporary directory]
+    /// Cache directory [default: $`NOTEBEND_CACHE_DIR`, else notebend in the temporary directory]
     #[arg(long, global = true, value_name = "DIR")]
     pub(super) cache_dir: Option<PathBuf>,
     /// Print JSON on stdout and JSON diagnostics on stderr (stream requires --info)
@@ -432,7 +432,7 @@ pub(super) struct ExpressionArgs {
     /// How `--retune` selects targets: modern (default) or classic
     ///
     /// Modern follows the note through vibrato and resists small movements across a
-    /// midpoint. Classic is Intone's original effect, chasing the nearest tone at each point.
+    /// midpoint. Classic is Notebend's original effect, chasing the nearest tone at each point.
     #[arg(long, value_name = "MODE", help_heading = TOOLS)]
     pub(super) retune_mode: Option<RetuneMode>,
     /// Keep this much of the singer's vibrato out of `--retune`, even at 0 ms (0 to 100 %)
@@ -510,6 +510,6 @@ mod tests {
         Cli::command().debug_assert();
         let mut cmd = Cli::command();
         cmd.build();
-        check(&cmd, "intone");
+        check(&cmd, "notebend");
     }
 }

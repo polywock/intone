@@ -1,6 +1,6 @@
 # Live tuning
 
-Use `intone stream` for a raw audio pipe, `intone::live::Processor` inside an audio callback, or
+Use `notebend stream` for a raw audio pipe, `notebend::live::Processor` inside an audio callback, or
 [`bindings/browser`](../bindings/browser/README.md) in a web page. All three use the same engine.
 Feed it a single melodic part. A stereo pair shares one pitch estimate and the two channels
 stay aligned.
@@ -16,16 +16,16 @@ The live tracker estimates periods from recent audio, roughly 60 to 1100 Hz. It 
 repeated pitch motion to separate vibrato from a note change. Give it a couple of cycles
 to establish the pattern. A very wide first oscillation, a noisy onset or a voice doubled
 with another part can lead it to a different tone. The file renderer can inspect the
-whole phrase, including note boundaries and approaches. Use `intone render` for those
+whole phrase, including note boundaries and approaches. Use `notebend render` for those
 edits, key detection, timing, added voices and the other file tools. Classic in the
 live engine selects the nearest tone continuously. The original file renderer's sound
-is available with `intone render ... --retune-mode classic --retune MS`.
+is available with `notebend render ... --retune-mode classic --retune MS`.
 
 ## Tune a PCM pipe
 
 ```sh
-intone stream --rate 48000 --channels mono --info --json
-intone stream --rate 48000 --channels mono --key A:minor --retune 15 --preserve-vibrato 80 --compensate < voice.f32 > tuned.f32
+notebend stream --rate 48000 --channels mono --info --json
+notebend stream --rate 48000 --channels mono --key A:minor --retune 15 --preserve-vibrato 80 --compensate < voice.f32 > tuned.f32
 ```
 
 Both sides use headerless, interleaved, little-endian 32-bit float samples, nominally
@@ -35,7 +35,7 @@ is an input error. To audition the live processing on a WAV file with FFmpeg, ru
 
 ```sh
 ffmpeg -v error -i voice.wav -ac 1 -ar 48000 -f f32le - | \
-  intone stream --compensate --retune 10 --humanize 60 --key A:minor | \
+  notebend stream --compensate --retune 10 --humanize 60 --key A:minor | \
   ffmpeg -v error -f f32le -ar 48000 -ac 1 -i - -c:a pcm_f32le monitored.wav
 ```
 
@@ -61,7 +61,7 @@ Rust callback avoids the extra pipe buffering.
 The crate isn't published. This is how `bindings/browser` uses it.
 
 ```rust
-use intone::live::{Processor, Settings};
+use notebend::live::{Processor, Settings};
 
 let mut settings = Settings { retune_ms: 15.0, preserve_vibrato: 80.0, ..Settings::default() };
 settings.set_key("A:minor".parse()?);

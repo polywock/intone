@@ -2,25 +2,25 @@
 # requires-python = ">=3.10"
 # dependencies = ["mir_eval==0.8.2", "numpy"]
 # ///
-"""Cross-checks `intone-eval singing-truth` against mir_eval itself.
+"""Cross-checks `notebend-eval singing-truth` against mir_eval itself.
 
 Reads a `report.json` written by `singing-truth`, scores every source's transcription of every
 recording again with `mir_eval.transcription` (from the files the report names: the annotated notes,
-Intone's notes documents, the published systems' note lists), and compares precision, recall and
+Notebend's notes documents, the published systems' note lists), and compares precision, recall and
 F of COnPOff, COnP and COn at both onset tolerances with the report's. Exit status 1 when any
 differs by more than `--tolerance` (1e-9). mir_eval is pinned: how it rounds time distances before
 comparing them with a tolerance (`transcription.N_DECIMALS`, 4) is part of what is checked.
 
 The gross pitch errors of the notes matched on their onset (`pitch_errors`: octave, twelfth, more
 than 50 cents off) are counted again on mir_eval's own onset matching (`match_note_onsets`). Of the
-maximum matchings, mir_eval may find another than intone-eval's, so these are printed, pooled per
+maximum matchings, mir_eval may find another than notebend-eval's, so these are printed, pooled per
 source, next to the report's, and only the matched counts are checked (they are COn's).
 
-The annotated notes are read independently of intone-eval: Molina's `<name>.GroundTruth.txt`
+The annotated notes are read independently of notebend-eval: Molina's `<name>.GroundTruth.txt`
 note lists, or CSD's `<name>.csv` (`start,end,pitch,syllable`, the pitch an integer MIDI note) with
 Python's csv module.
 
-Intone's sung notes are read as `singing-truth` reads them: neither silent nor wholly sibilant,
+Notebend's sung notes are read as `singing-truth` reads them: neither silent nor wholly sibilant,
 times `start / sr` and `start / sr + count / sr`, the pitch `pitch_cents / 100` as a MIDI number;
 under the `voiced` convention from the end of the sibilant head to the start of the sibilant tail,
 an empty span left out.
@@ -57,7 +57,7 @@ def read_truth(path: Path) -> np.ndarray:
     return read_csd_csv(path) if path.suffix == ".csv" else read_note_list(path)
 
 
-def intone_notes(path: Path, convention: str) -> np.ndarray:
+def notebend_notes(path: Path, convention: str) -> np.ndarray:
     doc = json.loads(path.read_text())
     sr = float(doc["sr"])
     out = []
@@ -135,7 +135,7 @@ def main() -> int:
                 elif src["build"] is None:
                     est = read_note_list(f)
                 else:
-                    est = intone_notes(f, conv)
+                    est = notebend_notes(f, conv)
                 if len(est) != row["n_est"] or len(ref) != row["n_ref"]:
                     failures.append(f"{src['label']} {conv} {row['recording']}: {len(est)}/{len(ref)} notes, "
                                     f"report {row['n_est']}/{row['n_ref']}")

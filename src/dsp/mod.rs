@@ -41,7 +41,7 @@ pub(crate) fn upper_median(values: &[f64]) -> Option<f64> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use intone_testkit::XorShift64;
+    use notebend_testkit::XorShift64;
 
     #[test]
     fn upper_median_is_the_middle_value_rounding_up() {

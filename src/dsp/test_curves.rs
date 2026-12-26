@@ -1,6 +1,6 @@
 //! The random curves the kernel tests run on.
 
-use intone_testkit::XorShift64;
+use notebend_testkit::XorShift64;
 
 /// Random test curve of `n` points: noise, a random walk or a noisy sine.
 pub(super) fn curve(rng: &mut XorShift64, n: usize) -> Vec<f64> {

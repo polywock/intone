@@ -1,5 +1,5 @@
 [package]
-name = "intone-browser"
+name = "notebend-browser"
 version = "0.1.0"
 edition = "2024"
 license = "MIT"
@@ -9,7 +9,7 @@ publish = false
 crate-type = ["cdylib"]
 
 [dependencies]
-intone = { path = "../..", default-features = false }
+notebend = { path = "../..", default-features = false }
 rustfft = "6.4.1"
 
 [lints]

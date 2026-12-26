@@ -1,7 +1,7 @@
 //! Unit tests of the fraction arithmetic and order against exact `i128` references.
 
 use super::*;
-use intone_testkit::XorShift64;
+use notebend_testkit::XorShift64;
 use std::collections::HashSet;
 
 fn r(n: i32, d: i32) -> Rational32 {

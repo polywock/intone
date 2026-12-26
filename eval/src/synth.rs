@@ -1,5 +1,5 @@
 //! Synthetic ground truth for tests: a build's detection and renders of the
-//! [`intone_testkit::synth`] scenarios, scored against their exact truth, so tests can hold
+//! [`notebend_testkit::synth`] scenarios, scored against their exact truth, so tests can hold
 //! them to absolute accuracy floors.
 //!
 //! The scenarios are written as 32-bit float WAVE and run through the binary's command line.
@@ -10,7 +10,7 @@ use crate::notes::Detection;
 use crate::run::{self, InputRec, InputRun, Layout};
 use crate::thresholds::Thresholds;
 use crate::truth::{self, TruthScore};
-use intone_testkit::{fsx, synth, wav};
+use notebend_testkit::{fsx, synth, wav};
 use std::collections::BTreeMap;
 use std::path::Path;
 

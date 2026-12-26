@@ -1,6 +1,6 @@
 # The evaluation corpus
 
-`intone-eval` measures builds on this corpus. Only the two manifests are in git:
+`notebend-eval` measures builds on this corpus. Only the two manifests are in git:
 - `manifest.json`: the corpus recordings;
 - `onset_truth.json`: the timed speech and its word onsets.
 
@@ -28,7 +28,7 @@ The singing datasets are non-commercial. Use them only for local evaluation, and
 
 | Missing | Restore with |
 |---|---|
-| `reference/` | `cargo run --release -p intone-eval -- reference --bin .reference/intone-vN --out corpus/reference`, with `N` the current reference (`eval/REFERENCE.md`); about 20 s. Record it in place, never elsewhere and then moved: its `run.json` holds absolute paths. |
+| `reference/` | `cargo run --release -p notebend-eval -- reference --bin .reference/notebend-vN --out corpus/reference`, with `N` the current reference (`eval/REFERENCE.md`); about 20 s. Record it in place, never elsewhere and then moved: its `run.json` holds absolute paths. |
 | `audio/elevenlabs/`, `audio/onset-truth/` | `uv run tools/corpus/elevenlabs.py` and `uv run tools/corpus/onset_truth.py` regenerate whatever is missing. Both spend ElevenLabs credits: try `--dry-run` first. They need `ELEVENLABS_API_KEY` in `.env`, which is never committed. Regenerated clips are new audio, so the manifests' digests change, and a reference run recorded before no longer matches. |
 | `audio/youtube/` | `uv run tools/corpus/youtube.py` fetches the excerpts again. |
 | Molina | Download `ATIC_DataBase_Singing.zip` from the University of Málaga repository (record "Framework for automatic singing transcription: Database and Software", DOI 10.24310/riuma.28486), and unzip its `ATIC_DataBase_Singing/Audios` and `Groundtruth_And_SotaTranscriptions` into `audio/singing-truth/molina/ATIC_DataBase_Singing/`. |

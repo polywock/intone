@@ -6,7 +6,7 @@
 //! note boundaries or future vibrato. Supply the key or pitch classes explicitly.
 //!
 //! ```
-//! use intone::live::{Processor, Settings};
+//! use notebend::live::{Processor, Settings};
 //!
 //! let mut settings = Settings { retune_ms: 15.0, ..Settings::default() };
 //! settings.set_key("A:minor".parse()?);

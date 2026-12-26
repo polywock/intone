@@ -1,11 +1,11 @@
-//! Drives an Intone binary through its CLI: inputs, the render matrix, and run directories
+//! Drives a Notebend binary through its CLI: inputs, the render matrix, and run directories
 //! ([`Layout`] gives the paths).
 
 use crate::audio_cmp::{self, Null};
 use crate::intent::Intent;
-use intone_testkit::synth;
-use intone_testkit::wav::{self, Audio};
-use intone_testkit::{fsx, sha256_hex};
+use notebend_testkit::synth;
+use notebend_testkit::wav::{self, Audio};
+use notebend_testkit::{fsx, sha256_hex};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 use std::fmt;
@@ -537,15 +537,15 @@ pub(crate) fn corpus_inputs(corpus: &Path) -> Result<Vec<InputRec>, String> {
 
 /// Inputs of `cases.json`: its `inputs` and `clips`.
 pub(crate) fn case_inputs() -> Result<Vec<InputRec>, String> {
-    let manifest = intone_testkit::testdata().join("cases/cases.json");
+    let manifest = notebend_testkit::testdata().join("cases/cases.json");
     if !manifest.exists() {
         eprintln!("eval: no {}; no test-case inputs", manifest.display());
         return Ok(Vec::new());
     }
-    intone_testkit::cases::try_manifest()?
+    notebend_testkit::cases::try_manifest()?
         .all_inputs()
         .map(|i| {
-            let bytes = intone_testkit::cases::checked_audio(i)?;
+            let bytes = notebend_testkit::cases::checked_audio(i)?;
             let format = (i.audio.extension().is_some_and(|e| e == "wav"))
                 .then(|| wav::data_chunk(&bytes).map(|(f, data)| (f, f.frames(data))).map_err(fsx::at(&i.audio)))
                 .transpose()?;
@@ -613,7 +613,7 @@ pub(crate) fn synth_truth(inp: &InputRec) -> Result<synth::GroundTruth, String> 
     Ok(s.truth)
 }
 
-/// Default job count: half the cores (Intone is itself multi-threaded).
+/// Default job count: half the cores (Notebend is itself multi-threaded).
 pub(crate) fn available_jobs() -> usize {
     std::thread::available_parallelism().map_or(2, |n| (n.get() / 2).max(1))
 }
@@ -666,12 +666,12 @@ fn os(v: &[&dyn AsRef<std::ffi::OsStr>]) -> Vec<std::ffi::OsString> {
     v.iter().map(|s| s.as_ref().to_os_string()).collect()
 }
 
-/// Samples of `inp` as Intone reads them: WAVE directly, anything else via `intone::load`.
+/// Samples of `inp` as Notebend reads them: WAVE directly, anything else via `notebend::load`.
 pub(crate) fn decode(inp: &InputRec) -> Result<Audio, String> {
     if inp.is_wav() {
         return wav::read(&inp.path);
     }
-    let a = intone::load(&inp.path).map_err(|e| format!("{}: {e}", inp.id))?;
+    let a = notebend::load(&inp.path).map_err(|e| format!("{}: {e}", inp.id))?;
     let channels = u16::try_from(a.n_channels()).map_err(|_| format!("{}: too many channels", inp.id))?;
     Ok(Audio { sr: a.sr(), channels, data: a.samples().to_vec() })
 }

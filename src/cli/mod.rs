@@ -1,4 +1,4 @@
-//! The `intone` command line (`cli` feature): [`main`] runs the subcommands through the public
+//! The `notebend` command line (`cli` feature): [`main`] runs the subcommands through the public
 //! API.
 //!
 //! One module per subcommand, plus `args` (parsing), `edits` and `timeline` (files), `layers` and
@@ -31,7 +31,7 @@ use std::path::Path;
 use std::process::ExitCode;
 use std::time::{Duration, Instant};
 
-/// Runs the `intone` binary: results to stdout; errors and warnings to stderr (JSON with
+/// Runs the `notebend` binary: results to stdout; errors and warnings to stderr (JSON with
 /// `--json`).
 pub fn main() -> ExitCode {
     ExitCode::from(status())
@@ -176,7 +176,7 @@ fn lookup(ctx: &Ctx, audio: &Path, reuse: Reuse) -> Result<Lookup, Stop> {
             || crate::detect_file(audio),
             || {
                 if !quiet {
-                    eprintln!("intone: waiting for detection in another process ...");
+                    eprintln!("notebend: waiting for detection in another process ...");
                 }
             },
         )?;

@@ -5,7 +5,7 @@ use crate::check::{self, CheckId, Class, Group, Scope};
 use crate::compare::{self, RefOutputs, RefRun};
 use crate::run::{self, Case, InputRec, InputRun, RunRecord};
 use crate::thresholds::{self, Thresholds};
-use intone_testkit::fsx;
+use notebend_testkit::fsx;
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 use std::time::Instant;

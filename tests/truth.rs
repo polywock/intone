@@ -1,17 +1,17 @@
 //! Detection accuracy and render effects on the synthetic scenarios, held to absolute floors. The
-//! scenarios run through the command line and are scored by `intone_eval::synth`.
+//! scenarios run through the command line and are scored by `notebend_eval::synth`.
 //!
 //! Every floor is in [`floors`], beside the `reference-v1` score it was set from (note F 0.945,
 //! keys 6/6 on the clear-key scenarios) and its margin. The identity render is held to
 //! [`NullLimits`].
 //!
-//! `INTONE_CANDIDATE_BIN` replaces the binary under test.
+//! `NOTEBEND_CANDIDATE_BIN` replaces the binary under test.
 
-use intone_eval::synth::{Applied, Change, IntentMetric, MatrixCase, ScenarioResult, score};
-use intone_eval::{NoiseFloor, NullLimits};
-use intone_testkit::floors::Floors;
-use intone_testkit::stats::percentile;
-use intone_testkit::{ScratchDir, candidate_bin};
+use notebend_eval::synth::{Applied, Change, IntentMetric, MatrixCase, ScenarioResult, score};
+use notebend_eval::{NoiseFloor, NullLimits};
+use notebend_testkit::floors::Floors;
+use notebend_testkit::stats::percentile;
+use notebend_testkit::{ScratchDir, candidate_bin};
 
 /// The floors, with the `reference-v1` scores they come from.
 mod floors {
@@ -67,7 +67,7 @@ mod floors {
 }
 use floors::*;
 
-/// Render cases scored: `intone-eval compare`'s matrix without the combined case (no intent
+/// Render cases scored: `notebend-eval compare`'s matrix without the combined case (no intent
 /// check).
 fn cases() -> Vec<MatrixCase> {
     MatrixCase::ALL.into_iter().filter(|&c| c != MatrixCase::Combined).collect()
@@ -214,9 +214,9 @@ fn check_renders(f: &mut Floors, results: &[ScenarioResult]) -> String {
 #[test]
 fn synthetic_scenarios_meet_the_accuracy_floors() {
     let dir = ScratchDir::new("truth");
-    let bin = candidate_bin(env!("CARGO_BIN_EXE_intone"));
+    let bin = candidate_bin(env!("CARGO_BIN_EXE_notebend"));
     let results = score(&bin, &dir, &[], &cases()).unwrap_or_else(|e| panic!("truth: {e}"));
-    assert_eq!(results.len(), intone_eval::synth::scenario_names().len());
+    assert_eq!(results.len(), notebend_eval::synth::scenario_names().len());
     let mut f = Floors::new("truth");
     let detection = check_detection(&mut f, &results);
     let renders = check_renders(&mut f, &results);

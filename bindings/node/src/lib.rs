@@ -1,10 +1,10 @@
-//! Intone as WebAssembly, for the npm package: the command line, as [`command`], and what
+//! Notebend as WebAssembly, for the npm package: the command line, as [`command`], and what
 //! `index.js` makes functions of, for a program that has its audio decoded: the beats of any music,
 //! the notes of one voice, and that voice rendered again with its notes changed. `index.js` writes
 //! samples and settings into this memory, and reads JSON and samples back. Memory is never given
 //! back, so it starts an instance for each recording.
-use intone::settings::{Edits, MacroSettings, NoteEdit, SnapScale, ToolSettings};
-use intone::{Detection, Interleaved, MusicalContext, analyze_context, detect, find_beats};
+use notebend::settings::{Edits, MacroSettings, NoteEdit, SnapScale, ToolSettings};
+use notebend::{Detection, Interleaved, MusicalContext, analyze_context, detect, find_beats};
 use serde::{Deserialize, Serialize};
 use std::cell::RefCell;
 use std::io::Write;
@@ -60,7 +60,7 @@ struct Failed {
 /// Runs the command line on the arguments the host gives, and gives its exit status.
 #[unsafe(no_mangle)]
 pub extern "C" fn command() -> u32 {
-    let status = intone::cli::status();
+    let status = notebend::cli::status();
     // A program's end does this, and here none ends.
     let _ = std::io::stdout().flush();
     u32::from(status)
@@ -92,7 +92,7 @@ fn say(answer: &impl Serialize) -> usize {
 }
 
 /// Finds the beats of the mono samples written, taken at `rate` Hz, and gives the length in bytes
-/// of the answer: `{"bpm": 128.0, "beats": [0.214], "confidence": 0.95}`, as `intone beats --json`
+/// of the answer: `{"bpm": 128.0, "beats": [0.214], "confidence": 0.95}`, as `notebend beats --json`
 /// has it.
 #[unsafe(no_mangle)]
 pub extern "C" fn beats(rate: u32) -> usize {
@@ -139,7 +139,7 @@ fn change(rate: u32) -> Result<Vec<f32>, String> {
             *edits.get_mut(note).ok_or_else(|| format!("there's no note {note}"))? = Some(edit);
         }
         let settings = MacroSettings { tools: asked.tools, snap_scale: asked.scale, ..MacroSettings::default() };
-        intone::render(heard, &Edits::PerNote(edits), &settings, Some(context), rate)
+        notebend::render(heard, &Edits::PerNote(edits), &settings, Some(context), rate)
             .map(Interleaved::into_samples)
             .map_err(|e| e.to_string())
     })

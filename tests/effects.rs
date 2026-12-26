@@ -1,21 +1,21 @@
 //! Effects measured on synthetic scenarios with exact ground truth: each effect must do what it
 //! claims on the material it claims it for, and leave the rest alone.
 
-use intone::settings::{
+use notebend::settings::{
     ApproachMode, Edits, Harmony, MacroSettings, NoteEdit, Scatter, TempoGrid, TempoSpec, ToolSettings, Vibrato, Wobble,
 };
-use intone_testkit::ScratchDir;
-use intone_testkit::stats::percentile;
-use intone_testkit::synth::{self, GroundTruth, NoiseKind, Scenario};
-use intone_testkit::wav;
-use intone_testkit::yin::{self, YinFrame};
+use notebend_testkit::ScratchDir;
+use notebend_testkit::stats::percentile;
+use notebend_testkit::synth::{self, GroundTruth, NoiseKind, Scenario};
+use notebend_testkit::wav;
+use notebend_testkit::yin::{self, YinFrame};
 use std::f64::consts::TAU;
 
 /// A detected scenario, with its ground truth.
 struct Voice {
     name: &'static str,
     scenario: Scenario,
-    analysis: intone::Analysis,
+    analysis: notebend::Analysis,
     truth: GroundTruth,
 }
 
@@ -30,7 +30,7 @@ impl Voice {
         let dir = ScratchDir::new(&format!("effects-{name}"));
         let path = dir.join(format!("{name}.wav"));
         std::fs::write(&path, wav::encode_f32(&rendered.audio)).unwrap();
-        let analysis = intone::detect_file(&path).unwrap_or_else(|e| panic!("{name}: {e}"));
+        let analysis = notebend::detect_file(&path).unwrap_or_else(|e| panic!("{name}: {e}"));
         Voice { name, scenario, analysis, truth: rendered.truth }
     }
 
@@ -51,7 +51,7 @@ impl Voice {
     /// Mono mix rendered with `edits` and `settings`.
     fn render_with(&self, edits: &Edits, settings: &MacroSettings) -> Vec<f32> {
         let (detection, context) = (&self.analysis.detection, &self.analysis.context);
-        let out = intone::render(detection, edits, settings, Some(context), self.truth.sr)
+        let out = notebend::render(detection, edits, settings, Some(context), self.truth.sr)
             .unwrap_or_else(|e| panic!("{}: {e}", self.name));
         let channels = out.n_channels();
         out.samples().chunks_exact(channels).map(|frame| frame.iter().sum::<f32>() / channels as f32).collect()
@@ -221,7 +221,7 @@ fn the_contour_scales_each_notes_distance_from_the_median_pitch() {
         let factor = percent / 100.0;
         let text = center.map_or(format!("{percent}"), |c| format!("{percent}:{c}"));
         let render = voice.render(ToolSettings { contour: Some(text.parse().unwrap()), ..ToolSettings::default() });
-        let about = center.map_or(median, |c| intone::pitch::note_cents(c).unwrap());
+        let about = center.map_or(median, |c| notebend::pitch::note_cents(c).unwrap());
         let errors: Vec<f64> = voice
             .note_cents(&render)
             .iter()
@@ -246,7 +246,7 @@ fn the_formants_follow_each_notes_distance_from_the_median_pitch() {
     let plain_cents = voice.note_cents(&plain);
     // Same shifts asked note by note, as shares of the median detected pitch distance.
     let notes = voice.analysis.detection.notes();
-    let sung = |n: &intone::Note| n.pitch_center.filter(|_| n.post.sibilance != intone::Sibilance::Whole);
+    let sung = |n: &notebend::Note| n.pitch_center.filter(|_| n.post.sibilance != notebend::Sibilance::Whole);
     let mut pitches: Vec<(f64, i64)> = notes.iter().filter_map(|n| Some((sung(n)?, n.len))).collect();
     pitches.sort_by(|a, b| a.0.total_cmp(&b.0));
     let half = pitches.iter().map(|p| p.1).sum::<i64>() / 2;
@@ -283,7 +283,7 @@ fn the_pitch_transition_sets_how_long_a_change_of_pitch_shift_takes() {
     let voice = Voice::new("baritone_legato");
     let sr = voice.sr();
     let notes = voice.analysis.detection.notes();
-    let sung = |n: &intone::Note| n.pitch_center.is_some() && n.post.sibilance != intone::Sibilance::Whole;
+    let sung = |n: &notebend::Note| n.pitch_center.is_some() && n.post.sibilance != notebend::Sibilance::Whole;
     // Every other note a tone up: each join is a 200 cent step.
     let step = 200.0;
     let shifted = |k: usize| k % 2 == 1;
@@ -695,7 +695,7 @@ fn bloom_holds_the_added_voices_back_to_held_notes() {
     let (unheld, _) = voices_alone(&short, "D:major", voices(None));
     let sr = short.sr();
     let detected_length = |start_s: f64, end_s: f64| {
-        let shared = |n: &intone::Note| (end_s.min(n.end() as f64 / sr) - start_s.max(n.start as f64 / sr)).max(0.0);
+        let shared = |n: &notebend::Note| (end_s.min(n.end() as f64 / sr) - start_s.max(n.start as f64 / sr)).max(0.0);
         let notes = short.analysis.detection.notes().iter().filter(|n| n.pitch_center.is_some());
         notes.max_by(|a, b| shared(a).total_cmp(&shared(b))).expect("a note").len as f64 / sr
     };
@@ -735,7 +735,7 @@ fn largest_difference(a: &[f32], b: &[f32]) -> f32 {
 /// `(note index, pitch in cents, formants in Hz, length in s)` of each note with a pitch and
 /// formants.
 fn measured_notes(voice: &Voice) -> Vec<(usize, f64, [f64; 3], f64)> {
-    let doc = intone::notes_doc::notes_document(&voice.analysis.detection, &voice.analysis.context, "", "", None);
+    let doc = notebend::notes_doc::notes_document(&voice.analysis.detection, &voice.analysis.context, "", "", None);
     let sung = doc.notes.iter().filter(|n| !n.sibilant.wholly_sibilant);
     sung.filter_map(|n| {
         let f = n.formants?;
@@ -1069,7 +1069,7 @@ fn flex_tune_corrects_near_the_tone_and_releases_a_bend() {
 #[test]
 fn classic_retune_steps_between_neighbors_at_each_vibrato_peak() {
     let voice = held_a(30.0, 35.0);
-    let classic = ToolSettings { retune_mode: Some(intone::settings::RetuneMode::Classic), ..retune(0.0) };
+    let classic = ToolSettings { retune_mode: Some(notebend::settings::RetuneMode::Classic), ..retune(0.0) };
     let offsets = held_offsets(&voice, classic);
     let edges = offsets.windows(2).filter(|p| (p[0] > 50.0) != (p[1] > 50.0)).count();
     assert!((29..=31).contains(&edges), "{edges} transitions in 15 cycles");

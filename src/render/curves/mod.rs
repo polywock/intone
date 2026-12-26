@@ -300,7 +300,7 @@ mod tests {
     use crate::render::channels::Channels;
     use crate::render::model::RenderModel;
     use crate::render::timing::{ElementPlacement, ToolPlacement};
-    use intone_testkit::XorShift64;
+    use notebend_testkit::XorShift64;
 
     /// Half-second element a tool moved to output time `start_time`, with full-length fades.
     fn faded_element(model: &RenderModel, start_time: f64) -> BuiltElement<'_> {

@@ -1,4 +1,4 @@
-//! `intone-eval reference`.
+//! `notebend-eval reference`.
 
 use super::truth;
 use crate::cli::ReferenceArgs;
@@ -12,7 +12,7 @@ use std::time::Instant;
 pub(crate) fn run(args: &ReferenceArgs) -> Result<ExitCode, String> {
     let ReferenceArgs { bin, out, select, jobs } = args;
     let t = Instant::now();
-    intone_testkit::fsx::create_dir_all(out)?;
+    notebend_testkit::fsx::create_dir_all(out)?;
     let l = run::Layout::new(out);
     let inputs = super::inputs(select, &l.synth_dir())?;
     let prep = t.elapsed().as_secs_f64();

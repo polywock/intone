@@ -2,7 +2,7 @@
 # requires-python = ">=3.10"
 # dependencies = ["numpy"]
 # ///
-"""Builds an onset ground-truth set from timestamped ElevenLabs speech, for `intone-eval onset-truth`.
+"""Builds an onset ground-truth set from timestamped ElevenLabs speech, for `notebend-eval onset-truth`.
 
 Each clip is a short text designed so that a word's first voiced sound is its first letter: words
 that start with a vowel, nasal, liquid or glide, mostly separated by pauses, plus some harder

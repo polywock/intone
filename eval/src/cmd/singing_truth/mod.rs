@@ -1,4 +1,4 @@
-//! `intone-eval singing-truth`: scores the notes of builds against hand-annotated notes of real
+//! `notebend-eval singing-truth`: scores the notes of builds against hand-annotated notes of real
 //! singing ([`dataset`]), with the measures of [`score`].
 //!
 //! Each build runs `notes --json --no-cache` on every recording; its sung notes (neither silent nor
@@ -25,7 +25,7 @@ use crate::stats::{BOOTSTRAP_RESAMPLES, Interval, resamples};
 use crate::tempo::{Build, FailedRun, notes_document, score, write_failed_runs};
 use crate::workspace;
 use dataset::{Dataset, Group, Recording};
-use intone_testkit::fsx;
+use notebend_testkit::fsx;
 use score::{Categories, Errors, Measures, NoteError, PitchErrors, PitchShares, Prf, Rates, Score};
 use serde::Serialize;
 use std::fmt::Write;
@@ -34,7 +34,7 @@ use std::process::ExitCode;
 
 pub(crate) use dataset::SingingSet;
 
-/// Where an Intone note is taken to be.
+/// Where a Notebend note is taken to be.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "kebab-case")]
 enum Convention {
@@ -273,7 +273,7 @@ impl Scored {
 #[derive(Clone, Debug, Serialize)]
 struct Source {
     label: String,
-    /// The build, for an Intone binary; `None` for a published system.
+    /// The build, for a Notebend binary; `None` for a published system.
     build: Option<Build>,
     /// Under each convention (a published system's notes have one).
     scored: Vec<Scored>,
@@ -711,7 +711,7 @@ fn write_intro(s: &mut String, ds: &Dataset) {
          * Gross pitch errors, of the **COn matched** notes (at 50 ms; pitch ignored, so an error that fails COnP \
          shows): **octave**, 1200 cents off within {oct:.0}, then how many of those are below and the % of the \
          matched notes; **twelfth**, 1900 cents off within {oct:.0}; **> 50 c**, more than {pc:.0} cents off.\n\
-         * Intone's notes are its sung notes (neither silent nor wholly sibilant), under two conventions: \
+         * Notebend's notes are its sung notes (neither silent nor wholly sibilant), under two conventions: \
          **note**, from start to end as reported, and **voiced**, without the sibilant head and tail.\n",
         on50 = score::ONSET_TOLERANCES_S[0] * 1000.0,
         on20 = score::ONSET_TOLERANCES_S[1] * 1000.0,

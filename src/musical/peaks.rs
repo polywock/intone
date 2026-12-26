@@ -74,7 +74,7 @@ pub(crate) fn local_maxima(x: &[f64]) -> Vec<(f64, f64)> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use intone_testkit::XorShift64;
+    use notebend_testkit::XorShift64;
     use std::f64::consts::TAU;
 
     #[test]

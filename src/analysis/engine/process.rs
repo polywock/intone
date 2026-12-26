@@ -385,11 +385,11 @@ pub(super) fn process_block(samples: &[f64], sr: f64) -> BlockResult {
     }
 }
 
-/// Test diagnostic: prints the segments (and first-track spans) in `INTONE_DEBUG_WINDOW`
+/// Test diagnostic: prints the segments (and first-track spans) in `NOTEBEND_DEBUG_WINDOW`
 /// (`from,to` seconds of the block) when it is set.
 #[cfg(test)]
 fn debug_dump(what: &str, segs: &[super::segments::Segment], store: &SepStore, spans: &[super::tracking::PitchedSpan]) {
-    let Ok(w) = std::env::var("INTONE_DEBUG_WINDOW") else { return };
+    let Ok(w) = std::env::var("NOTEBEND_DEBUG_WINDOW") else { return };
     let v: Vec<f64> = w.split(',').map(|x| x.parse().unwrap()).collect();
     let inside = |t: f64| v[0] <= t && t <= v[1];
     for s in segs.iter().filter(|s| inside(s.start) || inside(s.end)) {

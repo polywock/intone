@@ -1,4 +1,4 @@
-//! `intone-eval golden` and `golden-compare`.
+//! `notebend-eval golden` and `golden-compare`.
 
 use crate::cli::{GoldenArgs, GoldenCompareArgs};
 use crate::{golden, noise_floor};

@@ -22,8 +22,8 @@ mod tests;
 
 use crate::notes::parse_fraction;
 use crate::run;
-use intone_testkit::fsx;
-use intone_testkit::stats::percentile;
+use notebend_testkit::fsx;
+use notebend_testkit::stats::percentile;
 use serde::Serialize;
 use serde_json::Value;
 use std::collections::BTreeMap;

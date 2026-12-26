@@ -20,7 +20,7 @@ pub(crate) fn cents_of_period(sr: f64, period: &[f64]) -> Vec<f64> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use intone_testkit::XorShift64;
+    use notebend_testkit::XorShift64;
 
     #[test]
     fn a440_is_6900_cents() {

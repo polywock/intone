@@ -133,11 +133,11 @@ fn override_context(m: &mut MacroSettings, a: &RenderArgs) -> Result<(), CliErro
     Ok(())
 }
 
-/// The arguments of `intone render in.wav -o out.wav` plus `extra`.
+/// The arguments of `notebend render in.wav -o out.wav` plus `extra`.
 #[cfg(test)]
 fn parse_render<S: AsRef<str>>(extra: &[S]) -> Result<RenderArgs, clap::Error> {
     use super::args::{Cli, Cmd};
-    let argv = ["intone", "render", "in.wav", "-o", "out.wav"].into_iter().chain(extra.iter().map(AsRef::as_ref));
+    let argv = ["notebend", "render", "in.wav", "-o", "out.wav"].into_iter().chain(extra.iter().map(AsRef::as_ref));
     let Cmd::Render(a) = <Cli as clap::Parser>::try_parse_from(argv)?.cmd else { unreachable!() };
     Ok(*a)
 }
@@ -145,11 +145,11 @@ fn parse_render<S: AsRef<str>>(extra: &[S]) -> Result<RenderArgs, clap::Error> {
 /// Edits and macros that `render` gets for test case `case` on a detection of `n_notes` notes.
 #[cfg(test)]
 pub(crate) fn case_request(
-    case: &intone_testkit::cases::Case,
+    case: &notebend_testkit::cases::Case,
     n_notes: usize,
 ) -> (crate::settings::Edits, MacroSettings) {
     let what = format!("{}/{}", case.input, case.case);
-    let args = parse_render(&intone_testkit::cases::case_args(case)).unwrap_or_else(|e| panic!("{what}: {e}"));
+    let args = parse_render(&notebend_testkit::cases::case_args(case)).unwrap_or_else(|e| panic!("{what}: {e}"));
     let request = from_args(&args).unwrap_or_else(|e| panic!("{what}: {e}"));
     let edits = request.edits.resolve(n_notes).unwrap_or_else(|e| panic!("{what}: {e}"));
     (edits, request.macros)
@@ -168,7 +168,7 @@ mod tests {
     use crate::cli::edits::{parse_edits_file, parse_note_spec};
     use crate::pitch::PitchClass;
     use crate::settings::{Edits, NoteEdit, ScaleClasses, SnapScale, TempoGrid, TempoSpec, amplitude_from_db};
-    use intone_testkit::ScratchDir;
+    use notebend_testkit::ScratchDir;
 
     #[test]
     fn context_flags_set_the_tempo_key_and_anchors() {
@@ -307,7 +307,7 @@ mod tests {
         }
     }
 
-    /// The arguments of `intone render in.wav -o out.wav`, changed by `f`.
+    /// The arguments of `notebend render in.wav -o out.wav`, changed by `f`.
     fn args(f: impl FnOnce(&mut RenderArgs)) -> RenderArgs {
         let mut a = parse_render::<&str>(&[]).unwrap();
         f(&mut a);

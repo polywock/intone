@@ -7,7 +7,7 @@ use crate::audio::Audio;
 use crate::error::Error;
 use crate::util::fs::unique_name;
 use crate::{Analysis, MusicalContext};
-use intone_testkit::ScratchDir;
+use notebend_testkit::ScratchDir;
 use std::path::Path;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
@@ -59,7 +59,7 @@ fn probe_meta(key: &CacheKey) -> EntryMeta {
         key: key.key.clone(),
         audio_sha256: key.audio_sha256.clone(),
         source_path: "x".into(),
-        intone_version: "t".into(),
+        notebend_version: "t".into(),
         cache_format: super::CACHE_FORMAT,
         created_unix: 0,
         detect_s: 0.0,

@@ -4,7 +4,7 @@
 
 use crate::notes::Detection;
 use crate::stats::Summary;
-use intone_testkit::synth::GroundTruth;
+use notebend_testkit::synth::GroundTruth;
 use serde::Serialize;
 use std::fmt;
 
@@ -199,7 +199,7 @@ pub(crate) fn summarize<'a>(scores: impl Iterator<Item = &'a TruthScore>) -> Tru
 #[cfg(test)]
 mod tests {
     use super::*;
-    use intone_testkit::synth::{render, scenario};
+    use notebend_testkit::synth::{render, scenario};
     use serde_json::{Value, json};
 
     /// A notes document reproducing `truth` exactly.

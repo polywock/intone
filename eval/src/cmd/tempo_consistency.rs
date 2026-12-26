@@ -1,4 +1,4 @@
-//! `intone-eval tempo-consistency`: checks a build's tempo maps on corpus inputs against what
+//! `notebend-eval tempo-consistency`: checks a build's tempo maps on corpus inputs against what
 //! must hold whatever the right beats are: under a speed change, and under leading silence.
 //! Each variation is checked against the build's detection of the unchanged audio, beats mapped
 //! back to its time. Necessary, not sufficient: the tempo-truth sets tell right from wrong.
@@ -11,8 +11,8 @@ use crate::tempo::{
     self, Alignment, BEAT_TOLERANCE_S, BPM_TOLERANCE, Build, Detected, Level, RIGHT_F, TEMPO_FACTORS, Timing,
     levels_text, score, timing_text, yes_no,
 };
-use intone_testkit::wav::{self, Audio};
-use intone_testkit::{fsx, sha256_hex};
+use notebend_testkit::wav::{self, Audio};
+use notebend_testkit::{fsx, sha256_hex};
 use serde::Serialize;
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::Write;

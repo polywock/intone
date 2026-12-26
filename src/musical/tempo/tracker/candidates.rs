@@ -561,7 +561,7 @@ fn spread_kernel(values: &mut [f64], position: f64, amplitude: f64, kernel: &[f6
 #[cfg(test)]
 mod tests {
     use super::*;
-    use intone_testkit::XorShift64;
+    use notebend_testkit::XorShift64;
 
     fn lerp(kernel: &[f64], u: f64) -> f64 {
         if u < 0.0 || u > (kernel.len() - 1) as f64 {

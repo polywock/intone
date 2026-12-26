@@ -53,11 +53,11 @@ jobs:
       - name: Test as the native command is
         run: cargo test --release --test cli --test golden
         env:
-          INTONE_CANDIDATE_BIN: ${{ github.workspace }}/bindings/node/intone.js
+          NOTEBEND_CANDIDATE_BIN: ${{ github.workspace }}/bindings/node/notebend.js
       - uses: actions/upload-artifact@v4
         with:
-          name: intone-wasm
-          path: bindings/node/intone.wasm
+          name: notebend-wasm
+          path: bindings/node/notebend.wasm
 
   npm-test:
     name: npm package on ${{ matrix.os }}, Node ${{ matrix.node }}
@@ -77,7 +77,7 @@ jobs:
           node-version: ${{ matrix.node }}
       - uses: actions/download-artifact@v4
         with:
-          name: intone-wasm
+          name: notebend-wasm
           path: bindings/node
       - name: Test
         run: npm test

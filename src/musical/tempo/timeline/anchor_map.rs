@@ -100,7 +100,7 @@ mod tests {
 
     #[test]
     fn segment_search_matches_the_exact_order() {
-        let mut rng = intone_testkit::XorShift64::new(0x0123_4567_89ab_cdef);
+        let mut rng = notebend_testkit::XorShift64::new(0x0123_4567_89ab_cdef);
         let mut next = move |m: u64| rng.next_u64() % m;
         for _ in 0..3000 {
             let n = 2 + next(9) as usize;

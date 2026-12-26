@@ -130,7 +130,7 @@ mod tests {
 
     #[test]
     fn leading_silence_moves_the_grid_and_nothing_else() {
-        let mut rng = intone_testkit::XorShift64::new(0x2a);
+        let mut rng = notebend_testkit::XorShift64::new(0x2a);
         let mut onsets = Vec::new();
         let mut t = 0.4;
         while t < 20.0 {

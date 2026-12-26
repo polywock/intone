@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "about": "The frozen reference's results on the test inputs of testdata/cases/cases.json: what `intone-eval compare` measures of them (see eval/src/golden/mod.rs). Written by `intone-eval golden` from intone-v1 and the reference run; read by the golden tests (tests/golden.rs).",
+  "about": "The frozen reference's results on the test inputs of testdata/cases/cases.json: what `notebend-eval compare` measures of them (see eval/src/golden/mod.rs). Written by `notebend-eval golden` from intone-v1 and the reference run; read by the golden tests (tests/golden.rs).",
   "binary": "intone-v1",
   "binary_sha256": "3a835eac57bc3a5fac75e685738c5b1dd509bdc7db229377d31d1617fed8625b",
   "version": "intone 0.1.0",

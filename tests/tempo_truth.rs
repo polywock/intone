@@ -1,5 +1,5 @@
-//! The build's tempo maps against the synthetic tempo truth (`intone_testkit::tempo_truth`),
-//! scored by `intone_eval::accuracy::tempo_truth_dev` and held to accuracy floors.
+//! The build's tempo maps against the synthetic tempo truth (`notebend_testkit::tempo_truth`),
+//! scored by `notebend_eval::accuracy::tempo_truth_dev` and held to accuracy floors.
 //!
 //! Only the dev set is used: the held-out set is reserved for judging a future tempo change once,
 //! so no test may score it (the library offers no entry for it).
@@ -8,11 +8,11 @@
 //! margin is one scenario of the set (0.02 of a share or mean; 0.2 on the scenarios with words),
 //! about what one tempo decision flipping under an imperceptible change costs.
 //!
-//! `INTONE_CANDIDATE_BIN` replaces the binary under test.
+//! `NOTEBEND_CANDIDATE_BIN` replaces the binary under test.
 
-use intone_eval::accuracy::{self, TempoTruthScores};
-use intone_testkit::floors::Floors;
-use intone_testkit::{ScratchDir, candidate_bin};
+use notebend_eval::accuracy::{self, TempoTruthScores};
+use notebend_testkit::floors::Floors;
+use notebend_testkit::{ScratchDir, candidate_bin};
 
 /// Floors on one pooled row of scores.
 struct Limits {
@@ -73,7 +73,7 @@ fn check(f: &mut Floors, what: &str, s: &TempoTruthScores, l: &Limits) {
 #[test]
 fn tempo_truth_dev_set_meets_the_accuracy_floors() {
     let dir = ScratchDir::new("tempo-truth");
-    let bin = candidate_bin(env!("CARGO_BIN_EXE_intone"));
+    let bin = candidate_bin(env!("CARGO_BIN_EXE_notebend"));
     let r = accuracy::tempo_truth_dev(&bin, &dir).unwrap_or_else(|e| panic!("tempo truth: {e}"));
     let mut f = Floors::new("tempo truth (dev)");
     // The set was frozen on macOS on Apple silicon. Another libm renders other last bits, which the
