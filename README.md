@@ -41,8 +41,14 @@ the beats of a finished song.
 
 ## Install
 
-It isn't on npm yet. For now, build the command with [Rust](https://www.rust-lang.org/tools/install) 1.89
-or later:
+With [Node](https://nodejs.org) 20 or later:
+
+```
+npm install -g intone
+```
+
+Or build it for your machine alone, a few times quicker on a file it hasn't seen, with
+[Rust](https://www.rust-lang.org/tools/install) 1.89 or later:
 
 ```
 git clone https://github.com/polywock/intone
@@ -60,8 +66,8 @@ take.notes[3];                              // {from: 1.2, to: 1.9, cents: 7058}
 const [tuned] = take.render({tools: {pitch_center: 100}});
 ```
 
-It's one WebAssembly file, with nothing else to install. [bindings/node](bindings/node/README.md) has how to
-build it and the rest of what it does.
+It's one WebAssembly file, with nothing else to install. [bindings/node](bindings/node/README.md) has
+the rest of what it does.
 
 ## Tuning as it's sung
 

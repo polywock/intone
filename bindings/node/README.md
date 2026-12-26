@@ -5,6 +5,7 @@ harmonies. The same command as the native `intone`, and a library, as WebAssembl
 Windows, with nothing else to install. It needs Node 20 or later.
 
 ```
+npm install -g intone
 intone notes voice.mp3
 intone render voice.mp3 -o out.wav --note 3:pitch=-1
 intone beats song.mp3
@@ -12,16 +13,6 @@ intone --help
 ```
 
 It reads WAV, MP3, AAC / M4A, ALAC, FLAC, Ogg Vorbis and AIFF, and writes WAV.
-
-## Build it
-
-It isn't on npm yet. With Rust and Node here:
-
-```
-rustup target add wasm32-wasip1
-node build.js
-npm install -g .
-```
 
 ## As a library
 
@@ -50,3 +41,13 @@ of singing, so give a long one to a worker.
   come to the same.
 
 `intone render --help` has every option.
+
+## Build it
+
+With Rust and Node, from `bindings/node` in [the repository](https://github.com/polywock/intone):
+
+```
+rustup target add wasm32-wasip1
+node build.js
+npm install -g .
+```

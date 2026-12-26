@@ -1,8 +1,8 @@
 {
   "name": "intone",
   "version": "0.1.0",
-  "private": true,
   "description": "Melodic note detection and note-level re-rendering of vocal recordings",
+  "keywords": ["audio", "pitch", "vocals", "singing", "notes", "autotune", "beats", "wasm", "cli"],
   "license": "MIT",
   "repository": { "type": "git", "url": "git+https://github.com/polywock/intone.git", "directory": "bindings/node" },
   "type": "module",
@@ -12,6 +12,7 @@
   "engines": { "node": ">=20" },
   "scripts": {
     "build": "node build.js",
+    "prepublishOnly": "node build.js && npm test",
     "test": "node --test test.js"
   }
 }
