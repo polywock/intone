@@ -307,7 +307,7 @@ pub(crate) struct Rates {
 impl Rates {
     pub(crate) fn of(c: &Categories, n_ref: usize, n_est: usize) -> Rates {
         let of = |x: usize, n: usize| if n == 0 { 0.0 } else { x as f64 / n as f64 };
-        let ratio = |e: usize, r: usize| (r > 0).then(|| e as f64 / r as f64);
+        let ratio = |e: usize, r: usize| (r > 0).then_some(e as f64 / r as f64);
         Rates {
             only_bad_onset_rate_ref: of(c.only_bad_onset, n_ref),
             only_bad_pitch_rate_ref: of(c.only_bad_pitch, n_ref),

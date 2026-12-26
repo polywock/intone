@@ -64,7 +64,7 @@ pub(super) fn level_peaks(x: &[f64]) -> LevelPeaks {
     };
     let mean = |floor: f64| {
         let (sum, count) = peaks(floor).fold((0.0, 0usize), |(s, c), (_, v)| (s + v, c + 1));
-        (count != 0).then(|| sum / count as f64)
+        (count != 0).then_some(sum / count as f64)
     };
     let mean_all = mean(0.0).unwrap_or(0.0);
     let floor = mean_all * 0.2;
