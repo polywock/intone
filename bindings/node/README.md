@@ -13,6 +13,16 @@ intone --help
 
 It reads WAV, MP3, AAC / M4A, ALAC, FLAC, Ogg Vorbis and AIFF, and writes WAV.
 
+## Build it
+
+It isn't on npm yet. With Rust and Node here:
+
+```
+rustup target add wasm32-wasip1
+node build.js
+npm install -g .
+```
+
 ## As a library
 
 ```js
