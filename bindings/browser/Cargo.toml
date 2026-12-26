@@ -1,0 +1,16 @@
+[package]
+name = "intone-browser"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+intone = { path = "../..", default-features = false }
+rustfft = "6.4.1"
+
+[lints]
+workspace = true

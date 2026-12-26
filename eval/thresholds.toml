@@ -1,0 +1,173 @@
+# Pass/fail limits of `intone-eval compare` (and `truth`). Each metric has its own limit.
+# Distributions are held to a percentile; a single flipped note counts against the flip budget.
+#
+# Two tiers. The reference does not agree with itself: under -100 dBFS dither it changes keys,
+# tempo maps and tunings on a fifth to a quarter of its inputs (eval/noise_floor_summary.json).
+# Hard checks (exit codes, notes documents, the cache, unmeasurable renders, the identity render,
+# the ground truth) keep their absolute limits. Other failures are tolerated per class, within
+# budgets from the reference's own calibration runs (see noise_floor/mod.rs):
+#
+# * a class the reference never fails under perturbation stays absolute;
+# * a tolerated failure has no magnitude bound: there the check measures a decision (key, tempo,
+#   octave or voicing choice) whose alternatives are not near each other;
+# * pooled checks get the margin over a worse noise floor. Render MEDIANS stay absolute: a 5 ct
+#   error moves the pooled f0 median from thousandths of a cent to 5 ct.
+#
+# `compare --strict` applies the absolute limits alone.
+#
+# Units: ms, cents (ct; 100 ct = 1 semitone), dB, LU (1 LU = 1 dB), fractions.
+# This file is a small TOML subset: [section], key = number, # comments. Every key is required, and
+# none may be unknown.
+
+[detection]
+# A note's start or end "flips" when it moves by more than this: 3 frames of the 441 Hz detector
+# grid (2.27 ms each), well under the ~20 ms audible onset shift.
+flip_onset_ms = 6.8
+# The same for a note's end.
+flip_offset_ms = 6.8
+# Pitch centres are reported in whole cents; the JND is ~5 ct.
+flip_pitch_cents = 3.0
+# Sibilant boundaries and the quantizing anchor: 3 frames each.
+flip_sibilant_ms = 6.8
+# The rhythmic anchor quantizing aligns: 3 analysis frames.
+flip_anchor_ms = 6.8
+# Pooled matched-note start or end error at p95: at most one frame (2.27 ms).
+onset_ms_p95 = 2.3
+# And the end.
+offset_ms_p95 = 2.3
+# Pooled pitch-centre error at p95, well under the ~5 ct JND.
+pitch_cents_p95 = 2.0
+# Median start error below half a frame, so most notes do not move at all.
+onset_ms_p50 = 1.1
+# Median pitch error: below one cent.
+pitch_cents_p50 = 0.5
+# Flips per clip: a couple near a threshold may tip, or this fraction of its notes if larger.
+flips_per_clip = 2
+# ... or this fraction of the clip's notes, whichever is larger.
+flips_per_clip_fraction = 0.02
+# Over all inputs together.
+flips_total_fraction = 0.01
+# Pooled coverage of the timeline by matched notes, and per clip (where one flip costs a lot).
+coverage_min_pooled = 0.98
+# And at least 85 % of each clip.
+coverage_min_per_clip = 0.85
+
+[context]
+# Tuning anchor difference, whole cents: the estimate tips by 1-2 ct under -110 dBFS of noise.
+tuning_cents_max = 2.0
+# BPM ratio candidate/reference: 0.6 BPM at 120 BPM, ~80 ms over 8 bars.
+bpm_ratio_max_deviation = 0.005
+# Beat times at the same quarter position: within 1 analysis frame at p95.
+beat_ms_p95 = 2.3
+# Snap-to-key would give different notes: absolute, or the reference's dither count plus margin.
+key_mismatches_max = 0
+
+[render]
+# Null test over the whole file: residual (candidate - reference) at least 60 dB below the
+# reference. Only for cases that keep the input's phase (identity, leveling); under pitch, time or
+# formant resynthesis, sub-cent analysis differences become slow phase drift, so it is only
+# reported there. The same limits and length_frames_max hold the identity render to its input
+# (`identity.input_*`), as hard checks.
+null_db_max = -60.0
+# Worst 100 ms window, relative to the file's mean power: a local glitch must stay 40 dB down.
+null_window_db_max = -40.0
+# Calibration: a harmless perturbation keeps every per-render metric inside these limits. The
+# reference exceeds the per-render limits on a few (LSD) to tens (f0) of inputs per seed, mostly in
+# renders that resynthesize the pitch curve, where frame decisions tip.
+#
+# Log-spectral distance over 1/3-octave bands, floored 60 dB below each frame's strongest band.
+# Per render, its mean over frames.
+lsd_db_mean_max = 1.5
+# Per render, the 95th percentile over frames: transient frames of a tipped note.
+lsd_db_p95_max = 4.0
+# Pooled median of the per-render mean. The dither's own noise floor comes close to it: noise on
+# near-silent frames is content.
+lsd_db_mean_pooled_p50 = 0.1
+# Pooled p95 of the per-render mean, below the ~1 dB JND.
+lsd_db_mean_pooled_p95 = 0.75
+# Pooled median of the per-render p95: a guard against a general spectral change.
+lsd_db_p95_pooled_p50 = 1.0
+# f0 of the output (independent YIN) on frames voiced in both. Per render, the median difference:
+# 25 times the harmless perturbation's, so a systematic pitch change fails at once.
+f0_cents_p50_max = 0.5
+# Pooled median of the per-render median: the tightest guard on systematic pitch error.
+f0_cents_p50_pooled_p50 = 0.05
+# Per render, its 95th percentile, below the ~5 ct JND.
+f0_cents_p95_max = 3.0
+# Pooled median and p95 of the per-render p95.
+f0_cents_p95_pooled_p50 = 0.5
+# Over all renders, the 95th percentile of the per-render p95: 1 ct.
+f0_cents_p95_pooled_p95 = 1.0
+# Frames voiced in only one output, per render: YIN thresholds let a few borderline frames tip.
+f0_voicing_mismatch_max = 0.03
+# Pooled p95 of the same.
+f0_voicing_mismatch_pooled_p95 = 0.005
+# Integrated loudness difference per render, a tenth of the ~1 LU JND.
+loudness_lu_max = 0.1
+# Output length: exactly the same number of frames.
+length_frames_max = 0
+# When the detections differ, render metrics are held only over notes both agree on exactly,
+# shrunk by this guard: crossfades and window overlap spread a change into neighbours.
+attribution_guard_ms = 60.0
+
+[intent]
+# A --pitch N render: median of (output f0 - unedited f0 - 100 N) over voiced frames, within 3 ct.
+pitch_median_cents_max = 3.0
+# At least 90 % of notes (not frames) must reach their own median shift within 10 ct of the
+# requested one: vibrato phase drift moves single frames by tens of cents.
+pitch_notes_within_min = 0.9
+# Edits that must not change f0 (identity, formant, leveling): median within 2 ct.
+preserve_median_cents_max = 2.0
+# --modulation 0: vibrato depth below half the unedited render's, where it has at least
+# vibrato_min_cents (median deviation from the pitch through 300 and 400 ms moving averages).
+vibrato_ratio_max = 0.5
+# ... checked only where the unedited render has this much vibrato (ct).
+vibrato_min_cents = 6.0
+# --drift 0: slow pitch movement inside notes below 60 % of the unedited render's, where there is
+# at least drift_min_cents of it.
+drift_ratio_max = 0.6
+# ... checked only where there is this much drift (ct).
+drift_min_cents = 3.0
+# --pitch-center 100: each note's median within 10 ct of the semitone grid (vibrato and drift stay).
+center_median_cents_max = 10.0
+# --quantize 1/16:100: median distance of note anchors to the nearest 1/16 line at most 70 % of the
+# unedited render's (anchors come from YIN onsets, so not exactly 0), and at most 0.15 grid units
+# after quantizing at 100 % (19 ms at 120 BPM: the onset precision).
+quantize_ratio_max = 0.7
+# ... and after quantizing at 100 %, the anchors' median distance to 1/16 (grid units).
+quantize_after_max = 0.15
+# Leveling: the standard deviation of note levels at most 80 % of the unedited render's, where
+# they spread by at least leveling_min_spread_db.
+leveling_ratio_max = 0.8
+# ... where the unedited render's note levels spread by at least this much (dB).
+leveling_min_spread_db = 2.0
+# An intent check needs this much voiced material in the unedited render (seconds).
+min_voiced_s = 0.5
+# An intent metric also passes when no worse than the reference by this fraction of its limit:
+# noise, percussion and polyphony defeat any intent check.
+worse_than_reference_eps = 0.1
+
+[truth]
+# Both builds are pooled over the scenarios both score; one the candidate does not score fails
+# `truth.unscored`.
+# Mean note F-measure: at most 0.02 below the reference (about one note in 50).
+note_f_drop_max = 0.02
+# Per scenario: about one note in 10 of a short scenario.
+note_f_drop_max_per_scenario = 0.1
+# Pooled pitch error of matched notes at p95, above the reference's.
+pitch_p95_increase_max = 2.0
+# Mean sibilant span IoU, below the reference's.
+sibilant_iou_drop_max = 0.05
+# Mean |tuning error|, above the reference's.
+tuning_increase_max = 2.0
+# Note matching against the truth: onset and pitch tolerances, as in mir_eval and MIREX.
+onset_tolerance_ms = 50.0
+# Pitch tolerance of note matching: a quarter tone, as in mir_eval.
+pitch_tolerance_cents = 50.0
+
+[noise_floor]
+# Margin over the reference's own noise floor: a count envelope E (most inputs, flips or key
+# mismatches over the calibration seeds) allows floor(scale*E + add).
+margin_scale = 1.25
+# One more event than the reference shows, so a rare flip just outside the seeds does not fail.
+margin_add = 1

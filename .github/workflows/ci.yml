@@ -1,0 +1,82 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  test:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+      - uses: Swatinem/rust-cache@v2
+      - name: Format
+        run: cargo fmt --all -- --check
+      - name: Build
+        run: cargo build --workspace --all-targets
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      # Tests compare within tolerances, so they agree across platforms.
+      # Release, so the slow inputs (`--include-ignored`) fit.
+      - name: Test
+        run: cargo test --release --workspace -- --include-ignored
+
+  # One file runs everywhere, so it's built once and tested on each.
+  npm-build:
+    name: npm package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-wasip1
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build
+        run: npm run build
+        working-directory: bindings/node
+      - name: Test as the native command is
+        run: cargo test --release --test cli --test golden
+        env:
+          INTONE_CANDIDATE_BIN: ${{ github.workspace }}/bindings/node/intone.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: intone-wasm
+          path: bindings/node/intone.wasm
+
+  npm-test:
+    name: npm package on ${{ matrix.os }}, Node ${{ matrix.node }}
+    needs: npm-build
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-latest, node: 20}
+          - {os: windows-latest, node: 22}
+          - {os: macos-latest, node: 24}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: intone-wasm
+          path: bindings/node
+      - name: Test
+        run: npm test
+        working-directory: bindings/node

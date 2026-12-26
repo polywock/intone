@@ -1,0 +1,19 @@
+{
+ "schema_version": 1,
+ "anchors": [
+  {
+   "quarter": "0",
+   "time": 0.2981563568115235
+  },
+  {
+   "quarter": "1",
+   "time": 0.8827731132507325
+  }
+ ],
+ "regions": [
+  {
+   "start": "0",
+   "subdivision": "2"
+  }
+ ]
+}

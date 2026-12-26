@@ -1,0 +1,1721 @@
+{
+  "schema_version": 1,
+  "clips": [
+    {
+      "id": "music-acappella-female",
+      "kind": "elevenlabs-music",
+      "file": "audio/elevenlabs/music-acappella-female.wav",
+      "sha256": "9eb4cf8579a82b50a977311cbb067bbc25cd040a42e4af03d22d73906cbe7cd1",
+      "sr": 44100,
+      "channels": 1,
+      "duration_s": 20.062,
+      "tags": [
+        "female",
+        "solo",
+        "sung"
+      ],
+      "source": {
+        "api": "/v1/music",
+        "prompt": "solo female vocalist singing a slow folk melody a cappella, no instruments, no backing vocals, dry close microphone",
+        "length_ms": 20000
+      }
+    },
+    {
+      "id": "music-acappella-male",
+      "kind": "elevenlabs-music",
+      "file": "audio/elevenlabs/music-acappella-male.wav",
+      "sha256": "3ce3f5d5762b0d9a09b028959f4f82f8f9ffdb5b3fc6dec7e97a2f5cacd197c5",
+      "sr": 48000,
+      "channels": 1,
+      "duration_s": 20.062,
+      "tags": [
+        "male",
+        "solo",
+        "sung"
+      ],
+      "source": {
+        "api": "/v1/music",
+        "prompt": "solo male baritone singing a lullaby a cappella, no instruments, dry",
+        "length_ms": 20000
+      }
+    },
+    {
+      "id": "music-alto-jazz-scat",
+      "kind": "elevenlabs-music",
+      "file": "audio/elevenlabs/music-alto-jazz-scat.wav",
+      "sha256": "d9d71f1597e728acac954b8fedad1f533a50cf81e503d1267feddcc53a5da8a1",
+      "sr": 44100,
+      "channels": 1,
+      "duration_s": 25.025,
+      "tags": [
+        "fast",
+        "female",
+        "solo",
+        "sung"
+      ],
+      "source": {
+        "api": "/v1/music",
+        "prompt": "female alto jazz singer scat singing fast improvised phrases, a cappella solo voice only, no instruments, no backing vocals, no harmony, dry close microphone",
+        "length_ms": 25000
+      }
+    },
+    {
+      "id": "music-baritone-sea-shanty",
+      "kind": "elevenlabs-music",
+      "file": "audio/elevenlabs/music-baritone-sea-shanty.wav",
+      "sha256": "b86dd03b14aef79b4c0108a22155379898b2b6ce4ca857f755ad59441632b079",
+      "sr": 48000,
+      "channels": 1,
+      "duration_s": 30.041,
+      "tags": [
+        "male",
+        "rhythmic",
+        "solo",
+        "sung"
+      ],
+      "source": {
+        "api": "/v1/music",
+        "prompt": "baritone singing a rhythmic sea shanty, strong steady beat, a cappella solo voice only, no instruments, no backing vocals, no harmony, dry close microphone",
+        "length_ms": 30000
+      }
+    },
+    {
+      "id": "music-bass-spiritual",
+      "kind": "elevenlabs-music",
+      "file": "audio/elevenlabs/music-bass-spiritual.wav",
+      "sha256": "f4220baa7adfe64a46ca893402f11ee30b6afd9e7a897e7679d7033fd8aadbf2",
+      "sr": 44100,
+      "channels": 1,
+      "duration_s": 30.041,
+      "tags": [
+        "low",
+        "male",
+        "solo",
+        "sung"
+      ],
+      "source": {
+        "api": "/v1/music",
+        "prompt": "deep bass voice singing a slow spiritual, very low notes, a cappella solo voice only, no instruments, no backing vocals, no harmony, dry close microphone",
+        "length_ms": 30000
+      }
+    },
+    {
+      "id": "music-blues-growl",
+      "kind": "elevenlabs-music",
+      "file": "audio/elevenlabs/music-blues-growl.wav",
+      "sha256": "b537c974f8e0f073aa56daa48f15c32c0708f9d7bf7825299b5e001a9d16dc24",
+      "sr": 44100,
+      "channels": 1,
+      "duration_s": 25.025,
+      "tags": [
+        "male",
+        "rough",
+        "solo",
+        "sung"
+      ],
+      "source": {
+        "api": "/v1/music",
+        "prompt": "male blues singer with gritty growled tone, a cappella solo voice only, no instruments, no backing vocals, no harmony, dry close microphone",
+        "length_ms": 25000
+      }
+    },
+    {
+      "id": "music-breathy-pop",
+      "kind": "elevenlabs-music",
+      "file": "audio/elevenlabs/music-breathy-pop.wav",
+      "sha256": "db3612eaeeacaeb1094fd26cbfcaa900e3a9dc55b932d4729f33f832639f5253",
+      "sr": 44100,
+      "channels": 1,
+      "duration_s": 25.025,
+      "tags": [
+        "breath",
+        "male",
+        "solo",
+        "sung"
+      ],
+      "source": {
+        "api": "/v1/music",
+        "prompt": "breathy intimate male pop vocal with audible breaths between phrases, a cappella solo voice only, no instruments, no backing vocals, no harmony, dry close microphone",
+        "length_ms": 25000
+      }
+    },
+    {
+      "id": "music-child-nursery",
+      "kind": "elevenlabs-music",
+      "file": "audio/elevenlabs/music-child-nursery.wav",
+      "sha256": "7ba28be100347de6b14b6d8c5739573ec69919846f446704e287b87c1c1de123",
+      "sr": 44100,
+      "channels": 1,
+      "duration_s": 20.062,
+      "tags": [
+        "child",
+        "high",
+        "solo",
+        "sung"
+      ],
+      "source": {
+        "api": "/v1/music",
+        "prompt": "a young child singing a simple nursery rhyme, a cappella solo voice only, no instruments, no backing vocals, no harmony, dry close microphone",
+        "length_ms": 20000
+      }
+    },
+    {
+      "id": "music-chinese-opera",
+      "kind": "elevenlabs-music",
+      "file": "audio/elevenlabs/music-chinese-opera.wav",
+      "sha256": "6bf542b4f340fd9eec54076c3388d2bdcd196d11854ed173aeeee56524cc5d4c",
+      "sr": 44100,
+      "channels": 1,
+      "duration_s": 25.025,
+      "tags": [
+        "female",
+        "high",
+        "solo",
+        "sung"
+      ],
+      "source": {
+        "api": "/v1/music",
+        "prompt": "Peking opera female voice singing a high nasal melody, a cappella solo voice only, no instruments, no backing vocals, no harmony, dry close microphone",
+        "length_ms": 25000
+      }
+    },
+    {
+      "id": "music-country-yodel",
+      "kind": "elevenlabs-music",
+      "file": "audio/elevenlabs/music-country-yodel.wav",
+      "sha256": "b2959791444388c1e2f163fec0d4df79e3e475276683e39272d085db28f534f3",
+      "sr": 44100,
+      "channels": 1,
+      "duration_s": 25.025,
+      "tags": [
+        "leaps",
+        "male",
+        "solo",
+        "sung",
+        "yodel"
+      ],
+      "source": {
+        "api": "/v1/music",
+        "prompt": "country singer yodeling with fast breaks between chest and head voice, a cappella solo voice only, no instruments, no backing vocals, no harmony, dry close microphone",
+        "length_ms": 25000
+      }
+    },
+    {
+      "id": "music-fast-runs",
+      "kind": "elevenlabs-music",
+      "file": "audio/elevenlabs/music-fast-runs.wav",
+      "sha256": "341a4205b2ca92fca83a7b2395a005f8c4530e535a05dc4f540ffbdb84a7185e",
+      "sr": 48000,
+      "channels": 1,
+      "duration_s": 25.025,
+      "tags": [
+        "fast",
+        "female",
+        "melisma",
+        "solo",
+        "sung"
+      ],
+      "source": {
+        "api": "/v1/music",
+        "prompt": "classical baroque coloratura with very fast runs, a cappella solo voice only, no instruments, no backing vocals, no harmony, dry close microphone",
+        "length_ms": 25000
+      }
+    },
+    {
+      "id": "music-folk-irish-sean-nos",
+      "kind": "elevenlabs-music",
+      "file": "audio/elevenlabs/music-folk-irish-sean-nos.wav",
+      "sha256": "9067a61b21f2ceb82b73ac77cdf02c2ae38fd876bedff29171a09b7f28a3017d",
+      "sr": 44100,
+      "channels": 1,
+      "duration_s": 30.041,
+      "tags": [
+        "male",
+        "ornamented",
+        "solo",
+        "sung"
+      ],
+      "source": {
+        "api": "/v1/music",
+        "prompt": "Irish sean-nós singer, unaccompanied, heavily ornamented, a cappella solo voice only, no instruments, no backing vocals, no harmony, dry close microphone",
+        "length_ms": 30000
+      }
+    },
+    {
+      "id": "music-gospel-melisma",
+      "kind": "elevenlabs-music",
+      "file": "audio/elevenlabs/music-gospel-melisma.wav",
+      "sha256": "24170903d7d68e4e6f509762a8eec312c6ce34173e1f36c766a9261a51c4cbf9",
+      "sr": 48000,
+      "channels": 1,
+      "duration_s": 30.041,
+      "tags": [
+        "belting",
+        "female",
+        "melisma",
+        "solo",
+        "sung"
+      ],
+      "source": {
+        "api": "/v1/music",
+        "prompt": "female gospel singer with powerful belting and long melismatic runs, a cappella solo voice only, no instruments, no backing vocals, no harmony, dry close microphone",
+        "length_ms": 30000
+      }
+    },
+    {
+      "id": "music-humming-tune",
+      "kind": "elevenlabs-music",
+      "file": "audio/elevenlabs/music-humming-tune.wav",
+      "sha256": "d4bd68e192c7ad9e7054967b7be23b263ea8fd75254065d3d3a3a97450986fc8",
+      "sr": 22050,
+      "channels": 1,
+      "duration_s": 20.01,
+      "tags": [
+        "humming",
+        "solo",
+        "sung"
+      ],
+      "source": {
+        "api": "/v1/music",
+        "prompt": "a person humming a gentle tune with closed mouth, a cappella solo voice only, no instruments, no backing vocals, no harmony, dry close microphone",
+        "length_ms": 20000
+      }
+    },
+    {
+      "id": "music-legato-vocalise",
+      "kind": "elevenlabs-music",
+      "file": "audio/elevenlabs/music-legato-vocalise.wav",
+      "sha256": "0b440dadb137d73bebf0414b28457aec36e67046e92b4442398bc265512c6021",
+      "sr": 96000,
+      "channels": 1,
+      "duration_s": 25.025,
+      "tags": [
+        "classical",
+        "female",
+        "legato",
+        "solo",
+        "sung"
+      ],
+      "source": {
+        "api": "/v1/music",
+        "prompt": "soprano singing a wordless legato vocalise on ah, a cappella solo voice only, no instruments, no backing vocals, no harmony, dry close microphone",
+        "length_ms": 25000
+      }
+    },
+    {
+      "id": "music-lullaby-whisper",
+      "kind": "elevenlabs-music",
+      "file": "audio/elevenlabs/music-lullaby-whisper.wav",
+      "sha256": "863ed124b1a33ea6d42eee3bed4df1e16cbd11d5031582bcf4b48c71d43f1bec",
+      "sr": 44100,
+      "channels": 1,
+      "duration_s": 25.025,
+      "tags": [
+        "breathy",
+        "female",
+        "soft",
+        "solo",
+        "sung"
+      ],
+      "source": {
+        "api": "/v1/music",
+        "prompt": "soft breathy female voice singing a quiet lullaby, almost whispered, a cappella solo voice only, no instruments, no backing vocals, no harmony, dry close microphone",
+        "length_ms": 25000
+      }
+    },
+    {
+      "id": "music-maqam-taqsim",
+      "kind": "elevenlabs-music",
+      "file": "audio/elevenlabs/music-maqam-taqsim.wav",
+      "sha256": "cddada437d93c9208f8f8fafc39e24962f00a2172a6407ac6ec63232a7c8c4c2",
+      "sr": 44100,
+      "channels": 1,
+      "duration_s": 30.041,
+      "tags": [
+        "male",
+        "microtonal",
+        "solo",
+        "sung"
+      ],
+      "source": {
+        "api": "/v1/music",
+        "prompt": "Arabic vocal improvisation in maqam bayati with quarter tones and ornaments, a cappella solo voice only, no instruments, no backing vocals, no harmony, dry close microphone",
+        "length_ms": 30000
+      }
+    },
+    {
+      "id": "music-mezzo-art-song",
+      "kind": "elevenlabs-music",
+      "file": "audio/elevenlabs/music-mezzo-art-song.wav",
+      "sha256": "c8440cd5ec1af0319eb555f2fd1accf4e6a6fb0feb14873908cb5cd1a9b07d1f",
+      "sr": 44100,
+      "channels": 1,
+      "duration_s": 30.041,
+      "tags": [
+        "classical",
+        "female",
+        "solo",
+        "sung"
+      ],
+      "source": {
+        "api": "/v1/music",
+        "prompt": "mezzo-soprano singing a gentle art song, a cappella solo voice only, no instruments, no backing vocals, no harmony, dry close microphone",
+        "length_ms": 30000
+      }
+    },
+    {
+      "id": "music-octave-leaps",
+      "kind": "elevenlabs-music",
+      "file": "audio/elevenlabs/music-octave-leaps.wav",
+      "sha256": "d6b8d8d858073e3aa07d90614c9b3c7422ef8a6d6c39260e22327f43c74bfea4",
+      "sr": 44100,
+      "channels": 1,
+      "duration_s": 25.025,
+      "tags": [
+        "female",
+        "leaps",
+        "solo",
+        "sung"
+      ],
+      "source": {
+        "api": "/v1/music",
+        "prompt": "singer performing a melody with many octave leaps up and down, a cappella solo voice only, no instruments, no backing vocals, no harmony, dry close microphone",
+        "length_ms": 25000
+      }
+    },
+    {
+      "id": "music-pop-staccato",
+      "kind": "elevenlabs-music",
+      "file": "audio/elevenlabs/music-pop-staccato.wav",
+      "sha256": "700229233cd039cefddc232b01ed564dc2f2edcde2021ec65fc0fb0deef7f1aa",
+      "sr": 48000,
+      "channels": 1,
+      "duration_s": 25.025,
+      "tags": [
+        "female",
+        "rhythmic",
+        "solo",
+        "staccato",
+        "sung"
+      ],
+      "source": {
+        "api": "/v1/music",
+        "prompt": "female pop singer with short staccato syllables and rhythmic phrasing, a cappella solo voice only, no instruments, no backing vocals, no harmony, dry close microphone",
+        "length_ms": 25000
+      }
+    },
+    {
+      "id": "music-raga-alap",
+      "kind": "elevenlabs-music",
+      "file": "audio/elevenlabs/music-raga-alap.wav",
+      "sha256": "4475a3138a8c17ef93814112fb2098cfb67d21b9337b123728cb739219b35e4a",
+      "sr": 48000,
+      "channels": 1,
+      "duration_s": 30.041,
+      "tags": [
+        "glides",
+        "male",
+        "microtonal",
+        "solo",
+        "sung"
+      ],
+      "source": {
+        "api": "/v1/music",
+        "prompt": "Indian classical vocalist singing a slow raga alap with meend glides and gamakas, a cappella solo voice only, no instruments, no backing vocals, no harmony, dry close microphone",
+        "length_ms": 30000
+      }
+    },
+    {
+      "id": "music-rnb-runs",
+      "kind": "elevenlabs-music",
+      "file": "audio/elevenlabs/music-rnb-runs.wav",
+      "sha256": "9ab10c64d30e228389066221457bdccdd62eb8deab8aa08fa6264365e21ff348",
+      "sr": 44100,
+      "channels": 1,
+      "duration_s": 30.041,
+      "tags": [
+        "falsetto",
+        "male",
+        "melisma",
+        "solo",
+        "sung"
+      ],
+      "source": {
+        "api": "/v1/music",
+        "prompt": "male r&b singer with smooth falsetto and quick vocal runs, a cappella solo voice only, no instruments, no backing vocals, no harmony, dry close microphone",
+        "length_ms": 30000
+      }
+    },
+    {
+      "id": "music-rock-belt",
+      "kind": "elevenlabs-music",
+      "file": "audio/elevenlabs/music-rock-belt.wav",
+      "sha256": "f6ebe49d13bb5d4e52d79477cb27e0c5ebc06a1e16495a5b3b4dd58cfec0e2cd",
+      "sr": 44100,
+      "channels": 1,
+      "duration_s": 25.025,
+      "tags": [
+        "belting",
+        "female",
+        "solo",
+        "sung"
+      ],
+      "source": {
+        "api": "/v1/music",
+        "prompt": "female rock singer belting high powerful notes, a cappella solo voice only, no instruments, no backing vocals, no harmony, dry close microphone",
+        "length_ms": 25000
+      }
+    },
+    {
+      "id": "music-sibilant-lyrics",
+      "kind": "elevenlabs-music",
+      "file": "audio/elevenlabs/music-sibilant-lyrics.wav",
+      "sha256": "4825454bc2599ce4e3174ac2ef82dc4505ffa0d191de73e06873e76bc73940e1",
+      "sr": 44100,
+      "channels": 1,
+      "duration_s": 25.025,
+      "tags": [
+        "female",
+        "sibilant",
+        "solo",
+        "sung"
+      ],
+      "source": {
+        "api": "/v1/music",
+        "prompt": "female singer singing lyrics full of s and sh sounds, slow tempo, a cappella solo voice only, no instruments, no backing vocals, no harmony, dry close microphone",
+        "length_ms": 25000
+      }
+    },
+    {
+      "id": "music-soprano-aria",
+      "kind": "elevenlabs-music",
+      "file": "audio/elevenlabs/music-soprano-aria.wav",
+      "sha256": "7e39bbf414dd9a1784e6a5001c4369c681936af009215887ec53d09f7b2cdee9",
+      "sr": 48000,
+      "channels": 1,
+      "duration_s": 29.989,
+      "tags": [
+        "classical",
+        "female",
+        "high",
+        "solo",
+        "sung"
+      ],
+      "source": {
+        "api": "/v1/music",
+        "prompt": "operatic soprano singing a slow lyrical aria with high sustained notes, a cappella solo voice only, no instruments, no backing vocals, no harmony, dry close microphone",
+        "length_ms": 30000
+      }
+    },
+    {
+      "id": "music-stereo-church",
+      "kind": "elevenlabs-music",
+      "file": "audio/elevenlabs/music-stereo-church.wav",
+      "sha256": "851e3a2a07ac4d5174d5fddbc5de364c6c1363098df22ce110c4b4d6bd078b00",
+      "sr": 48000,
+      "channels": 2,
+      "duration_s": 30.041,
+      "tags": [
+        "female",
+        "reverb",
+        "solo",
+        "sung"
+      ],
+      "source": {
+        "api": "/v1/music",
+        "prompt": "solo soprano singing a hymn in a reverberant church, a cappella solo voice only, no instruments, no backing vocals, no harmony, dry close microphone",
+        "length_ms": 30000
+      }
+    },
+    {
+      "id": "music-straight-tone",
+      "kind": "elevenlabs-music",
+      "file": "audio/elevenlabs/music-straight-tone.wav",
+      "sha256": "16a6c1df406abaa069c7aad3f60135ef4bf94baf08e16b5642febd6c164336b3",
+      "sr": 44100,
+      "channels": 1,
+      "duration_s": 25.078,
+      "tags": [
+        "female",
+        "solo",
+        "straight",
+        "sung"
+      ],
+      "source": {
+        "api": "/v1/music",
+        "prompt": "early music soprano singing with pure straight tone and no vibrato, a cappella solo voice only, no instruments, no backing vocals, no harmony, dry close microphone",
+        "length_ms": 25000
+      }
+    },
+    {
+      "id": "music-tenor-ballad",
+      "kind": "elevenlabs-music",
+      "file": "audio/elevenlabs/music-tenor-ballad.wav",
+      "sha256": "f141250fefa52abe7022d495685297061104b79d07117e28d0ac504c256e6f2f",
+      "sr": 44100,
+      "channels": 1,
+      "duration_s": 30.041,
+      "tags": [
+        "male",
+        "solo",
+        "sung"
+      ],
+      "source": {
+        "api": "/v1/music",
+        "prompt": "tenor singing a tender pop ballad with long phrases, a cappella solo voice only, no instruments, no backing vocals, no harmony, dry close microphone",
+        "length_ms": 30000
+      }
+    },
+    {
+      "id": "music-throat-singing",
+      "kind": "elevenlabs-music",
+      "file": "audio/elevenlabs/music-throat-singing.wav",
+      "sha256": "7486307a0c32e96b24ce5b3a1a871fe1e1ca70533aaf507d98a38bde4d86afb5",
+      "sr": 44100,
+      "channels": 1,
+      "duration_s": 25.025,
+      "tags": [
+        "male",
+        "overtone",
+        "polyphonic",
+        "solo",
+        "sung"
+      ],
+      "source": {
+        "api": "/v1/music",
+        "prompt": "Tuvan throat singing with a low drone and whistling overtones, a cappella solo voice only, no instruments, no backing vocals, no harmony, dry close microphone",
+        "length_ms": 25000
+      }
+    },
+    {
+      "id": "music-vibrato-wide",
+      "kind": "elevenlabs-music",
+      "file": "audio/elevenlabs/music-vibrato-wide.wav",
+      "sha256": "d4bab0ad504919a18bd5c74cc1e181e8beb084319b7fd46b0723368edf109c60",
+      "sr": 48000,
+      "channels": 1,
+      "duration_s": 25.025,
+      "tags": [
+        "male",
+        "solo",
+        "sung",
+        "vibrato"
+      ],
+      "source": {
+        "api": "/v1/music",
+        "prompt": "operatic tenor with very wide slow vibrato on sustained notes, a cappella solo voice only, no instruments, no backing vocals, no harmony, dry close microphone",
+        "length_ms": 25000
+      }
+    },
+    {
+      "id": "sfx-applause",
+      "kind": "elevenlabs-sfx",
+      "file": "audio/elevenlabs/sfx-applause.wav",
+      "sha256": "bc24c862108a608c047325fab4bc9e6edd627515bb41933d82cc8895ee1ca40a",
+      "sr": 44100,
+      "channels": 1,
+      "duration_s": 5.0,
+      "tags": [
+        "noise",
+        "percussive"
+      ],
+      "source": {
+        "api": "/v1/sound-generation",
+        "prompt": "a small audience applauding",
+        "duration_s": 5.0
+      }
+    },
+    {
+      "id": "sfx-birdsong",
+      "kind": "elevenlabs-sfx",
+      "file": "audio/elevenlabs/sfx-birdsong.wav",
+      "sha256": "b16da574779d9b6fb7a6fa4a5266b22f775eebb3aacffd765746591d87e4b49f",
+      "sr": 44100,
+      "channels": 1,
+      "duration_s": 6.0,
+      "tags": [
+        "animal",
+        "high"
+      ],
+      "source": {
+        "api": "/v1/sound-generation",
+        "prompt": "a single songbird singing in the morning",
+        "duration_s": 6.0
+      }
+    },
+    {
+      "id": "sfx-breathing",
+      "kind": "elevenlabs-sfx",
+      "file": "audio/elevenlabs/sfx-breathing.wav",
+      "sha256": "e4131b2967202a44dbaa2c0c35bb25601c16152bc6bc4f42f60c94a1369697bf",
+      "sr": 44100,
+      "channels": 1,
+      "duration_s": 6.0,
+      "tags": [
+        "breath"
+      ],
+      "source": {
+        "api": "/v1/sound-generation",
+        "prompt": "slow human breathing in and out, close microphone",
+        "duration_s": 6.0
+      }
+    },
+    {
+      "id": "sfx-cat",
+      "kind": "elevenlabs-sfx",
+      "file": "audio/elevenlabs/sfx-cat.wav",
+      "sha256": "7e4263d84adca41c3afbe725aa6825f090f566bea3730fcf9690d0157b6be1ce",
+      "sr": 44100,
+      "channels": 1,
+      "duration_s": 5.0,
+      "tags": [
+        "animal"
+      ],
+      "source": {
+        "api": "/v1/sound-generation",
+        "prompt": "a cat meowing several times",
+        "duration_s": 5.0
+      }
+    },
+    {
+      "id": "sfx-choir-ooh",
+      "kind": "elevenlabs-sfx",
+      "file": "audio/elevenlabs/sfx-choir-ooh.wav",
+      "sha256": "cdc18b0d1740241965490a46f7dc760ed48ff26775cb4385b252d0164951ad73",
+      "sr": 48000,
+      "channels": 1,
+      "duration_s": 6.0,
+      "tags": [
+        "choir",
+        "polyphonic"
+      ],
+      "source": {
+        "api": "/v1/sound-generation",
+        "prompt": "a small choir singing a sustained ooh chord",
+        "duration_s": 6.0
+      }
+    },
+    {
+      "id": "sfx-flute",
+      "kind": "elevenlabs-sfx",
+      "file": "audio/elevenlabs/sfx-flute.wav",
+      "sha256": "b595275dc4d502fda59bc9952b3d9e04b0e3aee1ab73e80d0a9f621e7421daa6",
+      "sr": 44100,
+      "channels": 1,
+      "duration_s": 8.0,
+      "tags": [
+        "instrument"
+      ],
+      "source": {
+        "api": "/v1/sound-generation",
+        "prompt": "a solo flute playing a short melody, dry studio",
+        "duration_s": 8.0
+      }
+    },
+    {
+      "id": "sfx-humming",
+      "kind": "elevenlabs-sfx",
+      "file": "audio/elevenlabs/sfx-humming.wav",
+      "sha256": "c5405da5f916ec462651d9066819aee42f2f2b562b1ccc6ea0893f199b6b7d89",
+      "sr": 44100,
+      "channels": 1,
+      "duration_s": 8.0,
+      "tags": [
+        "female",
+        "humming"
+      ],
+      "source": {
+        "api": "/v1/sound-generation",
+        "prompt": "a single woman humming a slow gentle melody, close microphone, dry room",
+        "duration_s": 8.0
+      }
+    },
+    {
+      "id": "sfx-knocks",
+      "kind": "elevenlabs-sfx",
+      "file": "audio/elevenlabs/sfx-knocks.wav",
+      "sha256": "63c8aeb15ec1a0c6d86f3491f97828a7c04a8adc36a8574a8a5a027434dcedc8",
+      "sr": 44100,
+      "channels": 1,
+      "duration_s": 5.0,
+      "tags": [
+        "percussive"
+      ],
+      "source": {
+        "api": "/v1/sound-generation",
+        "prompt": "knocking on a wooden door three times, pause, three times again",
+        "duration_s": 5.0
+      }
+    },
+    {
+      "id": "sfx-room-tone",
+      "kind": "elevenlabs-sfx",
+      "file": "audio/elevenlabs/sfx-room-tone.wav",
+      "sha256": "ae78fb9547ab43f8c8ab43fcc20088fc7dceb7de1073bb1c3d6cc9a78369a749",
+      "sr": 44100,
+      "channels": 1,
+      "duration_s": 5.0,
+      "tags": [
+        "noise",
+        "silence"
+      ],
+      "source": {
+        "api": "/v1/sound-generation",
+        "prompt": "quiet empty room tone, almost silent",
+        "duration_s": 5.0
+      }
+    },
+    {
+      "id": "sfx-violin",
+      "kind": "elevenlabs-sfx",
+      "file": "audio/elevenlabs/sfx-violin.wav",
+      "sha256": "7e69cc61f345fe383f152a22a09f738bda212e6df4eba6ad51c6dbb805c73fb6",
+      "sr": 48000,
+      "channels": 1,
+      "duration_s": 8.0,
+      "tags": [
+        "instrument",
+        "vibrato"
+      ],
+      "source": {
+        "api": "/v1/sound-generation",
+        "prompt": "a solo violin playing a slow legato melody with vibrato, dry",
+        "duration_s": 8.0
+      }
+    },
+    {
+      "id": "sfx-whistle",
+      "kind": "elevenlabs-sfx",
+      "file": "audio/elevenlabs/sfx-whistle.wav",
+      "sha256": "d64ca7021eae928bdc6f6db3aa0cd833b4b51c941b0bd3dd0ae3faf1c26a465f",
+      "sr": 44100,
+      "channels": 1,
+      "duration_s": 8.0,
+      "tags": [
+        "whistling"
+      ],
+      "source": {
+        "api": "/v1/sound-generation",
+        "prompt": "a man whistling a cheerful simple tune, dry",
+        "duration_s": 8.0
+      }
+    },
+    {
+      "id": "sfx-wind",
+      "kind": "elevenlabs-sfx",
+      "file": "audio/elevenlabs/sfx-wind.wav",
+      "sha256": "8075c48db19f858862205ff30eff30dd36cb7f20422e9494a045cfda5694be20",
+      "sr": 44100,
+      "channels": 1,
+      "duration_s": 6.0,
+      "tags": [
+        "noise"
+      ],
+      "source": {
+        "api": "/v1/sound-generation",
+        "prompt": "steady wind noise outdoors",
+        "duration_s": 6.0
+      }
+    },
+    {
+      "id": "tts-announcer",
+      "kind": "elevenlabs-tts",
+      "file": "audio/elevenlabs/tts-announcer.wav",
+      "sha256": "24482851f6f00b1563f5d12138662d0272ad7d554b5447e05c9ff170fcdcfe2f",
+      "sr": 44100,
+      "channels": 1,
+      "duration_s": 5.016,
+      "tags": [
+        "male",
+        "speech"
+      ],
+      "source": {
+        "api": "/v1/text-to-speech/wBXNqKUATyqu0RtYt25i",
+        "voice_id": "wBXNqKUATyqu0RtYt25i",
+        "model": "eleven_multilingual_v2",
+        "text": "Good evening, and welcome to the late show, live from the city that never sleeps!"
+      }
+    },
+    {
+      "id": "tts-breaths",
+      "kind": "elevenlabs-tts",
+      "file": "audio/elevenlabs/tts-breaths.wav",
+      "sha256": "a23257dde82ae68e1b7ba5232301ead1f42ba20785db225587dea8e106e38d34",
+      "sr": 44100,
+      "channels": 1,
+      "duration_s": 7.12,
+      "tags": [
+        "breath",
+        "male",
+        "speech"
+      ],
+      "source": {
+        "api": "/v1/text-to-speech/CwhRBWXzGAHq8TQ4Fs17",
+        "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
+        "model": "eleven_v3",
+        "text": "[sighs] Long day. [exhales] Okay. [breathes in deeply] Let's start again, slowly this time."
+      }
+    },
+    {
+      "id": "tts-cantonese",
+      "kind": "elevenlabs-tts",
+      "file": "audio/elevenlabs/tts-cantonese.wav",
+      "sha256": "0a429b230d166dcf8fde7f871b93c4da80c81846b37aa290088b5d74c8ca024f",
+      "sr": 22050,
+      "channels": 1,
+      "duration_s": 4.458,
+      "tags": [
+        "female",
+        "speech",
+        "tonal"
+      ],
+      "source": {
+        "api": "/v1/text-to-speech/n4xdXKggn5lFcXFYE4TA",
+        "voice_id": "n4xdXKggn5lFcXFYE4TA",
+        "model": "eleven_multilingual_v2",
+        "text": "今日天氣好好，我哋一齊去公園散步，好唔好呀？"
+      }
+    },
+    {
+      "id": "tts-child",
+      "kind": "elevenlabs-tts",
+      "file": "audio/elevenlabs/tts-child.wav",
+      "sha256": "3c4178c3b874e627bfee3266c0b1bc61fd236399cd54350f43d41ec98a76ab9c",
+      "sr": 44100,
+      "channels": 1,
+      "duration_s": 6.316,
+      "tags": [
+        "female",
+        "high",
+        "speech"
+      ],
+      "source": {
+        "api": "/v1/text-to-speech/Pt5YrLNyu6d2s3s4CVMg",
+        "voice_id": "Pt5YrLNyu6d2s3s4CVMg",
+        "model": "eleven_multilingual_v2",
+        "text": "Look, look! A rainbow! It goes all the way up and then all the way down!"
+      }
+    },
+    {
+      "id": "tts-danish",
+      "kind": "elevenlabs-tts",
+      "file": "audio/elevenlabs/tts-danish.wav",
+      "sha256": "b8e8d4f2bf612f3252dd2aca735ff2d9886378b688045dc8eed05e59566af549",
+      "sr": 48000,
+      "channels": 1,
+      "duration_s": 4.505,
+      "tags": [
+        "female",
+        "speech"
+      ],
+      "source": {
+        "api": "/v1/text-to-speech/6YKajEZO7fjiakslxwff",
+        "voice_id": "6YKajEZO7fjiakslxwff",
+        "model": "eleven_multilingual_v2",
+        "text": "Rødgrød med fløde er en klassisk dansk dessert, og den er svær at udtale."
+      }
+    },
+    {
+      "id": "tts-deep-slow",
+      "kind": "elevenlabs-tts",
+      "file": "audio/elevenlabs/tts-deep-slow.wav",
+      "sha256": "4d42912a56b3ee45a6d10162beeaa6c77f7c70835d30776a175359bb0991d716",
+      "sr": 44100,
+      "channels": 1,
+      "duration_s": 7.245,
+      "tags": [
+        "low",
+        "male",
+        "slow",
+        "speech"
+      ],
+      "source": {
+        "api": "/v1/text-to-speech/qAZH0aMXY8tw1QufPN0D",
+        "voice_id": "qAZH0aMXY8tw1QufPN0D",
+        "model": "eleven_multilingual_v2",
+        "text": "Deep in the valley... the old river moves slowly... past stones that have waited a thousand years."
+      }
+    },
+    {
+      "id": "tts-excited",
+      "kind": "elevenlabs-tts",
+      "file": "audio/elevenlabs/tts-excited.wav",
+      "sha256": "ee3032dcf33df83f83533c11e7b177ba003cab037dd531e8a40597b76b84792d",
+      "sr": 44100,
+      "channels": 1,
+      "duration_s": 5.28,
+      "tags": [
+        "female",
+        "laugh",
+        "speech"
+      ],
+      "source": {
+        "api": "/v1/text-to-speech/r1KmysJdVYZjJCm4mL3b",
+        "voice_id": "r1KmysJdVYZjJCm4mL3b",
+        "model": "eleven_v3",
+        "text": "[excited] We did it! We actually did it! [laughs] I can't believe it worked on the first try!"
+      }
+    },
+    {
+      "id": "tts-fast",
+      "kind": "elevenlabs-tts",
+      "file": "audio/elevenlabs/tts-fast.wav",
+      "sha256": "1e71f44d5e2cd9dd6849f34cbad687cfc6aead1e4a479fded717673e838896e1",
+      "sr": 48000,
+      "channels": 1,
+      "duration_s": 10.124,
+      "tags": [
+        "fast",
+        "male",
+        "speech"
+      ],
+      "source": {
+        "api": "/v1/text-to-speech/7EzWGsX10sAS4c9m9cPf",
+        "voice_id": "7EzWGsX10sAS4c9m9cPf",
+        "model": "eleven_flash_v2_5",
+        "text": "Okay, quick recap: ship the build, fix the cache, test on three machines, write it up, and send it out before lunch, because after lunch everybody disappears."
+      }
+    },
+    {
+      "id": "tts-french",
+      "kind": "elevenlabs-tts",
+      "file": "audio/elevenlabs/tts-french.wav",
+      "sha256": "d1362283991269d76e3600c14576ac240b96067656d193398d31db3ee7b28b5d",
+      "sr": 44100,
+      "channels": 1,
+      "duration_s": 3.529,
+      "tags": [
+        "female",
+        "speech"
+      ],
+      "source": {
+        "api": "/v1/text-to-speech/QbsdzCokdlo98elkq4Pc",
+        "voice_id": "QbsdzCokdlo98elkq4Pc",
+        "model": "eleven_multilingual_v2",
+        "text": "Les chaussettes de l'archiduchesse sont-elles sèches, archisèches ?"
+      }
+    },
+    {
+      "id": "tts-husky",
+      "kind": "elevenlabs-tts",
+      "file": "audio/elevenlabs/tts-husky.wav",
+      "sha256": "3d8e0e2e7672b3d575f562bd4952b5026ff4dd54de7f94bcc6393be3154d1f34",
+      "sr": 32000,
+      "channels": 1,
+      "duration_s": 5.062,
+      "tags": [
+        "low",
+        "male",
+        "speech"
+      ],
+      "source": {
+        "api": "/v1/text-to-speech/EkK5I93UQWFDigLMpZcX",
+        "voice_id": "EkK5I93UQWFDigLMpZcX",
+        "model": "eleven_multilingual_v2",
+        "text": "It was raining the night she walked in, and I knew right then this case was trouble."
+      }
+    },
+    {
+      "id": "tts-indian",
+      "kind": "elevenlabs-tts",
+      "file": "audio/elevenlabs/tts-indian.wav",
+      "sha256": "ff729327ad1637f0d443ab3366d347718528c1b1aef17dd2680229a89518bb8a",
+      "sr": 16000,
+      "channels": 1,
+      "duration_s": 4.226,
+      "tags": [
+        "male",
+        "speech"
+      ],
+      "source": {
+        "api": "/v1/text-to-speech/w2VczpnpJO48HDyBg1xV",
+        "voice_id": "w2VczpnpJO48HDyBg1xV",
+        "model": "eleven_multilingual_v2",
+        "text": "Please make sure every sensor is calibrated before the system starts its measurement cycle."
+      }
+    },
+    {
+      "id": "tts-mandarin",
+      "kind": "elevenlabs-tts",
+      "file": "audio/elevenlabs/tts-mandarin.wav",
+      "sha256": "beaa1311cdef1a4813125c9246a30b29dfbf8831d42929c7ad27b1ca9384e469",
+      "sr": 44100,
+      "channels": 1,
+      "duration_s": 7.895,
+      "tags": [
+        "female",
+        "speech",
+        "tonal"
+      ],
+      "source": {
+        "api": "/v1/text-to-speech/ByhETIclHirOlWnWKhHc",
+        "voice_id": "ByhETIclHirOlWnWKhHc",
+        "model": "eleven_multilingual_v2",
+        "text": "妈妈骑马，马慢，妈妈骂马。四是四，十是十，十四是十四，四十是四十。"
+      }
+    },
+    {
+      "id": "tts-nigerian",
+      "kind": "elevenlabs-tts",
+      "file": "audio/elevenlabs/tts-nigerian.wav",
+      "sha256": "59614e47514444dc63ea90954aedf8157e8829ad72a91b78e6ad61e08383ee31",
+      "sr": 44100,
+      "channels": 1,
+      "duration_s": 4.598,
+      "tags": [
+        "female",
+        "speech"
+      ],
+      "source": {
+        "api": "/v1/text-to-speech/PSIwmc50KeuW20kehlBE",
+        "voice_id": "PSIwmc50KeuW20kehlBE",
+        "model": "eleven_multilingual_v2",
+        "text": "My grandmother used to tell us stories under the mango tree until the stars came out."
+      }
+    },
+    {
+      "id": "tts-old-british",
+      "kind": "elevenlabs-tts",
+      "file": "audio/elevenlabs/tts-old-british.wav",
+      "sha256": "64e3005ab446e6cb2f648e5f29901a5fd924eb9e3e1d3d7c5f39f8c7e72c5feb",
+      "sr": 44100,
+      "channels": 1,
+      "duration_s": 4.876,
+      "tags": [
+        "female",
+        "old",
+        "speech"
+      ],
+      "source": {
+        "api": "/v1/text-to-speech/RILOU7YmBhvwJGDGjNmP",
+        "voice_id": "RILOU7YmBhvwJGDGjNmP",
+        "model": "eleven_multilingual_v2",
+        "text": "When I was a girl, the summers were longer, and the sea was always, always cold."
+      }
+    },
+    {
+      "id": "tts-pauses",
+      "kind": "elevenlabs-tts",
+      "file": "audio/elevenlabs/tts-pauses.wav",
+      "sha256": "0ef8074bb1961eb492d439d5ec48c79ec7037a047fa84cfb0d5a9bcb394ba9db",
+      "sr": 48000,
+      "channels": 1,
+      "duration_s": 9.12,
+      "tags": [
+        "female",
+        "silence",
+        "speech"
+      ],
+      "source": {
+        "api": "/v1/text-to-speech/aMSt68OGf4xUZAnLpTU8",
+        "voice_id": "aMSt68OGf4xUZAnLpTU8",
+        "model": "eleven_v3",
+        "text": "First... [pause] second. [long pause] And third, which is the one that matters."
+      }
+    },
+    {
+      "id": "tts-sibilants",
+      "kind": "elevenlabs-tts",
+      "file": "audio/elevenlabs/tts-sibilants.wav",
+      "sha256": "e8d4ac9f5c8739b0f496b01211d34f362f2068216024c347b37472f3a3ed0913",
+      "sr": 44100,
+      "channels": 1,
+      "duration_s": 7.848,
+      "tags": [
+        "female",
+        "sibilant",
+        "speech"
+      ],
+      "source": {
+        "api": "/v1/text-to-speech/FGY2WhTYpPnrIDTdsKH5",
+        "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+        "model": "eleven_multilingual_v2",
+        "text": "She sells sea shells by the seashore; the shells she sells are surely seashells. Six sick sheikhs sat stitching sixty silk sheets."
+      }
+    },
+    {
+      "id": "tts-sings-female",
+      "kind": "elevenlabs-tts",
+      "file": "audio/elevenlabs/tts-sings-female.wav",
+      "sha256": "2843038877207860b70ed9d603c2d32db85ffd8efd8d82b6b2e5905d434f6940",
+      "sr": 44100,
+      "channels": 1,
+      "duration_s": 10.48,
+      "tags": [
+        "female",
+        "sung"
+      ],
+      "source": {
+        "api": "/v1/text-to-speech/EXAVITQu4vr4xnSDxMaL",
+        "voice_id": "EXAVITQu4vr4xnSDxMaL",
+        "model": "eleven_v3",
+        "text": "[sings] Twinkle, twinkle, little star, how I wonder what you are. Up above the world so high, like a diamond in the sky."
+      }
+    },
+    {
+      "id": "tts-sings-male",
+      "kind": "elevenlabs-tts",
+      "file": "audio/elevenlabs/tts-sings-male.wav",
+      "sha256": "fb11224cadd3514e060743ee68e3b0a6c1b6c809cd4ff5c0dd3d80f6005e0637",
+      "sr": 48000,
+      "channels": 1,
+      "duration_s": 7.6,
+      "tags": [
+        "male",
+        "sung"
+      ],
+      "source": {
+        "api": "/v1/text-to-speech/JBFqnCBsd6RMkjVDRZzb",
+        "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+        "model": "eleven_v3",
+        "text": "[sings] Row, row, row your boat, gently down the stream. Merrily, merrily, merrily, merrily, life is but a dream."
+      }
+    },
+    {
+      "id": "tts-spanish",
+      "kind": "elevenlabs-tts",
+      "file": "audio/elevenlabs/tts-spanish.wav",
+      "sha256": "746fc62c4884514397cf3eb70c642e05e6f3020064ba4a5e2a76ba9a78023ee2",
+      "sr": 44100,
+      "channels": 1,
+      "duration_s": 4.551,
+      "tags": [
+        "male",
+        "speech"
+      ],
+      "source": {
+        "api": "/v1/text-to-speech/hLWSpwRIXvafYWP2GPET",
+        "voice_id": "hLWSpwRIXvafYWP2GPET",
+        "model": "eleven_multilingual_v2",
+        "text": "Tres tristes tigres tragaban trigo en un trigal, en tres tristes trastos."
+      }
+    },
+    {
+      "id": "tts-whisper",
+      "kind": "elevenlabs-tts",
+      "file": "audio/elevenlabs/tts-whisper.wav",
+      "sha256": "cdb1c6d4cf3d9e4bc05ee9bbe6e0b059ef189f651fbeca30167a43c92b0638a5",
+      "sr": 44100,
+      "channels": 1,
+      "duration_s": 7.84,
+      "tags": [
+        "female",
+        "sibilant",
+        "speech",
+        "whisper"
+      ],
+      "source": {
+        "api": "/v1/text-to-speech/EXAVITQu4vr4xnSDxMaL",
+        "voice_id": "EXAVITQu4vr4xnSDxMaL",
+        "model": "eleven_v3",
+        "text": "[whispers] Stay very still, and listen to the soft hiss of the wind through the tall grass. Shh. Can you hear it?"
+      }
+    },
+    {
+      "id": "yt-beatbox-z5-hhLzCigU",
+      "kind": "youtube",
+      "file": "audio/youtube/yt-beatbox-z5-hhLzCigU.wav",
+      "sha256": "207b711a57381f746e9465c70105a937b9cf6bed2d64eaa6ac0d716435930476",
+      "sr": 44100,
+      "channels": 1,
+      "duration_s": 30.0,
+      "tags": [
+        "beatbox"
+      ],
+      "source": {
+        "video_id": "z5-hhLzCigU",
+        "url": "https://www.youtube.com/watch?v=z5-hhLzCigU",
+        "title": "Patrick Beatbox Solo 1 Fast for 11 minutes",
+        "uploader": "Taz the ???",
+        "license": "Creative Commons Attribution license (reuse allowed)",
+        "excerpt_start_s": 207.6,
+        "excerpt_s": 30.0,
+        "query": "beatbox solo"
+      }
+    },
+    {
+      "id": "yt-child-ZdOAo39z77w",
+      "kind": "youtube",
+      "file": "audio/youtube/yt-child-ZdOAo39z77w.wav",
+      "sha256": "52005c342fdf1898bd4fbf1d795f35ded617c4ae8f861a506869aefb73cf9623",
+      "sr": 32000,
+      "channels": 1,
+      "duration_s": 30.0,
+      "tags": [
+        "child"
+      ],
+      "source": {
+        "video_id": "ZdOAo39z77w",
+        "url": "https://www.youtube.com/watch?v=ZdOAo39z77w",
+        "title": "la-la-lu-la-lu - PENABUR Children Choir - Tokyo International Choir Competition 2025",
+        "uploader": "#MyDigitalThoughts",
+        "license": "Creative Commons Attribution license (reuse allowed)",
+        "excerpt_start_s": 45.6,
+        "excerpt_s": 30.0,
+        "query": "children singing a cappella"
+      }
+    },
+    {
+      "id": "yt-choir-o5KwuPUKLZ8",
+      "kind": "youtube",
+      "file": "audio/youtube/yt-choir-o5KwuPUKLZ8.wav",
+      "sha256": "62a2739da67fc7a1196bd42e5f3310b52532a5740623fe440fe7f399fe4d46ed",
+      "sr": 48000,
+      "channels": 2,
+      "duration_s": 30.0,
+      "tags": [
+        "choir"
+      ],
+      "source": {
+        "video_id": "o5KwuPUKLZ8",
+        "url": "https://www.youtube.com/watch?v=o5KwuPUKLZ8",
+        "title": "Be Still (The Fray) - Vital Signs A Cappella",
+        "uploader": "Vital Signs",
+        "license": "Creative Commons Attribution license (reuse allowed)",
+        "excerpt_start_s": 72.3,
+        "excerpt_s": 30.0,
+        "query": "choir a cappella"
+      }
+    },
+    {
+      "id": "yt-classical-K1pYZGM4uDU",
+      "kind": "youtube",
+      "file": "audio/youtube/yt-classical-K1pYZGM4uDU.wav",
+      "sha256": "87543c6978789a663d12087481ad1eff657a702107c8f785f9bdc4cd6b439b32",
+      "sr": 48000,
+      "channels": 2,
+      "duration_s": 30.0,
+      "tags": [
+        "classical"
+      ],
+      "source": {
+        "video_id": "K1pYZGM4uDU",
+        "url": "https://www.youtube.com/watch?v=K1pYZGM4uDU",
+        "title": "Orla R - Je Veux Vivre",
+        "uploader": "Music Department, King Edward VI School, Stratford",
+        "license": "Creative Commons Attribution license (reuse allowed)",
+        "excerpt_start_s": 67.2,
+        "excerpt_s": 30.0,
+        "query": "opera aria a cappella soprano"
+      }
+    },
+    {
+      "id": "yt-classical-OutQGPa5yHo",
+      "kind": "youtube",
+      "file": "audio/youtube/yt-classical-OutQGPa5yHo.wav",
+      "sha256": "0422e9895381712929aaa6f5447a16247d9692d5fa8bda0fd33366193b60c4d2",
+      "sr": 48000,
+      "channels": 2,
+      "duration_s": 30.0,
+      "tags": [
+        "classical"
+      ],
+      "source": {
+        "video_id": "OutQGPa5yHo",
+        "url": "https://www.youtube.com/watch?v=OutQGPa5yHo",
+        "title": "Handel - Let the Bright Seraphim - Lan Quỳnh (soprano), 1685 Chamber orchestra",
+        "uploader": "Operaphilia",
+        "license": "Creative Commons Attribution license (reuse allowed)",
+        "excerpt_start_s": 106.5,
+        "excerpt_s": 30.0,
+        "query": "opera aria a cappella soprano"
+      }
+    },
+    {
+      "id": "yt-folk-GdgUUc6bQAM",
+      "kind": "youtube",
+      "file": "audio/youtube/yt-folk-GdgUUc6bQAM.wav",
+      "sha256": "0dfb635d13f8af83e91933c51d41eb3db16e4db46d91133f81abc1f34a11afa6",
+      "sr": 44100,
+      "channels": 2,
+      "duration_s": 30.0,
+      "tags": [
+        "folk"
+      ],
+      "source": {
+        "video_id": "GdgUUc6bQAM",
+        "url": "https://www.youtube.com/watch?v=GdgUUc6bQAM",
+        "title": "Weavers Song (Celtic Caim)",
+        "uploader": "waynerichmond",
+        "license": "Creative Commons Attribution license (reuse allowed)",
+        "excerpt_start_s": 91.5,
+        "excerpt_s": 30.0,
+        "query": "traditional folk song unaccompanied singing"
+      }
+    },
+    {
+      "id": "yt-folk-t1bs_CkcJJE",
+      "kind": "youtube",
+      "file": "audio/youtube/yt-folk-t1bs_CkcJJE.wav",
+      "sha256": "7e22992eed238145efca6448c5740341494edebc376635d25bc50eb7d1bdef51",
+      "sr": 44100,
+      "channels": 2,
+      "duration_s": 30.0,
+      "tags": [
+        "folk"
+      ],
+      "source": {
+        "video_id": "t1bs_CkcJJE",
+        "url": "https://www.youtube.com/watch?v=t1bs_CkcJJE",
+        "title": "Tanfis I Live - HAT - Soñar con Mani",
+        "uploader": "Remix ⟷ Culture",
+        "license": "Creative Commons Attribution license (reuse allowed)",
+        "excerpt_start_s": 98.7,
+        "excerpt_s": 30.0,
+        "query": "traditional folk song unaccompanied singing"
+      }
+    },
+    {
+      "id": "yt-folk-wbygdU0C7Lk",
+      "kind": "youtube",
+      "file": "audio/youtube/yt-folk-wbygdU0C7Lk.wav",
+      "sha256": "3f3882696e2801b78b233ea83c29fb89e8904d4ba5a538f5d6fbee3a6bcebb39",
+      "sr": 44100,
+      "channels": 2,
+      "duration_s": 30.0,
+      "tags": [
+        "folk"
+      ],
+      "source": {
+        "video_id": "wbygdU0C7Lk",
+        "url": "https://www.youtube.com/watch?v=wbygdU0C7Lk",
+        "title": "Love is Pleasin' - Traditional (Davy Graham version)",
+        "uploader": "gentle eyes",
+        "license": "Creative Commons Attribution license (reuse allowed)",
+        "excerpt_start_s": 57.3,
+        "excerpt_s": 30.0,
+        "query": "traditional folk song unaccompanied singing"
+      }
+    },
+    {
+      "id": "yt-humming-9MM5m_TWc5E",
+      "kind": "youtube",
+      "file": "audio/youtube/yt-humming-9MM5m_TWc5E.wav",
+      "sha256": "20594904db7ae570e89c2ec882812851d2cf2508299a862b1876cdda94143b3f",
+      "sr": 44100,
+      "channels": 1,
+      "duration_s": 30.0,
+      "tags": [
+        "humming"
+      ],
+      "source": {
+        "video_id": "9MM5m_TWc5E",
+        "url": "https://www.youtube.com/watch?v=9MM5m_TWc5E",
+        "title": "\"Ties and Humming\" - ASMR",
+        "uploader": "Stephen of Kallion Must Fall ASMR",
+        "license": "Creative Commons Attribution license (reuse allowed)",
+        "excerpt_start_s": 150.9,
+        "excerpt_s": 30.0,
+        "query": "humming melody"
+      }
+    },
+    {
+      "id": "yt-humming-EJdetQGxqw4",
+      "kind": "youtube",
+      "file": "audio/youtube/yt-humming-EJdetQGxqw4.wav",
+      "sha256": "ef30f3fe891dfff8fc917dcd01ee7fbd1d641992cb870d3782b85cbfb63a669c",
+      "sr": 44100,
+      "channels": 1,
+      "duration_s": 30.0,
+      "tags": [
+        "humming"
+      ],
+      "source": {
+        "video_id": "EJdetQGxqw4",
+        "url": "https://www.youtube.com/watch?v=EJdetQGxqw4",
+        "title": "humming song",
+        "uploader": "mc1xyz",
+        "license": "Creative Commons Attribution license (reuse allowed)",
+        "excerpt_start_s": 22.5,
+        "excerpt_s": 30.0,
+        "query": "humming melody"
+      }
+    },
+    {
+      "id": "yt-scales-7YRCwe904OI",
+      "kind": "youtube",
+      "file": "audio/youtube/yt-scales-7YRCwe904OI.wav",
+      "sha256": "a38e0b351880972509c972a90cdc363a447c26199de925dc9603d38762acbdea",
+      "sr": 48000,
+      "channels": 1,
+      "duration_s": 30.0,
+      "tags": [
+        "scales"
+      ],
+      "source": {
+        "video_id": "7YRCwe904OI",
+        "url": "https://www.youtube.com/watch?v=7YRCwe904OI",
+        "title": "10-Minute Vocal Warm Up | Sing More Freely Before You Practice ⭐",
+        "uploader": "Avishag Oddin Ziv | Voice & Singing",
+        "license": "Creative Commons Attribution license (reuse allowed)",
+        "excerpt_start_s": 170.7,
+        "excerpt_s": 30.0,
+        "query": "vocal warm up scales singing"
+      }
+    },
+    {
+      "id": "yt-scales-t8Nfnk24xoA",
+      "kind": "youtube",
+      "file": "audio/youtube/yt-scales-t8Nfnk24xoA.wav",
+      "sha256": "6ba44bc1c1d6c256355af2ef5cf5cf239b1e656075baf48ad835f2177ef57055",
+      "sr": 48000,
+      "channels": 1,
+      "duration_s": 30.0,
+      "tags": [
+        "scales"
+      ],
+      "source": {
+        "video_id": "t8Nfnk24xoA",
+        "url": "https://www.youtube.com/watch?v=t8Nfnk24xoA",
+        "title": "Major Scale - Vocal Warm Up (SIMPLE)",
+        "uploader": "SingingOutLoud",
+        "license": "Creative Commons Attribution license (reuse allowed)",
+        "excerpt_start_s": 52.5,
+        "excerpt_s": 30.0,
+        "query": "vocal warm up scales singing"
+      }
+    },
+    {
+      "id": "yt-solo-female-GhBnO84J3eU",
+      "kind": "youtube",
+      "file": "audio/youtube/yt-solo-female-GhBnO84J3eU.wav",
+      "sha256": "93737743b64b5603ef767ca62b9743e15ed4c5b603c1a587b9d4847082573eef",
+      "sr": 44100,
+      "channels": 1,
+      "duration_s": 30.0,
+      "tags": [
+        "solo-female"
+      ],
+      "source": {
+        "video_id": "GhBnO84J3eU",
+        "url": "https://www.youtube.com/watch?v=GhBnO84J3eU",
+        "title": "Crash - Mara Marie (a cappella)",
+        "uploader": "Mara Love",
+        "license": "Creative Commons Attribution license (reuse allowed)",
+        "excerpt_start_s": 60.0,
+        "excerpt_s": 30.0,
+        "query": "female a cappella solo singing"
+      }
+    },
+    {
+      "id": "yt-solo-female-KrJUbgaP7U0",
+      "kind": "youtube",
+      "file": "audio/youtube/yt-solo-female-KrJUbgaP7U0.wav",
+      "sha256": "da9ad5bc9d7577e867c91a8ed1dc8eb63a81f0bb8ecd9044df36faee699de687",
+      "sr": 44100,
+      "channels": 1,
+      "duration_s": 30.0,
+      "tags": [
+        "solo-female"
+      ],
+      "source": {
+        "video_id": "KrJUbgaP7U0",
+        "url": "https://www.youtube.com/watch?v=KrJUbgaP7U0",
+        "title": "Lover's Row - Acapella | Christian JaLon (Live Performance)",
+        "uploader": "Christian JaLon",
+        "license": "Creative Commons Attribution license (reuse allowed)",
+        "excerpt_start_s": 34.2,
+        "excerpt_s": 30.0,
+        "query": "female a cappella solo singing"
+      }
+    },
+    {
+      "id": "yt-solo-female-PE5wLY31Nqk",
+      "kind": "youtube",
+      "file": "audio/youtube/yt-solo-female-PE5wLY31Nqk.wav",
+      "sha256": "034a6edd8e94d7e8ea589b1e976b064716070b954f6894bf6383295e4a513150",
+      "sr": 44100,
+      "channels": 1,
+      "duration_s": 30.0,
+      "tags": [
+        "solo-female"
+      ],
+      "source": {
+        "video_id": "PE5wLY31Nqk",
+        "url": "https://www.youtube.com/watch?v=PE5wLY31Nqk",
+        "title": "[FREE] melancholy female acapella vocals | \"endlessly\"",
+        "uploader": "ODARKA",
+        "license": "Creative Commons Attribution license (reuse allowed)",
+        "excerpt_start_s": 36.6,
+        "excerpt_s": 30.0,
+        "query": "female a cappella solo singing"
+      }
+    },
+    {
+      "id": "yt-solo-female-ZNhM0axoz5k",
+      "kind": "youtube",
+      "file": "audio/youtube/yt-solo-female-ZNhM0axoz5k.wav",
+      "sha256": "8f4bdd4a2e9b05cc25d942538b3ea80de600ac4033b2e0634a5803cfc8182101",
+      "sr": 44100,
+      "channels": 1,
+      "duration_s": 30.0,
+      "tags": [
+        "solo-female"
+      ],
+      "source": {
+        "video_id": "ZNhM0axoz5k",
+        "url": "https://www.youtube.com/watch?v=ZNhM0axoz5k",
+        "title": "Shutters of the Night   treble re edit",
+        "uploader": "Dov Carmel",
+        "license": "Creative Commons Attribution license (reuse allowed)",
+        "excerpt_start_s": 81.3,
+        "excerpt_s": 30.0,
+        "query": "female a cappella solo singing"
+      }
+    },
+    {
+      "id": "yt-solo-male-177v6Laqhi4",
+      "kind": "youtube",
+      "file": "audio/youtube/yt-solo-male-177v6Laqhi4.wav",
+      "sha256": "2c7ea8177170071ac02bc90dda6333335f5b417d7ed85f5ddc330d10ee1f3825",
+      "sr": 48000,
+      "channels": 1,
+      "duration_s": 30.0,
+      "tags": [
+        "solo-male"
+      ],
+      "source": {
+        "video_id": "177v6Laqhi4",
+        "url": "https://www.youtube.com/watch?v=177v6Laqhi4",
+        "title": "Karolina - \"OMG\" acapella by Pentatonix from Usher & Will.I.am cover",
+        "uploader": "Karolina Perelygina",
+        "license": "Creative Commons Attribution license (reuse allowed)",
+        "excerpt_start_s": 35.4,
+        "excerpt_s": 30.0,
+        "query": "male a cappella solo singing"
+      }
+    },
+    {
+      "id": "yt-solo-male-TnmhwgdqOM0",
+      "kind": "youtube",
+      "file": "audio/youtube/yt-solo-male-TnmhwgdqOM0.wav",
+      "sha256": "1a2958ee7b0d0e9dd2a8fe7172a8c4f3ae3d03732e5a062fc6cb264e66b0791c",
+      "sr": 48000,
+      "channels": 1,
+      "duration_s": 30.0,
+      "tags": [
+        "solo-male"
+      ],
+      "source": {
+        "video_id": "TnmhwgdqOM0",
+        "url": "https://www.youtube.com/watch?v=TnmhwgdqOM0",
+        "title": "Harmony Vox - Boyz II Men - Water Runs Dry Acapella",
+        "uploader": "Michael Vox",
+        "license": "Creative Commons Attribution license (reuse allowed)",
+        "excerpt_start_s": 42.0,
+        "excerpt_s": 30.0,
+        "query": "male a cappella solo singing"
+      }
+    },
+    {
+      "id": "yt-solo-male-bge7DF9Krgs",
+      "kind": "youtube",
+      "file": "audio/youtube/yt-solo-male-bge7DF9Krgs.wav",
+      "sha256": "d2e3d295bdc64f755d6a91b5e7f80b886efec5bbb71add45b5e5bf5eb73a7fba",
+      "sr": 48000,
+      "channels": 1,
+      "duration_s": 30.0,
+      "tags": [
+        "solo-male"
+      ],
+      "source": {
+        "video_id": "bge7DF9Krgs",
+        "url": "https://www.youtube.com/watch?v=bge7DF9Krgs",
+        "title": "“Did Not Return to Their Native Places” | A Cappella Choir",
+        "uploader": "PHANIL | Film & Cinematic Music",
+        "license": "Creative Commons Attribution license (reuse allowed)",
+        "excerpt_start_s": 86.7,
+        "excerpt_s": 30.0,
+        "query": "male a cappella solo singing"
+      }
+    },
+    {
+      "id": "yt-solo-male-kB-fzGm5Y5w",
+      "kind": "youtube",
+      "file": "audio/youtube/yt-solo-male-kB-fzGm5Y5w.wav",
+      "sha256": "7558b91a4964794e197574803315cac557260826d4cb6a15390d8900199c796d",
+      "sr": 48000,
+      "channels": 1,
+      "duration_s": 30.0,
+      "tags": [
+        "solo-male"
+      ],
+      "source": {
+        "video_id": "kB-fzGm5Y5w",
+        "url": "https://www.youtube.com/watch?v=kB-fzGm5Y5w",
+        "title": "\"It's Been So Long\"  // TTB a cappella for men's choir or small group // Mister Tim",
+        "uploader": "Mister Tim",
+        "license": "Creative Commons Attribution license (reuse allowed)",
+        "excerpt_start_s": 47.4,
+        "excerpt_s": 30.0,
+        "query": "male a cappella solo singing"
+      }
+    },
+    {
+      "id": "yt-speech-LJxZi17G0yw",
+      "kind": "youtube",
+      "file": "audio/youtube/yt-speech-LJxZi17G0yw.wav",
+      "sha256": "84f656703853548764d117e1911bee01b40db92b380d39f798ed9b25d9e3f0fb",
+      "sr": 44100,
+      "channels": 1,
+      "duration_s": 30.0,
+      "tags": [
+        "speech"
+      ],
+      "source": {
+        "video_id": "LJxZi17G0yw",
+        "url": "https://www.youtube.com/watch?v=LJxZi17G0yw",
+        "title": "\"Mnemonic Influence,\" Poetry Reading by Mischa Willett",
+        "uploader": "Mischa Willett",
+        "license": "Creative Commons Attribution license (reuse allowed)",
+        "excerpt_start_s": 41.7,
+        "excerpt_s": 30.0,
+        "query": "spoken word poetry reading"
+      }
+    },
+    {
+      "id": "yt-vibrato-uRtx9-AVFSA",
+      "kind": "youtube",
+      "file": "audio/youtube/yt-vibrato-uRtx9-AVFSA.wav",
+      "sha256": "b4353ec2a518bede4c7d3a7965f8af05e4adb2fae67473c711afad6dbdd2733f",
+      "sr": 96000,
+      "channels": 1,
+      "duration_s": 30.0,
+      "tags": [
+        "vibrato"
+      ],
+      "source": {
+        "video_id": "uRtx9-AVFSA",
+        "url": "https://www.youtube.com/watch?v=uRtx9-AVFSA",
+        "title": "How to Sing with Vibrato | Easy Exercises for a Natural Vibrato",
+        "uploader": "Avishag Oddin Ziv | Voice & Singing",
+        "license": "Creative Commons Attribution license (reuse allowed)",
+        "excerpt_start_s": 103.2,
+        "excerpt_s": 30.0,
+        "query": "singing vibrato exercise"
+      }
+    },
+    {
+      "id": "yt-whistling-hwbmXORqcqs",
+      "kind": "youtube",
+      "file": "audio/youtube/yt-whistling-hwbmXORqcqs.wav",
+      "sha256": "94f1881115798bc8deba14fe7b93cb7e369143828bd6f29e8591757410bad121",
+      "sr": 22050,
+      "channels": 1,
+      "duration_s": 30.0,
+      "tags": [
+        "whistling"
+      ],
+      "source": {
+        "video_id": "hwbmXORqcqs",
+        "url": "https://www.youtube.com/watch?v=hwbmXORqcqs",
+        "title": "Manx Whistle Tune: Eunyssagh Vona",
+        "uploader": "Culture Vannin",
+        "license": "Creative Commons Attribution license (reuse allowed)",
+        "excerpt_start_s": 22.5,
+        "excerpt_s": 30.0,
+        "query": "whistling a tune"
+      }
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+# Names from the literature and the data sources, not code: `doc_markdown` leaves them as words.
+doc-valid-idents = ["..", "COn", "COnP", "COnPOff", "IoU", "ElevenLabs", "mir_eval"]
+# The minimum supported Rust version (Cargo.toml `rust-version`), for every workspace member.
+msrv = "1.89"

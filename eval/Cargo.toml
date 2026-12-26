@@ -1,0 +1,20 @@
+[package]
+name = "intone-eval"
+version = "0.1.0"
+edition = "2024"
+description = "Evaluation harness: compares an Intone build with a frozen reference build, and scores both against synthetic ground truth"
+publish = false
+
+[[bin]]
+name = "intone-eval"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4.6.9", features = ["derive"] }
+intone = { path = "..", default-features = false }
+intone-testkit = { path = "../testkit" }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = { version = "1.0.154", features = ["preserve_order", "float_roundtrip"] }
+
+[lints]
+workspace = true

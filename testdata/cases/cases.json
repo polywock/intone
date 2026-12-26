@@ -1,0 +1,1608 @@
+{
+ "schema_version": 1,
+ "about": "Inputs and render cases of the per-input tests (tests/inputs.rs) and the golden data (tests/golden.rs, testdata/golden/). Paths are relative to testdata/. Render cases are CLI arguments of `intone render <audio> -o out.wav [--edits FILE] [--given-timeline FILE] ARGS`. The ElevenLabs clips are listed apart (`clips`): the per-input tests, the golden data and the accuracy tests cover them, the library's own unit tests (src/) only the seven `inputs`.",
+ "inputs": [
+  {
+   "name": "arabella",
+   "audio": "audio/arabella.mp3",
+   "sha256": "b4664181b637746e5361e3861adcb2e307d883e38727d51bf483e04ae7bda9e4",
+   "fast": true,
+   "provenance": {
+    "source": "https://elevenlabs.io/",
+    "kind": "elevenlabs-tts",
+    "signed": "its C2PA manifest is signed by Eleven Labs Inc.",
+    "licence": "Generated with ElevenLabs text to speech on the repository owner's plan."
+   }
+  },
+  {
+   "name": "girl_humming",
+   "audio": "audio/local/girl_humming.mp3",
+   "sha256": "cfc3286c8d2186ba326d0b75329f86075ba5d7733c145ea969e8ac7f651ef821",
+   "fast": false,
+   "provenance": {
+    "source": "https://pixabay.com/",
+    "file": "freesound_community-humming-song-59500.mp3",
+    "licence": "Pixabay Content License: free to use, but not to share as it is, so it stays out of the repository."
+   },
+   "local": true
+  },
+  {
+   "name": "man_nonsense",
+   "audio": "audio/local/man_nonsense.mp3",
+   "sha256": "ba1ebbf3c3ffb75c2673ef14c794a00b013249536c9b50cfc42d5e094dee3140",
+   "fast": false,
+   "provenance": {
+    "source": "https://pixabay.com/",
+    "file": "sdking79-man-talking-unintelligibly-1-546038.mp3",
+    "licence": "Pixabay Content License: free to use, but not to share as it is, so it stays out of the repository."
+   },
+   "local": true
+  },
+  {
+   "name": "miguel",
+   "audio": "audio/miguel.mp3",
+   "sha256": "dd91f150ef069366da27c81ad2a1db72929062d3b8de4aa84125cd793797fb53",
+   "fast": false,
+   "given_timeline": "cases/timelines/miguel.json",
+   "provenance": {
+    "source": "https://elevenlabs.io/",
+    "kind": "elevenlabs-tts",
+    "signed": "its C2PA manifest is signed by Eleven Labs Inc.",
+    "licence": "Generated with ElevenLabs text to speech on the repository owner's plan."
+   }
+  },
+  {
+   "name": "squeeky_alien",
+   "audio": "audio/local/squeeky_alien.mp3",
+   "sha256": "4f0e253e710fe3a4cc7795bc88722d4fcf549d98db101d80c99903368148348f",
+   "fast": false,
+   "provenance": {
+    "source": "https://pixabay.com/",
+    "file": "artificiallyinspired-alien-talking-312011.mp3",
+    "licence": "Pixabay Content License: free to use, but not to share as it is, so it stays out of the repository."
+   },
+   "local": true
+  },
+  {
+   "name": "tone_a2_110hz",
+   "audio": "audio/tone_a2_110hz.wav",
+   "sha256": "938cdeb285474bce5a827d9d3d523bb5cbadefe1c359c58848025917645afefa",
+   "fast": false
+  },
+  {
+   "name": "tone_a3_220hz",
+   "audio": "audio/tone_a3_220hz.wav",
+   "sha256": "4d5aa8335336548dcce27c40e1441afe0745c2f680609e68fa87694d748232a5",
+   "fast": true
+  }
+ ],
+ "clips": [
+  {
+   "name": "music_acappella_female",
+   "audio": "audio/elevenlabs/music-acappella-female.flac",
+   "sha256": "74478df04222a80eb8b2f441a0b51d334859d99be273e939778e8fae92cf4c0f",
+   "fast": false,
+   "provenance": {
+    "corpus": "manifest",
+    "corpus_id": "music-acappella-female",
+    "kind": "elevenlabs-music",
+    "endpoint": "/v1/music",
+    "prompt": "solo female vocalist singing a slow folk melody a cappella, no instruments, no backing vocals, dry close microphone",
+    "length_ms": 20000,
+    "tags": [
+     "female",
+     "solo",
+     "sung"
+    ],
+    "corpus_sha256": "9eb4cf8579a82b50a977311cbb067bbc25cd040a42e4af03d22d73906cbe7cd1",
+    "excerpt": {
+     "start_s": 0.0,
+     "duration_s": 10.0,
+     "frames": 441000,
+     "fade_out_s": 0.02
+    },
+    "licence": "Generated with the ElevenLabs API on the repository owner's plan; the owner confirmed that the plan permits committing the output to this repository."
+   }
+  },
+  {
+   "name": "music_acappella_male",
+   "audio": "audio/elevenlabs/music-acappella-male.flac",
+   "sha256": "2a4a4846c652ef7d8e08c1ddf78f1df1ca64f97c0892c78923156b33dd133b07",
+   "fast": false,
+   "provenance": {
+    "corpus": "manifest",
+    "corpus_id": "music-acappella-male",
+    "kind": "elevenlabs-music",
+    "endpoint": "/v1/music",
+    "prompt": "solo male baritone singing a lullaby a cappella, no instruments, dry",
+    "length_ms": 20000,
+    "tags": [
+     "male",
+     "solo",
+     "sung"
+    ],
+    "corpus_sha256": "3ce3f5d5762b0d9a09b028959f4f82f8f9ffdb5b3fc6dec7e97a2f5cacd197c5",
+    "excerpt": {
+     "start_s": 0.0,
+     "duration_s": 10.0,
+     "frames": 480000,
+     "fade_out_s": 0.02
+    },
+    "licence": "Generated with the ElevenLabs API on the repository owner's plan; the owner confirmed that the plan permits committing the output to this repository."
+   }
+  },
+  {
+   "name": "music_legato_vocalise",
+   "audio": "audio/elevenlabs/music-legato-vocalise.flac",
+   "sha256": "ea6bc4afedf53406b0be839a2d67d4bb4bf2dd79790bdc2bf1584a82c488c71d",
+   "fast": false,
+   "provenance": {
+    "corpus": "manifest",
+    "corpus_id": "music-legato-vocalise",
+    "kind": "elevenlabs-music",
+    "endpoint": "/v1/music",
+    "prompt": "soprano singing a wordless legato vocalise on ah, a cappella solo voice only, no instruments, no backing vocals, no harmony, dry close microphone",
+    "length_ms": 25000,
+    "tags": [
+     "classical",
+     "female",
+     "legato",
+     "solo",
+     "sung"
+    ],
+    "corpus_sha256": "0b440dadb137d73bebf0414b28457aec36e67046e92b4442398bc265512c6021",
+    "excerpt": {
+     "start_s": 0.0,
+     "duration_s": 10.0,
+     "frames": 960000,
+     "fade_out_s": 0.02
+    },
+    "licence": "Generated with the ElevenLabs API on the repository owner's plan; the owner confirmed that the plan permits committing the output to this repository."
+   }
+  },
+  {
+   "name": "music_fast_runs",
+   "audio": "audio/elevenlabs/music-fast-runs.flac",
+   "sha256": "54a43d1830fb24226eaac4c01a441377df35c727c24eb1f3c4935b3235a73cdf",
+   "fast": false,
+   "provenance": {
+    "corpus": "manifest",
+    "corpus_id": "music-fast-runs",
+    "kind": "elevenlabs-music",
+    "endpoint": "/v1/music",
+    "prompt": "classical baroque coloratura with very fast runs, a cappella solo voice only, no instruments, no backing vocals, no harmony, dry close microphone",
+    "length_ms": 25000,
+    "tags": [
+     "fast",
+     "female",
+     "melisma",
+     "solo",
+     "sung"
+    ],
+    "corpus_sha256": "341a4205b2ca92fca83a7b2395a005f8c4530e535a05dc4f540ffbdb84a7185e",
+    "excerpt": {
+     "start_s": 0.0,
+     "duration_s": 10.0,
+     "frames": 480000,
+     "fade_out_s": 0.02
+    },
+    "licence": "Generated with the ElevenLabs API on the repository owner's plan; the owner confirmed that the plan permits committing the output to this repository."
+   }
+  },
+  {
+   "name": "music_vibrato_wide",
+   "audio": "audio/elevenlabs/music-vibrato-wide.flac",
+   "sha256": "a4865bd01691b53dc032c29fd0cb8852dfa0c0119b87e05c62d0596d25aebdd2",
+   "fast": false,
+   "provenance": {
+    "corpus": "manifest",
+    "corpus_id": "music-vibrato-wide",
+    "kind": "elevenlabs-music",
+    "endpoint": "/v1/music",
+    "prompt": "operatic tenor with very wide slow vibrato on sustained notes, a cappella solo voice only, no instruments, no backing vocals, no harmony, dry close microphone",
+    "length_ms": 25000,
+    "tags": [
+     "male",
+     "solo",
+     "sung",
+     "vibrato"
+    ],
+    "corpus_sha256": "d4bab0ad504919a18bd5c74cc1e181e8beb084319b7fd46b0723368edf109c60",
+    "excerpt": {
+     "start_s": 0.0,
+     "duration_s": 10.0,
+     "frames": 480000,
+     "fade_out_s": 0.02
+    },
+    "licence": "Generated with the ElevenLabs API on the repository owner's plan; the owner confirmed that the plan permits committing the output to this repository."
+   }
+  },
+  {
+   "name": "music_stereo_church",
+   "audio": "audio/elevenlabs/music-stereo-church.flac",
+   "sha256": "8bbe4f1c023e27f427c42c37670277731ce6287fa9f9187e01e0d41e1c550e13",
+   "fast": false,
+   "provenance": {
+    "corpus": "manifest",
+    "corpus_id": "music-stereo-church",
+    "kind": "elevenlabs-music",
+    "endpoint": "/v1/music",
+    "prompt": "solo soprano singing a hymn in a reverberant church, a cappella solo voice only, no instruments, no backing vocals, no harmony, dry close microphone",
+    "length_ms": 30000,
+    "tags": [
+     "female",
+     "reverb",
+     "solo",
+     "sung"
+    ],
+    "corpus_sha256": "851e3a2a07ac4d5174d5fddbc5de364c6c1363098df22ce110c4b4d6bd078b00",
+    "excerpt": {
+     "start_s": 0.0,
+     "duration_s": 10.0,
+     "frames": 480000,
+     "fade_out_s": 0.02
+    },
+    "licence": "Generated with the ElevenLabs API on the repository owner's plan; the owner confirmed that the plan permits committing the output to this repository."
+   }
+  },
+  {
+   "name": "music_throat_singing",
+   "audio": "audio/elevenlabs/music-throat-singing.flac",
+   "sha256": "3b501e6780c70448037103e72513c0df5cccfb6a10ae74f3d8bbc33e89b5f656",
+   "fast": false,
+   "provenance": {
+    "corpus": "manifest",
+    "corpus_id": "music-throat-singing",
+    "kind": "elevenlabs-music",
+    "endpoint": "/v1/music",
+    "prompt": "Tuvan throat singing with a low drone and whistling overtones, a cappella solo voice only, no instruments, no backing vocals, no harmony, dry close microphone",
+    "length_ms": 25000,
+    "tags": [
+     "male",
+     "overtone",
+     "polyphonic",
+     "solo",
+     "sung"
+    ],
+    "corpus_sha256": "7486307a0c32e96b24ce5b3a1a871fe1e1ca70533aaf507d98a38bde4d86afb5",
+    "excerpt": {
+     "start_s": 0.0,
+     "duration_s": 10.0,
+     "frames": 441000,
+     "fade_out_s": 0.02
+    },
+    "licence": "Generated with the ElevenLabs API on the repository owner's plan; the owner confirmed that the plan permits committing the output to this repository."
+   }
+  },
+  {
+   "name": "music_pop_staccato",
+   "audio": "audio/elevenlabs/music-pop-staccato.flac",
+   "sha256": "861b762f39969f88c6aa2c432925a39a3d23a68f31e070d7b479eefe93b9f624",
+   "fast": false,
+   "provenance": {
+    "corpus": "manifest",
+    "corpus_id": "music-pop-staccato",
+    "kind": "elevenlabs-music",
+    "endpoint": "/v1/music",
+    "prompt": "female pop singer with short staccato syllables and rhythmic phrasing, a cappella solo voice only, no instruments, no backing vocals, no harmony, dry close microphone",
+    "length_ms": 25000,
+    "tags": [
+     "female",
+     "rhythmic",
+     "solo",
+     "staccato",
+     "sung"
+    ],
+    "corpus_sha256": "700229233cd039cefddc232b01ed564dc2f2edcde2021ec65fc0fb0deef7f1aa",
+    "excerpt": {
+     "start_s": 0.0,
+     "duration_s": 10.0,
+     "frames": 480000,
+     "fade_out_s": 0.02
+    },
+    "licence": "Generated with the ElevenLabs API on the repository owner's plan; the owner confirmed that the plan permits committing the output to this repository."
+   }
+  },
+  {
+   "name": "music_baritone_sea_shanty",
+   "audio": "audio/elevenlabs/music-baritone-sea-shanty.flac",
+   "sha256": "69c78b246bd71c0c7e5acd021baf9c6f6b791d3665e70e24b47c39d1c50de44f",
+   "fast": false,
+   "provenance": {
+    "corpus": "manifest",
+    "corpus_id": "music-baritone-sea-shanty",
+    "kind": "elevenlabs-music",
+    "endpoint": "/v1/music",
+    "prompt": "baritone singing a rhythmic sea shanty, strong steady beat, a cappella solo voice only, no instruments, no backing vocals, no harmony, dry close microphone",
+    "length_ms": 30000,
+    "tags": [
+     "male",
+     "rhythmic",
+     "solo",
+     "sung"
+    ],
+    "corpus_sha256": "b86dd03b14aef79b4c0108a22155379898b2b6ce4ca857f755ad59441632b079",
+    "excerpt": {
+     "start_s": 0.0,
+     "duration_s": 10.0,
+     "frames": 480000,
+     "fade_out_s": 0.02
+    },
+    "licence": "Generated with the ElevenLabs API on the repository owner's plan; the owner confirmed that the plan permits committing the output to this repository."
+   }
+  },
+  {
+   "name": "music_humming_tune",
+   "audio": "audio/elevenlabs/music-humming-tune.flac",
+   "sha256": "6ed285d5152723bbe265655796890c0a72e4e9459d18134f91f337a9521a50ab",
+   "fast": false,
+   "provenance": {
+    "corpus": "manifest",
+    "corpus_id": "music-humming-tune",
+    "kind": "elevenlabs-music",
+    "endpoint": "/v1/music",
+    "prompt": "a person humming a gentle tune with closed mouth, a cappella solo voice only, no instruments, no backing vocals, no harmony, dry close microphone",
+    "length_ms": 20000,
+    "tags": [
+     "humming",
+     "solo",
+     "sung"
+    ],
+    "corpus_sha256": "d4bd68e192c7ad9e7054967b7be23b263ea8fd75254065d3d3a3a97450986fc8",
+    "excerpt": {
+     "start_s": 0.0,
+     "duration_s": 10.0,
+     "frames": 220500,
+     "fade_out_s": 0.02
+    },
+    "licence": "Generated with the ElevenLabs API on the repository owner's plan; the owner confirmed that the plan permits committing the output to this repository."
+   }
+  },
+  {
+   "name": "tts_sings_male",
+   "audio": "audio/elevenlabs/tts-sings-male.flac",
+   "sha256": "31821427c889c94d351c1cec59615e63e1d67d32fb96e338f5e16b53bb2090d6",
+   "fast": false,
+   "provenance": {
+    "corpus": "manifest",
+    "corpus_id": "tts-sings-male",
+    "kind": "elevenlabs-tts",
+    "endpoint": "/v1/text-to-speech/JBFqnCBsd6RMkjVDRZzb",
+    "text": "[sings] Row, row, row your boat, gently down the stream. Merrily, merrily, merrily, merrily, life is but a dream.",
+    "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+    "model": "eleven_v3",
+    "tags": [
+     "male",
+     "sung"
+    ],
+    "corpus_sha256": "fb11224cadd3514e060743ee68e3b0a6c1b6c809cd4ff5c0dd3d80f6005e0637",
+    "excerpt": "the whole clip",
+    "licence": "Generated with the ElevenLabs API on the repository owner's plan; the owner confirmed that the plan permits committing the output to this repository."
+   }
+  },
+  {
+   "name": "tts_mandarin",
+   "audio": "audio/elevenlabs/tts-mandarin.flac",
+   "sha256": "f04abf5c33abbb9f5c2c6b21ceb89483f36027183eed93aa8cb3c2dcc7e92869",
+   "fast": false,
+   "provenance": {
+    "corpus": "manifest",
+    "corpus_id": "tts-mandarin",
+    "kind": "elevenlabs-tts",
+    "endpoint": "/v1/text-to-speech/ByhETIclHirOlWnWKhHc",
+    "text": "妈妈骑马，马慢，妈妈骂马。四是四，十是十，十四是十四，四十是四十。",
+    "voice_id": "ByhETIclHirOlWnWKhHc",
+    "model": "eleven_multilingual_v2",
+    "tags": [
+     "female",
+     "speech",
+     "tonal"
+    ],
+    "corpus_sha256": "beaa1311cdef1a4813125c9246a30b29dfbf8831d42929c7ad27b1ca9384e469",
+    "excerpt": "the whole clip",
+    "licence": "Generated with the ElevenLabs API on the repository owner's plan; the owner confirmed that the plan permits committing the output to this repository."
+   }
+  },
+  {
+   "name": "tts_cantonese",
+   "audio": "audio/elevenlabs/tts-cantonese.flac",
+   "sha256": "4c3964eed8ba646ce9a478de5184e3041511d765d09c8bb5036d41605916b591",
+   "fast": false,
+   "provenance": {
+    "corpus": "manifest",
+    "corpus_id": "tts-cantonese",
+    "kind": "elevenlabs-tts",
+    "endpoint": "/v1/text-to-speech/n4xdXKggn5lFcXFYE4TA",
+    "text": "今日天氣好好，我哋一齊去公園散步，好唔好呀？",
+    "voice_id": "n4xdXKggn5lFcXFYE4TA",
+    "model": "eleven_multilingual_v2",
+    "tags": [
+     "female",
+     "speech",
+     "tonal"
+    ],
+    "corpus_sha256": "0a429b230d166dcf8fde7f871b93c4da80c81846b37aa290088b5d74c8ca024f",
+    "excerpt": "the whole clip",
+    "licence": "Generated with the ElevenLabs API on the repository owner's plan; the owner confirmed that the plan permits committing the output to this repository."
+   }
+  },
+  {
+   "name": "tts_french",
+   "audio": "audio/elevenlabs/tts-french.flac",
+   "sha256": "ad4f4d831e7bf0b508a2d6c18a14e256d4c5aa279207e65aa330e8e4d31f2297",
+   "fast": false,
+   "provenance": {
+    "corpus": "manifest",
+    "corpus_id": "tts-french",
+    "kind": "elevenlabs-tts",
+    "endpoint": "/v1/text-to-speech/QbsdzCokdlo98elkq4Pc",
+    "text": "Les chaussettes de l'archiduchesse sont-elles sèches, archisèches ?",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "model": "eleven_multilingual_v2",
+    "tags": [
+     "female",
+     "speech"
+    ],
+    "corpus_sha256": "d1362283991269d76e3600c14576ac240b96067656d193398d31db3ee7b28b5d",
+    "excerpt": "the whole clip",
+    "licence": "Generated with the ElevenLabs API on the repository owner's plan; the owner confirmed that the plan permits committing the output to this repository."
+   }
+  },
+  {
+   "name": "tts_spanish",
+   "audio": "audio/elevenlabs/tts-spanish.flac",
+   "sha256": "9df2869f0cf49673bae58570772442e023e5281ebab5e60926a8f9aa916245db",
+   "fast": false,
+   "provenance": {
+    "corpus": "manifest",
+    "corpus_id": "tts-spanish",
+    "kind": "elevenlabs-tts",
+    "endpoint": "/v1/text-to-speech/hLWSpwRIXvafYWP2GPET",
+    "text": "Tres tristes tigres tragaban trigo en un trigal, en tres tristes trastos.",
+    "voice_id": "hLWSpwRIXvafYWP2GPET",
+    "model": "eleven_multilingual_v2",
+    "tags": [
+     "male",
+     "speech"
+    ],
+    "corpus_sha256": "746fc62c4884514397cf3eb70c642e05e6f3020064ba4a5e2a76ba9a78023ee2",
+    "excerpt": "the whole clip",
+    "licence": "Generated with the ElevenLabs API on the repository owner's plan; the owner confirmed that the plan permits committing the output to this repository."
+   }
+  },
+  {
+   "name": "tts_danish",
+   "audio": "audio/elevenlabs/tts-danish.flac",
+   "sha256": "9f334a15ad744171f07a9191e95d7dfa901d98d06ad5e61642a09de71cacf22e",
+   "fast": false,
+   "provenance": {
+    "corpus": "manifest",
+    "corpus_id": "tts-danish",
+    "kind": "elevenlabs-tts",
+    "endpoint": "/v1/text-to-speech/6YKajEZO7fjiakslxwff",
+    "text": "Rødgrød med fløde er en klassisk dansk dessert, og den er svær at udtale.",
+    "voice_id": "6YKajEZO7fjiakslxwff",
+    "model": "eleven_multilingual_v2",
+    "tags": [
+     "female",
+     "speech"
+    ],
+    "corpus_sha256": "b8e8d4f2bf612f3252dd2aca735ff2d9886378b688045dc8eed05e59566af549",
+    "excerpt": "the whole clip",
+    "licence": "Generated with the ElevenLabs API on the repository owner's plan; the owner confirmed that the plan permits committing the output to this repository."
+   }
+  },
+  {
+   "name": "tts_indian",
+   "audio": "audio/elevenlabs/tts-indian.flac",
+   "sha256": "4baa27d6a0e0e19072170bfb3ac073990d069058b132d08f7f7d2f70dfe385c4",
+   "fast": true,
+   "provenance": {
+    "corpus": "manifest",
+    "corpus_id": "tts-indian",
+    "kind": "elevenlabs-tts",
+    "endpoint": "/v1/text-to-speech/w2VczpnpJO48HDyBg1xV",
+    "text": "Please make sure every sensor is calibrated before the system starts its measurement cycle.",
+    "voice_id": "w2VczpnpJO48HDyBg1xV",
+    "model": "eleven_multilingual_v2",
+    "tags": [
+     "male",
+     "speech"
+    ],
+    "corpus_sha256": "ff729327ad1637f0d443ab3366d347718528c1b1aef17dd2680229a89518bb8a",
+    "excerpt": "the whole clip",
+    "licence": "Generated with the ElevenLabs API on the repository owner's plan; the owner confirmed that the plan permits committing the output to this repository."
+   }
+  },
+  {
+   "name": "tts_husky",
+   "audio": "audio/elevenlabs/tts-husky.flac",
+   "sha256": "0187e7d68caefa10ff3737c929da1d8d130b0a6dabf62c5cdb186e8a205f20a6",
+   "fast": false,
+   "provenance": {
+    "corpus": "manifest",
+    "corpus_id": "tts-husky",
+    "kind": "elevenlabs-tts",
+    "endpoint": "/v1/text-to-speech/EkK5I93UQWFDigLMpZcX",
+    "text": "It was raining the night she walked in, and I knew right then this case was trouble.",
+    "voice_id": "EkK5I93UQWFDigLMpZcX",
+    "model": "eleven_multilingual_v2",
+    "tags": [
+     "low",
+     "male",
+     "speech"
+    ],
+    "corpus_sha256": "3d8e0e2e7672b3d575f562bd4952b5026ff4dd54de7f94bcc6393be3154d1f34",
+    "excerpt": "the whole clip",
+    "licence": "Generated with the ElevenLabs API on the repository owner's plan; the owner confirmed that the plan permits committing the output to this repository."
+   }
+  },
+  {
+   "name": "tts_whisper",
+   "audio": "audio/elevenlabs/tts-whisper.flac",
+   "sha256": "8eed1731eb41f965b5053ee294f61400faad67c6a57cc796c5b6d00d420e3c3a",
+   "fast": false,
+   "provenance": {
+    "corpus": "manifest",
+    "corpus_id": "tts-whisper",
+    "kind": "elevenlabs-tts",
+    "endpoint": "/v1/text-to-speech/EXAVITQu4vr4xnSDxMaL",
+    "text": "[whispers] Stay very still, and listen to the soft hiss of the wind through the tall grass. Shh. Can you hear it?",
+    "voice_id": "EXAVITQu4vr4xnSDxMaL",
+    "model": "eleven_v3",
+    "tags": [
+     "female",
+     "sibilant",
+     "speech",
+     "whisper"
+    ],
+    "corpus_sha256": "cdb1c6d4cf3d9e4bc05ee9bbe6e0b059ef189f651fbeca30167a43c92b0638a5",
+    "excerpt": "the whole clip",
+    "licence": "Generated with the ElevenLabs API on the repository owner's plan; the owner confirmed that the plan permits committing the output to this repository."
+   }
+  },
+  {
+   "name": "tts_fast",
+   "audio": "audio/elevenlabs/tts-fast.flac",
+   "sha256": "b999f9b5942793c7b9b9679a567abfccc0f52e66da0e641da8c64ba843622da2",
+   "fast": false,
+   "provenance": {
+    "corpus": "manifest",
+    "corpus_id": "tts-fast",
+    "kind": "elevenlabs-tts",
+    "endpoint": "/v1/text-to-speech/7EzWGsX10sAS4c9m9cPf",
+    "text": "Okay, quick recap: ship the build, fix the cache, test on three machines, write it up, and send it out before lunch, because after lunch everybody disappears.",
+    "voice_id": "7EzWGsX10sAS4c9m9cPf",
+    "model": "eleven_flash_v2_5",
+    "tags": [
+     "fast",
+     "male",
+     "speech"
+    ],
+    "corpus_sha256": "1e71f44d5e2cd9dd6849f34cbad687cfc6aead1e4a479fded717673e838896e1",
+    "excerpt": "the whole clip",
+    "licence": "Generated with the ElevenLabs API on the repository owner's plan; the owner confirmed that the plan permits committing the output to this repository."
+   }
+  },
+  {
+   "name": "sfx_room_tone",
+   "audio": "audio/local/sfx-room-tone.flac",
+   "sha256": "fb34363e55caa95cfac943a93399690130c1f28c2a2c56cd4d02024402c716ba",
+   "fast": false,
+   "provenance": {
+    "corpus": "manifest",
+    "corpus_id": "sfx-room-tone",
+    "kind": "elevenlabs-sfx",
+    "endpoint": "/v1/sound-generation",
+    "prompt": "quiet empty room tone, almost silent",
+    "duration_s": 5.0,
+    "tags": [
+     "noise",
+     "silence"
+    ],
+    "corpus_sha256": "ae78fb9547ab43f8c8ab43fcc20088fc7dceb7de1073bb1c3d6cc9a78369a749",
+    "excerpt": "the whole clip",
+    "licence": "Generated with the ElevenLabs API on the repository owner's plan. The terms for sound effects don't allow sharing the file by itself, so it stays out of the repository."
+   },
+   "local": true
+  },
+  {
+   "name": "sfx_applause",
+   "audio": "audio/local/sfx-applause.flac",
+   "sha256": "aee8685b248b498fad600ae376e9afd9c299ab8f93ce7f030fc450e67afd2cf0",
+   "fast": false,
+   "provenance": {
+    "corpus": "manifest",
+    "corpus_id": "sfx-applause",
+    "kind": "elevenlabs-sfx",
+    "endpoint": "/v1/sound-generation",
+    "prompt": "a small audience applauding",
+    "duration_s": 5.0,
+    "tags": [
+     "noise",
+     "percussive"
+    ],
+    "corpus_sha256": "bc24c862108a608c047325fab4bc9e6edd627515bb41933d82cc8895ee1ca40a",
+    "excerpt": "the whole clip",
+    "licence": "Generated with the ElevenLabs API on the repository owner's plan. The terms for sound effects don't allow sharing the file by itself, so it stays out of the repository."
+   },
+   "local": true
+  },
+  {
+   "name": "sfx_knocks",
+   "audio": "audio/local/sfx-knocks.flac",
+   "sha256": "eac3544a6157a7e5cbcec3792b5d2c9c5fc4970dce131f87a48dd4a7dfa7646e",
+   "fast": true,
+   "provenance": {
+    "corpus": "manifest",
+    "corpus_id": "sfx-knocks",
+    "kind": "elevenlabs-sfx",
+    "endpoint": "/v1/sound-generation",
+    "prompt": "knocking on a wooden door three times, pause, three times again",
+    "duration_s": 5.0,
+    "tags": [
+     "percussive"
+    ],
+    "corpus_sha256": "63c8aeb15ec1a0c6d86f3491f97828a7c04a8adc36a8574a8a5a027434dcedc8",
+    "excerpt": "the whole clip",
+    "licence": "Generated with the ElevenLabs API on the repository owner's plan. The terms for sound effects don't allow sharing the file by itself, so it stays out of the repository."
+   },
+   "local": true
+  },
+  {
+   "name": "sfx_violin",
+   "audio": "audio/local/sfx-violin.flac",
+   "sha256": "ddebcac23318af576f8284d6874e141fef77cfebb7cae4f6c668af0452ca2142",
+   "fast": false,
+   "provenance": {
+    "corpus": "manifest",
+    "corpus_id": "sfx-violin",
+    "kind": "elevenlabs-sfx",
+    "endpoint": "/v1/sound-generation",
+    "prompt": "a solo violin playing a slow legato melody with vibrato, dry",
+    "duration_s": 8.0,
+    "tags": [
+     "instrument",
+     "vibrato"
+    ],
+    "corpus_sha256": "7e69cc61f345fe383f152a22a09f738bda212e6df4eba6ad51c6dbb805c73fb6",
+    "excerpt": "the whole clip",
+    "licence": "Generated with the ElevenLabs API on the repository owner's plan. The terms for sound effects don't allow sharing the file by itself, so it stays out of the repository."
+   },
+   "local": true
+  },
+  {
+   "name": "sfx_choir_ooh",
+   "audio": "audio/local/sfx-choir-ooh.flac",
+   "sha256": "f9284dc36fe16fcfd1ae2ef96aab63dc7fb8a8c6a82792030df3e6983cda4a92",
+   "fast": false,
+   "provenance": {
+    "corpus": "manifest",
+    "corpus_id": "sfx-choir-ooh",
+    "kind": "elevenlabs-sfx",
+    "endpoint": "/v1/sound-generation",
+    "prompt": "a small choir singing a sustained ooh chord",
+    "duration_s": 6.0,
+    "tags": [
+     "choir",
+     "polyphonic"
+    ],
+    "corpus_sha256": "cdc18b0d1740241965490a46f7dc760ed48ff26775cb4385b252d0164951ad73",
+    "excerpt": "the whole clip",
+    "licence": "Generated with the ElevenLabs API on the repository owner's plan. The terms for sound effects don't allow sharing the file by itself, so it stays out of the repository."
+   },
+   "local": true
+  },
+  {
+   "name": "onset_words_v2_george",
+   "audio": "audio/onset-truth/words-v2-george.flac",
+   "sha256": "d7d5d68698d09e116d5a34b9fda5d38ef015594e22bee870cb86b95e1b2c78d4",
+   "fast": false,
+   "provenance": {
+    "corpus": "onset_truth",
+    "corpus_id": "words-v2-george",
+    "kind": "elevenlabs-tts",
+    "endpoint": "/v1/text-to-speech/JBFqnCBsd6RMkjVDRZzb/with-timestamps",
+    "text": "Mama. Lily. Winter. Over. Morning. Yellow. Ember. River. Only. Name.",
+    "voice": "george",
+    "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+    "model": "eleven_multilingual_v2",
+    "language": "en",
+    "style": "words",
+    "speed": 1.0,
+    "output_format": "pcm_48000",
+    "seed": 1234,
+    "made": "the raw 48 kHz PCM padded by 0.5 s and resampled to 44.1 kHz, 24-bit (tools/corpus/onset_truth.py)",
+    "corpus_file": "audio/onset-truth/44100/words-v2-george.wav",
+    "corpus_sha256": "25ba51f5e90761db095261e092183910954bd9f991d669ebdaf1075d479a9120",
+    "excerpt": "the whole clip",
+    "licence": "Generated with the ElevenLabs API on the repository owner's plan; the owner confirmed that the plan permits committing the output to this repository."
+   }
+  },
+  {
+   "name": "onset_words_v3b_alice",
+   "audio": "audio/onset-truth/words-v3b-alice.flac",
+   "sha256": "2ce31ae1bd177d349cd5a1f84fbbf9d65333b4f6b43df3104267869b94aa5756",
+   "fast": false,
+   "provenance": {
+    "corpus": "onset_truth",
+    "corpus_id": "words-v3b-alice",
+    "kind": "elevenlabs-tts",
+    "endpoint": "/v1/text-to-speech/Xb7hH8MSUJpSbSDYk0k2/with-timestamps",
+    "text": "Window. Lemonade. Animal. Neighbour. Mountain. Yesterday. Orange. Rocket. Wonder. Island.",
+    "voice": "alice",
+    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "model": "eleven_v3",
+    "language": "en",
+    "style": "words",
+    "speed": 1.0,
+    "output_format": "pcm_48000",
+    "seed": 1234,
+    "made": "the raw 48 kHz PCM padded by 0.5 s and resampled to 44.1 kHz, 24-bit (tools/corpus/onset_truth.py)",
+    "corpus_file": "audio/onset-truth/44100/words-v3b-alice.wav",
+    "corpus_sha256": "47d624567dda197da220d5eb5952f452f45108f7486821ab30f4be79c64e1312",
+    "excerpt": "the whole clip",
+    "licence": "Generated with the ElevenLabs API on the repository owner's plan; the owner confirmed that the plan permits committing the output to this repository."
+   }
+  },
+  {
+   "name": "onset_words_flash_alice",
+   "audio": "audio/onset-truth/words-flash-alice.flac",
+   "sha256": "e157d69d5df496082b7b723802bb780341b891ea6cdaa691de9e700113d4cd1e",
+   "fast": false,
+   "provenance": {
+    "corpus": "onset_truth",
+    "corpus_id": "words-flash-alice",
+    "kind": "elevenlabs-tts",
+    "endpoint": "/v1/text-to-speech/Xb7hH8MSUJpSbSDYk0k2/with-timestamps",
+    "text": "Mama. Lily. Winter. Over. Morning. Yellow. Ember. River. Only. Name.",
+    "voice": "alice",
+    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "model": "eleven_flash_v2_5",
+    "language": "en",
+    "style": "words",
+    "speed": 1.0,
+    "output_format": "pcm_48000",
+    "seed": 1234,
+    "made": "the raw 48 kHz PCM padded by 0.5 s and resampled to 44.1 kHz, 24-bit (tools/corpus/onset_truth.py)",
+    "corpus_file": "audio/onset-truth/44100/words-flash-alice.wav",
+    "corpus_sha256": "a88dbd6a42868130366c56520ed9fe924c625d75aac29cdead5b7acf702db6ad",
+    "excerpt": "the whole clip",
+    "licence": "Generated with the ElevenLabs API on the repository owner's plan; the owner confirmed that the plan permits committing the output to this repository."
+   }
+  },
+  {
+   "name": "onset_words_fast_lily",
+   "audio": "audio/onset-truth/words-fast-lily.flac",
+   "sha256": "e1f27e79ca80336213e37a5f664279e531eb4e9c25ab48a484a4f8f5bfabcb81",
+   "fast": false,
+   "provenance": {
+    "corpus": "onset_truth",
+    "corpus_id": "words-fast-lily",
+    "kind": "elevenlabs-tts",
+    "endpoint": "/v1/text-to-speech/Pt5YrLNyu6d2s3s4CVMg/with-timestamps",
+    "text": "Ocean. Lunar. Mirror. Rally. Yoga. Wool. Image. Narrow. Elm. Muddle.",
+    "voice": "lily",
+    "voice_id": "Pt5YrLNyu6d2s3s4CVMg",
+    "model": "eleven_multilingual_v2",
+    "language": "en",
+    "style": "words",
+    "speed": 1.2,
+    "output_format": "pcm_48000",
+    "seed": 1234,
+    "made": "the raw 48 kHz PCM padded by 0.5 s and resampled to 44.1 kHz, 24-bit (tools/corpus/onset_truth.py)",
+    "corpus_file": "audio/onset-truth/44100/words-fast-lily.wav",
+    "corpus_sha256": "a6a2ef1da45bcb107f5dc111cc1dd73dfcc219947fa8481945a630445762e7c1",
+    "excerpt": "the whole clip",
+    "licence": "Generated with the ElevenLabs API on the repository owner's plan; the owner confirmed that the plan permits committing the output to this repository."
+   }
+  },
+  {
+   "name": "onset_words_slow_alice",
+   "audio": "audio/onset-truth/words-slow-alice.flac",
+   "sha256": "d2df252e0be1425ea02349a36f79b82ff0e5d082c1ebaac06d54a9ed4ffbb14b",
+   "fast": false,
+   "provenance": {
+    "corpus": "onset_truth",
+    "corpus_id": "words-slow-alice",
+    "kind": "elevenlabs-tts",
+    "endpoint": "/v1/text-to-speech/Xb7hH8MSUJpSbSDYk0k2/with-timestamps",
+    "text": "Ear... Owl... Arm... Eel... Oak... Inn... Maze... Loom... Ray... Wing...",
+    "voice": "alice",
+    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "model": "eleven_multilingual_v2",
+    "language": "en",
+    "style": "words",
+    "speed": 0.75,
+    "output_format": "pcm_48000",
+    "seed": 1234,
+    "made": "the raw 48 kHz PCM padded by 0.5 s and resampled to 44.1 kHz, 24-bit (tools/corpus/onset_truth.py)",
+    "corpus_file": "audio/onset-truth/44100/words-slow-alice.wav",
+    "corpus_sha256": "ffad654a68f5187893c7fadcfa32780a45e97b78470e4c225f470160a155d52e",
+    "excerpt": "the whole clip",
+    "licence": "Generated with the ElevenLabs API on the repository owner's plan; the owner confirmed that the plan permits committing the output to this repository."
+   }
+  },
+  {
+   "name": "onset_phrases1_sarah",
+   "audio": "audio/onset-truth/phrases1-sarah.flac",
+   "sha256": "2b448d0aef5eb6b4e5bb2c3d85747a5d1e3e486d43aa451a727ddb86fb106e9f",
+   "fast": false,
+   "provenance": {
+    "corpus": "onset_truth",
+    "corpus_id": "phrases1-sarah",
+    "kind": "elevenlabs-tts",
+    "endpoint": "/v1/text-to-speech/EXAVITQu4vr4xnSDxMaL/with-timestamps",
+    "text": "Many men... Only one... Lay low... All over... Morning rain... Never mind.",
+    "voice": "sarah",
+    "voice_id": "EXAVITQu4vr4xnSDxMaL",
+    "model": "eleven_multilingual_v2",
+    "language": "en",
+    "style": "phrases",
+    "speed": 1.0,
+    "output_format": "pcm_48000",
+    "seed": 1234,
+    "made": "the raw 48 kHz PCM padded by 0.5 s and resampled to 44.1 kHz, 24-bit (tools/corpus/onset_truth.py)",
+    "corpus_file": "audio/onset-truth/44100/phrases1-sarah.wav",
+    "corpus_sha256": "73c81642995eb0574d9e4fcf9bc47bc3f01894837e50a9fe058968b7320ed676",
+    "excerpt": "the whole clip",
+    "licence": "Generated with the ElevenLabs API on the repository owner's plan; the owner confirmed that the plan permits committing the output to this repository."
+   }
+  },
+  {
+   "name": "onset_phrases2_bill",
+   "audio": "audio/onset-truth/phrases2-bill.flac",
+   "sha256": "8d8aca9e289b2416508fbbd64ee70a2a9ce4e2220eb4decd512a065451a400aa",
+   "fast": false,
+   "provenance": {
+    "corpus": "onset_truth",
+    "corpus_id": "phrases2-bill",
+    "kind": "elevenlabs-tts",
+    "endpoint": "/v1/text-to-speech/pqHfZKP75CvOlQylNhV4/with-timestamps",
+    "text": "Run now! ... Wait, Molly. ... Yes, really. ... Let me in. ... Oh no. ... Well, maybe.",
+    "voice": "bill",
+    "voice_id": "pqHfZKP75CvOlQylNhV4",
+    "model": "eleven_multilingual_v2",
+    "language": "en",
+    "style": "phrases",
+    "speed": 1.0,
+    "output_format": "pcm_48000",
+    "seed": 1234,
+    "made": "the raw 48 kHz PCM padded by 0.5 s and resampled to 44.1 kHz, 24-bit (tools/corpus/onset_truth.py)",
+    "corpus_file": "audio/onset-truth/44100/phrases2-bill.wav",
+    "corpus_sha256": "7857103462ce5070d61449373a3faaf861072c3a28e85a3ec3ce7e6ca3dcdd5c",
+    "excerpt": "the whole clip",
+    "licence": "Generated with the ElevenLabs API on the repository owner's plan; the owner confirmed that the plan permits committing the output to this repository."
+   }
+  },
+  {
+   "name": "onset_phrases3_lily",
+   "audio": "audio/onset-truth/phrases3-lily.flac",
+   "sha256": "9da5fe708c8fa6f221313e6621d7092f4c4c34e98dcfd09175cee1bdc6b2e484",
+   "fast": false,
+   "provenance": {
+    "corpus": "onset_truth",
+    "corpus_id": "phrases3-lily",
+    "kind": "elevenlabs-tts",
+    "endpoint": "/v1/text-to-speech/Pt5YrLNyu6d2s3s4CVMg/with-timestamps",
+    "text": "Over the rainbow. ... Under the moon. ... Along the river. ... Inside a mirror. ... Away we go.",
+    "voice": "lily",
+    "voice_id": "Pt5YrLNyu6d2s3s4CVMg",
+    "model": "eleven_v3",
+    "language": "en",
+    "style": "phrases",
+    "speed": 1.0,
+    "output_format": "pcm_48000",
+    "seed": 1234,
+    "made": "the raw 48 kHz PCM padded by 0.5 s and resampled to 44.1 kHz, 24-bit (tools/corpus/onset_truth.py)",
+    "corpus_file": "audio/onset-truth/44100/phrases3-lily.wav",
+    "corpus_sha256": "8dad0fc8f8cf0eafd401491dc038291007d3589caa94df7de8e8fd5b61a8e33d",
+    "excerpt": "the whole clip",
+    "licence": "Generated with the ElevenLabs API on the repository owner's plan; the owner confirmed that the plan permits committing the output to this repository."
+   }
+  },
+  {
+   "name": "onset_plosives1_george",
+   "audio": "audio/onset-truth/plosives1-george.flac",
+   "sha256": "d53d24534f0c7cc767c304922268adb1e67ac50b325e14269309d8ee660e39f8",
+   "fast": false,
+   "provenance": {
+    "corpus": "onset_truth",
+    "corpus_id": "plosives1-george",
+    "kind": "elevenlabs-tts",
+    "endpoint": "/v1/text-to-speech/JBFqnCBsd6RMkjVDRZzb/with-timestamps",
+    "text": "Baby. Dinner. Garden. Bubble. Doodle. Giggle. Bundle. Daisy. Golden. Banana.",
+    "voice": "george",
+    "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+    "model": "eleven_multilingual_v2",
+    "language": "en",
+    "style": "plosives",
+    "speed": 1.0,
+    "output_format": "pcm_48000",
+    "seed": 1234,
+    "made": "the raw 48 kHz PCM padded by 0.5 s and resampled to 44.1 kHz, 24-bit (tools/corpus/onset_truth.py)",
+    "corpus_file": "audio/onset-truth/44100/plosives1-george.wav",
+    "corpus_sha256": "c0d4b86e3ac283afe95072b499d6368d0ff8867d4c68f8efa6f3be0b8850d67f",
+    "excerpt": "the whole clip",
+    "licence": "Generated with the ElevenLabs API on the repository owner's plan; the owner confirmed that the plan permits committing the output to this repository."
+   }
+  },
+  {
+   "name": "onset_plosives2_jessica",
+   "audio": "audio/onset-truth/plosives2-jessica.flac",
+   "sha256": "7e743abe60feb94b396acd81b051404d594197ca6e26e1b0db9efa3a3a8b74ca",
+   "fast": false,
+   "provenance": {
+    "corpus": "onset_truth",
+    "corpus_id": "plosives2-jessica",
+    "kind": "elevenlabs-tts",
+    "endpoint": "/v1/text-to-speech/cgSgspJ2msm6clMCkdW9/with-timestamps",
+    "text": "Bear... Deer... Goat... Bird... Dog... Goose... Bee... Duck... Gull... Bat...",
+    "voice": "jessica",
+    "voice_id": "cgSgspJ2msm6clMCkdW9",
+    "model": "eleven_multilingual_v2",
+    "language": "en",
+    "style": "plosives",
+    "speed": 1.0,
+    "output_format": "pcm_48000",
+    "seed": 1234,
+    "made": "the raw 48 kHz PCM padded by 0.5 s and resampled to 44.1 kHz, 24-bit (tools/corpus/onset_truth.py)",
+    "corpus_file": "audio/onset-truth/44100/plosives2-jessica.wav",
+    "corpus_sha256": "e316d8de50ca6459a01c285bca00de592b3dd5f748f1823119f4b90fb9639e32",
+    "excerpt": "the whole clip",
+    "licence": "Generated with the ElevenLabs API on the repository owner's plan; the owner confirmed that the plan permits committing the output to this repository."
+   }
+  },
+  {
+   "name": "onset_continuous1_brian",
+   "audio": "audio/onset-truth/continuous1-brian.flac",
+   "sha256": "aaa1016597fb743df078b1b24866c1cb059f5f8220f543411bef88196e69b61c",
+   "fast": false,
+   "provenance": {
+    "corpus": "onset_truth",
+    "corpus_id": "continuous1-brian",
+    "kind": "elevenlabs-tts",
+    "endpoint": "/v1/text-to-speech/nPczCjzI2devNBz1zQrb/with-timestamps",
+    "text": "Mary and Lenny were running along the lonely river, and on Monday morning they will marry in a lovely meadow near the old mill.",
+    "voice": "brian",
+    "voice_id": "nPczCjzI2devNBz1zQrb",
+    "model": "eleven_multilingual_v2",
+    "language": "en",
+    "style": "continuous",
+    "speed": 1.0,
+    "output_format": "pcm_48000",
+    "seed": 1234,
+    "made": "the raw 48 kHz PCM padded by 0.5 s and resampled to 44.1 kHz, 24-bit (tools/corpus/onset_truth.py)",
+    "corpus_file": "audio/onset-truth/44100/continuous1-brian.wav",
+    "corpus_sha256": "7da497dcc672ef915953951831a259fcf225673a65f7a0da1f4bf55d9f687fa1",
+    "excerpt": "the whole clip",
+    "licence": "Generated with the ElevenLabs API on the repository owner's plan; the owner confirmed that the plan permits committing the output to this repository."
+   }
+  },
+  {
+   "name": "onset_continuous2_sarah",
+   "audio": "audio/onset-truth/continuous2-sarah.flac",
+   "sha256": "90d419fd58654796e93a5ea107820fc2238845fe9bf11b00499749762b2cbd63",
+   "fast": false,
+   "provenance": {
+    "corpus": "onset_truth",
+    "corpus_id": "continuous2-sarah",
+    "kind": "elevenlabs-tts",
+    "endpoint": "/v1/text-to-speech/EXAVITQu4vr4xnSDxMaL/with-timestamps",
+    "text": "In early autumn, our neighbours wander over in the evening, and we all linger on the lawn, remembering many warm summer nights.",
+    "voice": "sarah",
+    "voice_id": "EXAVITQu4vr4xnSDxMaL",
+    "model": "eleven_multilingual_v2",
+    "language": "en",
+    "style": "continuous",
+    "speed": 1.0,
+    "output_format": "pcm_48000",
+    "seed": 1234,
+    "made": "the raw 48 kHz PCM padded by 0.5 s and resampled to 44.1 kHz, 24-bit (tools/corpus/onset_truth.py)",
+    "corpus_file": "audio/onset-truth/44100/continuous2-sarah.wav",
+    "corpus_sha256": "9ccbcf41c2559e382424cb70742bb4a1c882f0565404758d41333ac6c0b0aad7",
+    "excerpt": "the whole clip",
+    "licence": "Generated with the ElevenLabs API on the repository owner's plan; the owner confirmed that the plan permits committing the output to this repository."
+   }
+  },
+  {
+   "name": "onset_sung1_v3_george",
+   "audio": "audio/onset-truth/sung1-v3-george.flac",
+   "sha256": "f91eafd9f5458120ab33f9d12dc08017347aceb513d8afcf86b148108ad5f588",
+   "fast": false,
+   "provenance": {
+    "corpus": "onset_truth",
+    "corpus_id": "sung1-v3-george",
+    "kind": "elevenlabs-tts",
+    "endpoint": "/v1/text-to-speech/JBFqnCBsd6RMkjVDRZzb/with-timestamps",
+    "text": "[sings] La... la... la... la... Na... na... na... na... Ooh... Aah... Mmm...",
+    "voice": "george",
+    "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+    "model": "eleven_v3",
+    "language": "en",
+    "style": "sung",
+    "speed": 1.0,
+    "output_format": "pcm_48000",
+    "seed": 1234,
+    "made": "the raw 48 kHz PCM padded by 0.5 s and resampled to 44.1 kHz, 24-bit (tools/corpus/onset_truth.py)",
+    "corpus_file": "audio/onset-truth/44100/sung1-v3-george.wav",
+    "corpus_sha256": "4bd53d6f8c053ea7ea56e886da4ae91278173faed91e45b2ce57f59eb483c646",
+    "excerpt": "the whole clip",
+    "licence": "Generated with the ElevenLabs API on the repository owner's plan; the owner confirmed that the plan permits committing the output to this repository."
+   }
+  },
+  {
+   "name": "onset_sung3_v3_jessica",
+   "audio": "audio/onset-truth/sung3-v3-jessica.flac",
+   "sha256": "1fa2b160bdca3b8dee3ac2d476bf0e7aa5b41bc5d7f38fcdf4718867671cf699",
+   "fast": false,
+   "provenance": {
+    "corpus": "onset_truth",
+    "corpus_id": "sung3-v3-jessica",
+    "kind": "elevenlabs-tts",
+    "endpoint": "/v1/text-to-speech/cgSgspJ2msm6clMCkdW9/with-timestamps",
+    "text": "[sings] Ooh... Aah... Oh... Ee... Ya... Ya... Wo... Wo...",
+    "voice": "jessica",
+    "voice_id": "cgSgspJ2msm6clMCkdW9",
+    "model": "eleven_v3",
+    "language": "en",
+    "style": "sung",
+    "speed": 1.0,
+    "output_format": "pcm_48000",
+    "seed": 1234,
+    "made": "the raw 48 kHz PCM padded by 0.5 s and resampled to 44.1 kHz, 24-bit (tools/corpus/onset_truth.py)",
+    "corpus_file": "audio/onset-truth/44100/sung3-v3-jessica.wav",
+    "corpus_sha256": "fa9e9d20f85c820963b93acb4c2760222c743cd7fb1ad7bb08d6c734a10bd8d5",
+    "excerpt": "the whole clip",
+    "licence": "Generated with the ElevenLabs API on the repository owner's plan; the owner confirmed that the plan permits committing the output to this repository."
+   }
+  },
+  {
+   "name": "onset_sung_v2_alice",
+   "audio": "audio/onset-truth/sung-v2-alice.flac",
+   "sha256": "d0e6aa5c944d9817085444325da3811456f74b1734b04cab46f1fa3d3b39484f",
+   "fast": false,
+   "provenance": {
+    "corpus": "onset_truth",
+    "corpus_id": "sung-v2-alice",
+    "kind": "elevenlabs-tts",
+    "endpoint": "/v1/text-to-speech/Xb7hH8MSUJpSbSDYk0k2/with-timestamps",
+    "text": "Laaa... Laaa... Laaa... Ooooh... Aaaah... Mmmm... Naaa... Naaa...",
+    "voice": "alice",
+    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "model": "eleven_multilingual_v2",
+    "language": "en",
+    "style": "sung",
+    "speed": 1.0,
+    "output_format": "pcm_48000",
+    "seed": 1234,
+    "made": "the raw 48 kHz PCM padded by 0.5 s and resampled to 44.1 kHz, 24-bit (tools/corpus/onset_truth.py)",
+    "corpus_file": "audio/onset-truth/44100/sung-v2-alice.wav",
+    "corpus_sha256": "2a375467839b40afe0cadae10e9028e4f7e2a3544e2f19b8b6065eb7345ab9e0",
+    "excerpt": "the whole clip",
+    "licence": "Generated with the ElevenLabs API on the repository owner's plan; the owner confirmed that the plan permits committing the output to this repository."
+   }
+  },
+  {
+   "name": "onset_fr1_camille",
+   "audio": "audio/onset-truth/fr1-camille.flac",
+   "sha256": "737a52af701678623cb9335ea9097680d0328bf2f261835b1a81cb189d6eb988",
+   "fast": false,
+   "provenance": {
+    "corpus": "onset_truth",
+    "corpus_id": "fr1-camille",
+    "kind": "elevenlabs-tts",
+    "endpoint": "/v1/text-to-speech/hFgOzpmS0CMtL2to8sAl/with-timestamps",
+    "text": "Amour. Lune. Monde. Rouge. Ami. Neige. Ombre. Lait. Mer. Univers.",
+    "voice": "camille",
+    "voice_id": "hFgOzpmS0CMtL2to8sAl",
+    "model": "eleven_multilingual_v2",
+    "language": "fr",
+    "style": "words",
+    "speed": 1.0,
+    "output_format": "pcm_48000",
+    "seed": 1234,
+    "made": "the raw 48 kHz PCM padded by 0.5 s and resampled to 44.1 kHz, 24-bit (tools/corpus/onset_truth.py)",
+    "corpus_file": "audio/onset-truth/44100/fr1-camille.wav",
+    "corpus_sha256": "d410fbfea17da4019622cd2b7d368429ad14c4d03baf025bbcbd59fc065400c5",
+    "excerpt": "the whole clip",
+    "licence": "Generated with the ElevenLabs API on the repository owner's plan; the owner confirmed that the plan permits committing the output to this repository."
+   }
+  },
+  {
+   "name": "onset_es3_diego",
+   "audio": "audio/onset-truth/es3-diego.flac",
+   "sha256": "53c020cedc4f214765d702d95e0046845c532175bd0cfe22bf36caac8f281ac9",
+   "fast": false,
+   "provenance": {
+    "corpus": "onset_truth",
+    "corpus_id": "es3-diego",
+    "kind": "elevenlabs-tts",
+    "endpoint": "/v1/text-to-speech/hLWSpwRIXvafYWP2GPET/with-timestamps",
+    "text": "Luna. Mano. Agua. Ojo. Nube. Miel. Río. Llama. Mar. Uno.",
+    "voice": "diego",
+    "voice_id": "hLWSpwRIXvafYWP2GPET",
+    "model": "eleven_multilingual_v2",
+    "language": "es",
+    "style": "words",
+    "speed": 1.0,
+    "output_format": "pcm_48000",
+    "seed": 1234,
+    "made": "the raw 48 kHz PCM padded by 0.5 s and resampled to 44.1 kHz, 24-bit (tools/corpus/onset_truth.py)",
+    "corpus_file": "audio/onset-truth/44100/es3-diego.wav",
+    "corpus_sha256": "87bcb5422ddcd4cfd5dc38ed8dba4e1d95ff6a04f86e5b96ea3bccef6655e259",
+    "excerpt": "the whole clip",
+    "licence": "Generated with the ElevenLabs API on the repository owner's plan; the owner confirmed that the plan permits committing the output to this repository."
+   }
+  },
+  {
+   "name": "onset_de13_lukas",
+   "audio": "audio/onset-truth/de13-lukas.flac",
+   "sha256": "67d78361a5dc58758a04bc6dcfc756901d1ab15e894d38a58b99a6c7619e8e22",
+   "fast": false,
+   "provenance": {
+    "corpus": "onset_truth",
+    "corpus_id": "de13-lukas",
+    "kind": "elevenlabs-tts",
+    "endpoint": "/v1/text-to-speech/6NPDr9Vi2EfxqmZNbpnD/with-timestamps",
+    "text": "Mutter. Nase. Abend. Leben. Ruhe. Ufer. Mann. Licht. Igel. Nacht. Rose. Eule.",
+    "voice": "lukas",
+    "voice_id": "6NPDr9Vi2EfxqmZNbpnD",
+    "model": "eleven_multilingual_v2",
+    "language": "de",
+    "style": "words",
+    "speed": 1.0,
+    "output_format": "pcm_48000",
+    "seed": 1234,
+    "made": "the raw 48 kHz PCM padded by 0.5 s and resampled to 44.1 kHz, 24-bit (tools/corpus/onset_truth.py)",
+    "corpus_file": "audio/onset-truth/44100/de13-lukas.wav",
+    "corpus_sha256": "364c79c97b48bf72fac798a02d1e8976c3dc3a4219ec6532835f78d5adb87338",
+    "excerpt": "the whole clip",
+    "licence": "Generated with the ElevenLabs API on the repository owner's plan; the owner confirmed that the plan permits committing the output to this repository."
+   }
+  },
+  {
+   "name": "onset_it14_alice",
+   "audio": "audio/onset-truth/it14-alice.flac",
+   "sha256": "b2952bc9a1a5b9b8086985831edeae092c19fc01ec5d0cfe46e01d29be8a773f",
+   "fast": false,
+   "provenance": {
+    "corpus": "onset_truth",
+    "corpus_id": "it14-alice",
+    "kind": "elevenlabs-tts",
+    "endpoint": "/v1/text-to-speech/Xb7hH8MSUJpSbSDYk0k2/with-timestamps",
+    "text": "Mare. Nebbia. Isola. Lago. Ruota. Uomo. Mano. Luce. Ombra. Notte. Riso. Ala.",
+    "voice": "alice",
+    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "model": "eleven_multilingual_v2",
+    "language": "it",
+    "style": "words",
+    "speed": 1.0,
+    "output_format": "pcm_48000",
+    "seed": 1234,
+    "made": "the raw 48 kHz PCM padded by 0.5 s and resampled to 44.1 kHz, 24-bit (tools/corpus/onset_truth.py)",
+    "corpus_file": "audio/onset-truth/44100/it14-alice.wav",
+    "corpus_sha256": "ff9fc231e683fd7f9c6909de6d73e98d10a94346ed1c34cd81942cdba6e5afbf",
+    "excerpt": "the whole clip",
+    "licence": "Generated with the ElevenLabs API on the repository owner's plan; the owner confirmed that the plan permits committing the output to this repository."
+   }
+  },
+  {
+   "name": "onset_zh15_shanshan",
+   "audio": "audio/onset-truth/zh15-shanshan.flac",
+   "sha256": "830620c3075a9c354859815f64417751419b4b02490930a3f1b05dab2889db23",
+   "fast": false,
+   "provenance": {
+    "corpus": "onset_truth",
+    "corpus_id": "zh15-shanshan",
+    "kind": "elevenlabs-tts",
+    "endpoint": "/v1/text-to-speech/ByhETIclHirOlWnWKhHc/with-timestamps",
+    "text": "猫。年。冷。羊。五。热。蓝。马。米。王。云。脸。",
+    "voice": "shanshan",
+    "voice_id": "ByhETIclHirOlWnWKhHc",
+    "model": "eleven_multilingual_v2",
+    "language": "zh",
+    "style": "words",
+    "speed": 1.0,
+    "output_format": "pcm_48000",
+    "seed": 1234,
+    "made": "the raw 48 kHz PCM padded by 0.5 s and resampled to 44.1 kHz, 24-bit (tools/corpus/onset_truth.py)",
+    "corpus_file": "audio/onset-truth/44100/zh15-shanshan.wav",
+    "corpus_sha256": "6bc91369777d6d87fcf00174a5211c718f152ee77ad684a4c46bf0c291b330a5",
+    "excerpt": "the whole clip",
+    "licence": "Generated with the ElevenLabs API on the repository owner's plan; the owner confirmed that the plan permits committing the output to this repository."
+   }
+  }
+ ],
+ "renders": [
+  {
+   "input": "arabella",
+   "case": "amplitude_up2db",
+   "edits": "cases/edits/arabella/amplitude_up2db.json",
+   "args": []
+  },
+  {
+   "input": "arabella",
+   "case": "pitch_up50ct",
+   "edits": "cases/edits/arabella/pitch_up50ct.json",
+   "args": []
+  },
+  {
+   "input": "arabella",
+   "case": "pitch_up1",
+   "edits": "cases/edits/arabella/pitch_up1.json",
+   "args": []
+  },
+  {
+   "input": "arabella",
+   "case": "pitch_up3",
+   "edits": "cases/edits/arabella/pitch_up3.json",
+   "args": []
+  },
+  {
+   "input": "arabella",
+   "case": "pitch_down2",
+   "edits": "cases/edits/arabella/pitch_down2.json",
+   "args": []
+  },
+  {
+   "input": "arabella",
+   "case": "pitch_down6",
+   "edits": "cases/edits/arabella/pitch_down6.json",
+   "args": []
+  },
+  {
+   "input": "arabella",
+   "case": "modulation50",
+   "edits": "cases/edits/arabella/modulation50.json",
+   "args": []
+  },
+  {
+   "input": "arabella",
+   "case": "modulation_minus50",
+   "edits": "cases/edits/arabella/modulation_minus50.json",
+   "args": []
+  },
+  {
+   "input": "arabella",
+   "case": "drift50",
+   "edits": "cases/edits/arabella/drift50.json",
+   "args": []
+  },
+  {
+   "input": "arabella",
+   "case": "drift200",
+   "edits": "cases/edits/arabella/drift200.json",
+   "args": []
+  },
+  {
+   "input": "arabella",
+   "case": "formant_up250",
+   "edits": "cases/edits/arabella/formant_up250.json",
+   "args": []
+  },
+  {
+   "input": "arabella",
+   "case": "formant_down250",
+   "edits": "cases/edits/arabella/formant_down250.json",
+   "args": []
+  },
+  {
+   "input": "arabella",
+   "case": "formant_up500",
+   "edits": "cases/edits/arabella/formant_up500.json",
+   "args": []
+  },
+  {
+   "input": "arabella",
+   "case": "pitch_down2_modulation50_drift50_formant_up500",
+   "edits": "cases/edits/arabella/pitch_down2_modulation50_drift50_formant_up500.json",
+   "args": []
+  },
+  {
+   "input": "arabella",
+   "case": "pitch_center50_drift0",
+   "args": [
+    "--pitch-center",
+    "50",
+    "--pitch-drift",
+    "0"
+   ]
+  },
+  {
+   "input": "arabella",
+   "case": "pitch_center50_drift50",
+   "args": [
+    "--pitch-center",
+    "50",
+    "--pitch-drift",
+    "50"
+   ]
+  },
+  {
+   "input": "arabella",
+   "case": "pitch_center100_drift0",
+   "args": [
+    "--pitch-center",
+    "100",
+    "--pitch-drift",
+    "0"
+   ]
+  },
+  {
+   "input": "arabella",
+   "case": "pitch_center100_drift100",
+   "args": [
+    "--pitch-center",
+    "100",
+    "--pitch-drift",
+    "100"
+   ]
+  },
+  {
+   "input": "arabella",
+   "case": "pitch_center0_drift50",
+   "args": [
+    "--pitch-center",
+    "0",
+    "--pitch-drift",
+    "50"
+   ]
+  },
+  {
+   "input": "arabella",
+   "case": "pitch_center0_drift100",
+   "args": [
+    "--pitch-center",
+    "0",
+    "--pitch-drift",
+    "100"
+   ]
+  },
+  {
+   "input": "arabella",
+   "case": "pitch_center100_drift0_snap_to_key",
+   "args": [
+    "--pitch-center",
+    "100",
+    "--pitch-drift",
+    "0",
+    "--snap-to-key"
+   ]
+  },
+  {
+   "input": "arabella",
+   "case": "leveling_loud100",
+   "args": [
+    "--leveling-loud",
+    "100"
+   ]
+  },
+  {
+   "input": "arabella",
+   "case": "leveling_loud50",
+   "args": [
+    "--leveling-loud",
+    "50"
+   ]
+  },
+  {
+   "input": "arabella",
+   "case": "leveling_quiet100",
+   "args": [
+    "--leveling-quiet",
+    "100"
+   ]
+  },
+  {
+   "input": "arabella",
+   "case": "leveling_quiet50",
+   "args": [
+    "--leveling-quiet",
+    "50"
+   ]
+  },
+  {
+   "input": "arabella",
+   "case": "quantize16_100",
+   "args": [
+    "--quantize",
+    "1/16:100"
+   ]
+  },
+  {
+   "input": "arabella",
+   "case": "quantize16_50",
+   "args": [
+    "--quantize",
+    "1/16:50"
+   ]
+  },
+  {
+   "input": "arabella",
+   "case": "quantize_auto100",
+   "args": [
+    "--quantize",
+    "auto:100"
+   ]
+  },
+  {
+   "input": "arabella",
+   "case": "attack_speed_up25",
+   "args": [
+    "--attack-speed",
+    "25"
+   ]
+  },
+  {
+   "input": "arabella",
+   "case": "attack_speed_up50",
+   "args": [
+    "--attack-speed",
+    "50"
+   ]
+  },
+  {
+   "input": "arabella",
+   "case": "attack_speed_up75",
+   "args": [
+    "--attack-speed",
+    "75"
+   ]
+  },
+  {
+   "input": "arabella",
+   "case": "attack_speed_down50",
+   "args": [
+    "--attack-speed",
+    "-50"
+   ]
+  },
+  {
+   "input": "arabella",
+   "case": "attack_speed_up50_one_note",
+   "args": [
+    "--attack-speed",
+    "50",
+    "--attack-notes",
+    "2"
+   ]
+  },
+  {
+   "input": "arabella",
+   "case": "fade_in",
+   "args": [
+    "--fade-in"
+   ]
+  },
+  {
+   "input": "arabella",
+   "case": "fade_out",
+   "args": [
+    "--fade-out"
+   ]
+  },
+  {
+   "input": "arabella",
+   "case": "sibilant_up100",
+   "args": [
+    "--sibilant",
+    "100"
+   ]
+  },
+  {
+   "input": "arabella",
+   "case": "sibilant_down100",
+   "args": [
+    "--sibilant",
+    "-100"
+   ]
+  },
+  {
+   "input": "miguel",
+   "case": "pitch_up3",
+   "edits": "cases/edits/miguel/pitch_up3.json",
+   "args": []
+  },
+  {
+   "input": "miguel",
+   "case": "modulation0",
+   "edits": "cases/edits/miguel/modulation0.json",
+   "args": []
+  },
+  {
+   "input": "miguel",
+   "case": "drift0",
+   "edits": "cases/edits/miguel/drift0.json",
+   "args": []
+  },
+  {
+   "input": "miguel",
+   "case": "formant_down250",
+   "edits": "cases/edits/miguel/formant_down250.json",
+   "args": []
+  },
+  {
+   "input": "miguel",
+   "case": "pitch_center100_drift0",
+   "args": [
+    "--pitch-center",
+    "100",
+    "--pitch-drift",
+    "0"
+   ]
+  },
+  {
+   "input": "miguel",
+   "case": "flags_pitch_up3",
+   "given_timeline": true,
+   "args": [
+    "--pitch",
+    "3"
+   ]
+  },
+  {
+   "input": "miguel",
+   "case": "flags_modulation0",
+   "given_timeline": true,
+   "args": [
+    "--modulation",
+    "0"
+   ]
+  },
+  {
+   "input": "miguel",
+   "case": "flags_drift0",
+   "given_timeline": true,
+   "args": [
+    "--drift",
+    "0"
+   ]
+  },
+  {
+   "input": "miguel",
+   "case": "flags_formant_down250",
+   "given_timeline": true,
+   "args": [
+    "--formant",
+    "-250"
+   ]
+  },
+  {
+   "input": "tone_a2_110hz",
+   "case": "formant_up250",
+   "edits": "cases/edits/tone_a2_110hz/formant_up250.json",
+   "args": []
+  },
+  {
+   "input": "tone_a2_110hz",
+   "case": "pitch_up3",
+   "edits": "cases/edits/tone_a2_110hz/pitch_up3.json",
+   "args": []
+  },
+  {
+   "input": "tone_a2_110hz",
+   "case": "pitch_up3_formant_down300",
+   "edits": "cases/edits/tone_a2_110hz/pitch_up3_formant_down300.json",
+   "args": []
+  },
+  {
+   "input": "tone_a3_220hz",
+   "case": "formant_up250",
+   "edits": "cases/edits/tone_a3_220hz/formant_up250.json",
+   "args": []
+  },
+  {
+   "input": "tone_a3_220hz",
+   "case": "pitch_up3",
+   "edits": "cases/edits/tone_a3_220hz/pitch_up3.json",
+   "args": []
+  },
+  {
+   "input": "tone_a3_220hz",
+   "case": "pitch_up3_formant_down300",
+   "edits": "cases/edits/tone_a3_220hz/pitch_up3_formant_down300.json",
+   "args": []
+  }
+ ]
+}

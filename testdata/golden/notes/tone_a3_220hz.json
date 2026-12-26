@@ -1,0 +1,85 @@
+{
+  "schema_version": 4,
+  "notes": [
+    {
+      "index": 0,
+      "start": 0,
+      "count": 12032,
+      "start_s": 0.0,
+      "duration_s": 0.25066666666666665,
+      "silent": true,
+      "pitch_cents": null,
+      "midi": null,
+      "note": null,
+      "cents_offset": null,
+      "quick_pitch_cents": null,
+      "anchor": 0,
+      "release": 12032,
+      "pitch_relevance": 0,
+      "voice_onset": null,
+      "arrival": null,
+      "attack": null,
+      "formants": null,
+      "sibilant": {
+        "start_sibilant_end": null,
+        "end_sibilant_start": null,
+        "suggested_start_sibilant_end": null,
+        "wholly_sibilant": false,
+        "has_sibilant_item": false,
+        "start_sibilant_centroid_hz": null,
+        "end_sibilant_centroid_hz": null,
+        "wholly_sibilant_centroid_hz": null
+      },
+      "split_from_pitch": false,
+      "split_from_breath": false
+    },
+    {
+      "index": 1,
+      "start": 12032,
+      "count": 155968,
+      "start_s": 0.25066666666666665,
+      "duration_s": 3.2493333333333334,
+      "silent": false,
+      "pitch_cents": 5701.0,
+      "midi": 57.01,
+      "note": "A3",
+      "cents_offset": 1.0,
+      "quick_pitch_cents": 5701.461974864424,
+      "anchor": 120,
+      "release": 155968,
+      "pitch_relevance": 48032,
+      "voice_onset": 267,
+      "arrival": 267,
+      "attack": {
+        "start": 12032,
+        "count": 2304,
+        "position": 12152
+      },
+      "formants": null,
+      "sibilant": {
+        "start_sibilant_end": null,
+        "end_sibilant_start": null,
+        "suggested_start_sibilant_end": null,
+        "wholly_sibilant": false,
+        "has_sibilant_item": false,
+        "start_sibilant_centroid_hz": null,
+        "end_sibilant_centroid_hz": null,
+        "wholly_sibilant_centroid_hz": null
+      },
+      "split_from_pitch": false,
+      "split_from_breath": false
+    }
+  ],
+  "audio_sha256": "4d5aa8335336548dcce27c40e1441afe0745c2f680609e68fa87694d748232a5",
+  "sr": 48000,
+  "n_samples": 168000,
+  "duration_s": 3.5,
+  "n_notes": 2,
+  "context": {
+    "tuning_anchor": 6001.0,
+    "tuning_cents_from_a440": 1.0,
+    "tempo_bpm": null,
+    "key": "A Minor",
+    "tempo": null
+  }
+}

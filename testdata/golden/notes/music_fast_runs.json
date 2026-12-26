@@ -1,0 +1,1533 @@
+{
+  "schema_version": 4,
+  "notes": [
+    {
+      "index": 0,
+      "start": 0,
+      "count": 15295,
+      "start_s": 0.0,
+      "duration_s": 0.31864583333333335,
+      "silent": true,
+      "pitch_cents": null,
+      "midi": null,
+      "note": null,
+      "cents_offset": null,
+      "quick_pitch_cents": null,
+      "anchor": 0,
+      "release": 15295,
+      "pitch_relevance": 0,
+      "voice_onset": null,
+      "arrival": null,
+      "attack": null,
+      "formants": null,
+      "sibilant": {
+        "start_sibilant_end": null,
+        "end_sibilant_start": null,
+        "suggested_start_sibilant_end": null,
+        "wholly_sibilant": false,
+        "has_sibilant_item": false,
+        "start_sibilant_centroid_hz": null,
+        "end_sibilant_centroid_hz": null,
+        "wholly_sibilant_centroid_hz": null
+      },
+      "split_from_pitch": false,
+      "split_from_breath": false
+    },
+    {
+      "index": 1,
+      "start": 15295,
+      "count": 11698,
+      "start_s": 0.31864583333333335,
+      "duration_s": 0.24370833333333333,
+      "silent": false,
+      "pitch_cents": 7099.0,
+      "midi": 70.99,
+      "note": "B4",
+      "cents_offset": -1.0,
+      "quick_pitch_cents": 7096.8856601587995,
+      "anchor": 120,
+      "release": 11698,
+      "pitch_relevance": 6122,
+      "voice_onset": 705,
+      "arrival": 2011,
+      "attack": {
+        "start": 15295,
+        "count": 2304,
+        "position": 15415
+      },
+      "formants": {
+        "f1_hz": 972.0,
+        "f2_hz": 1470.0,
+        "f3_hz": 3495.0
+      },
+      "sibilant": {
+        "start_sibilant_end": null,
+        "end_sibilant_start": null,
+        "suggested_start_sibilant_end": null,
+        "wholly_sibilant": false,
+        "has_sibilant_item": false,
+        "start_sibilant_centroid_hz": null,
+        "end_sibilant_centroid_hz": null,
+        "wholly_sibilant_centroid_hz": null
+      },
+      "split_from_pitch": false,
+      "split_from_breath": false
+    },
+    {
+      "index": 2,
+      "start": 26993,
+      "count": 22640,
+      "start_s": 0.5623541666666667,
+      "duration_s": 0.4716666666666667,
+      "silent": false,
+      "pitch_cents": 7448.0,
+      "midi": 74.48,
+      "note": "D5",
+      "cents_offset": 48.0,
+      "quick_pitch_cents": 7448.0,
+      "anchor": 0,
+      "release": 22640,
+      "pitch_relevance": 11102,
+      "voice_onset": 0,
+      "arrival": 436,
+      "attack": null,
+      "formants": {
+        "f1_hz": 984.0,
+        "f2_hz": 1480.0,
+        "f3_hz": 3385.0
+      },
+      "sibilant": {
+        "start_sibilant_end": null,
+        "end_sibilant_start": null,
+        "suggested_start_sibilant_end": null,
+        "wholly_sibilant": false,
+        "has_sibilant_item": false,
+        "start_sibilant_centroid_hz": null,
+        "end_sibilant_centroid_hz": null,
+        "wholly_sibilant_centroid_hz": null
+      },
+      "split_from_pitch": false,
+      "split_from_breath": false
+    },
+    {
+      "index": 3,
+      "start": 49633,
+      "count": 9469,
+      "start_s": 1.0340208333333334,
+      "duration_s": 0.19727083333333334,
+      "silent": false,
+      "pitch_cents": 7031.0,
+      "midi": 70.31,
+      "note": "A#4",
+      "cents_offset": 31.0,
+      "quick_pitch_cents": 7028.654507367121,
+      "anchor": 0,
+      "release": 9469,
+      "pitch_relevance": 4789,
+      "voice_onset": 0,
+      "arrival": 217,
+      "attack": null,
+      "formants": {
+        "f1_hz": 478.0,
+        "f2_hz": 2370.0,
+        "f3_hz": 3159.0
+      },
+      "sibilant": {
+        "start_sibilant_end": null,
+        "end_sibilant_start": null,
+        "suggested_start_sibilant_end": null,
+        "wholly_sibilant": false,
+        "has_sibilant_item": false,
+        "start_sibilant_centroid_hz": null,
+        "end_sibilant_centroid_hz": null,
+        "wholly_sibilant_centroid_hz": null
+      },
+      "split_from_pitch": false,
+      "split_from_breath": false
+    },
+    {
+      "index": 4,
+      "start": 59102,
+      "count": 12854,
+      "start_s": 1.2312916666666667,
+      "duration_s": 0.26779166666666665,
+      "silent": false,
+      "pitch_cents": 6971.0,
+      "midi": 69.71,
+      "note": "A#4",
+      "cents_offset": -29.0,
+      "quick_pitch_cents": 6983.474318056673,
+      "anchor": 0,
+      "release": 12854,
+      "pitch_relevance": 5664,
+      "voice_onset": 0,
+      "arrival": 2939,
+      "attack": null,
+      "formants": {
+        "f1_hz": 900.0,
+        "f2_hz": 1444.0,
+        "f3_hz": 3233.0
+      },
+      "sibilant": {
+        "start_sibilant_end": null,
+        "end_sibilant_start": 10558,
+        "suggested_start_sibilant_end": null,
+        "wholly_sibilant": false,
+        "has_sibilant_item": true,
+        "start_sibilant_centroid_hz": null,
+        "end_sibilant_centroid_hz": 1406.0,
+        "wholly_sibilant_centroid_hz": null
+      },
+      "split_from_pitch": false,
+      "split_from_breath": false
+    },
+    {
+      "index": 5,
+      "start": 71956,
+      "count": 12071,
+      "start_s": 1.4990833333333333,
+      "duration_s": 0.25147916666666664,
+      "silent": false,
+      "pitch_cents": 6927.0,
+      "midi": 69.27,
+      "note": "A4",
+      "cents_offset": 27.0,
+      "quick_pitch_cents": 6987.487771604853,
+      "anchor": 0,
+      "release": 12071,
+      "pitch_relevance": 5872,
+      "voice_onset": 751,
+      "arrival": 6411,
+      "attack": null,
+      "formants": {
+        "f1_hz": 863.0,
+        "f2_hz": 1535.0,
+        "f3_hz": 3049.0
+      },
+      "sibilant": {
+        "start_sibilant_end": null,
+        "end_sibilant_start": null,
+        "suggested_start_sibilant_end": null,
+        "wholly_sibilant": false,
+        "has_sibilant_item": false,
+        "start_sibilant_centroid_hz": null,
+        "end_sibilant_centroid_hz": null,
+        "wholly_sibilant_centroid_hz": null
+      },
+      "split_from_pitch": false,
+      "split_from_breath": false
+    },
+    {
+      "index": 6,
+      "start": 84027,
+      "count": 29714,
+      "start_s": 1.7505625,
+      "duration_s": 0.6190416666666667,
+      "silent": false,
+      "pitch_cents": 6686.0,
+      "midi": 66.86,
+      "note": "G4",
+      "cents_offset": -14.0,
+      "quick_pitch_cents": 6686.0,
+      "anchor": 0,
+      "release": 29714,
+      "pitch_relevance": 16435,
+      "voice_onset": 0,
+      "arrival": 0,
+      "attack": null,
+      "formants": {
+        "f1_hz": 728.0,
+        "f2_hz": 1451.0,
+        "f3_hz": 3120.0
+      },
+      "sibilant": {
+        "start_sibilant_end": null,
+        "end_sibilant_start": null,
+        "suggested_start_sibilant_end": null,
+        "wholly_sibilant": false,
+        "has_sibilant_item": false,
+        "start_sibilant_centroid_hz": null,
+        "end_sibilant_centroid_hz": null,
+        "wholly_sibilant_centroid_hz": null
+      },
+      "split_from_pitch": false,
+      "split_from_breath": false
+    },
+    {
+      "index": 7,
+      "start": 113741,
+      "count": 14041,
+      "start_s": 2.3696041666666665,
+      "duration_s": 0.29252083333333334,
+      "silent": false,
+      "pitch_cents": 6444.0,
+      "midi": 64.44,
+      "note": "E4",
+      "cents_offset": 44.0,
+      "quick_pitch_cents": 6415.259350512179,
+      "anchor": 0,
+      "release": 14041,
+      "pitch_relevance": 7837,
+      "voice_onset": 0,
+      "arrival": 5443,
+      "attack": null,
+      "formants": {
+        "f1_hz": 634.0,
+        "f2_hz": 1031.0,
+        "f3_hz": 3205.0
+      },
+      "sibilant": {
+        "start_sibilant_end": null,
+        "end_sibilant_start": null,
+        "suggested_start_sibilant_end": null,
+        "wholly_sibilant": false,
+        "has_sibilant_item": false,
+        "start_sibilant_centroid_hz": null,
+        "end_sibilant_centroid_hz": null,
+        "wholly_sibilant_centroid_hz": null
+      },
+      "split_from_pitch": false,
+      "split_from_breath": false
+    },
+    {
+      "index": 8,
+      "start": 127782,
+      "count": 10557,
+      "start_s": 2.662125,
+      "duration_s": 0.2199375,
+      "silent": false,
+      "pitch_cents": 7073.0,
+      "midi": 70.73,
+      "note": "B4",
+      "cents_offset": -27.0,
+      "quick_pitch_cents": 7107.87760083473,
+      "anchor": 0,
+      "release": 10557,
+      "pitch_relevance": 5115,
+      "voice_onset": 0,
+      "arrival": 5116,
+      "attack": null,
+      "formants": {
+        "f1_hz": 564.0,
+        "f2_hz": 1078.0,
+        "f3_hz": 3220.0
+      },
+      "sibilant": {
+        "start_sibilant_end": null,
+        "end_sibilant_start": null,
+        "suggested_start_sibilant_end": null,
+        "wholly_sibilant": false,
+        "has_sibilant_item": false,
+        "start_sibilant_centroid_hz": null,
+        "end_sibilant_centroid_hz": null,
+        "wholly_sibilant_centroid_hz": null
+      },
+      "split_from_pitch": false,
+      "split_from_breath": false
+    },
+    {
+      "index": 9,
+      "start": 138339,
+      "count": 11898,
+      "start_s": 2.8820625,
+      "duration_s": 0.247875,
+      "silent": false,
+      "pitch_cents": 7135.0,
+      "midi": 71.35,
+      "note": "B4",
+      "cents_offset": 35.0,
+      "quick_pitch_cents": 7155.216803511723,
+      "anchor": 120,
+      "release": 11898,
+      "pitch_relevance": 4585,
+      "voice_onset": 1,
+      "arrival": 5226,
+      "attack": {
+        "start": 138339,
+        "count": 2304,
+        "position": 138459
+      },
+      "formants": {
+        "f1_hz": 703.0,
+        "f2_hz": 1910.0,
+        "f3_hz": 2831.0
+      },
+      "sibilant": {
+        "start_sibilant_end": null,
+        "end_sibilant_start": null,
+        "suggested_start_sibilant_end": null,
+        "wholly_sibilant": false,
+        "has_sibilant_item": false,
+        "start_sibilant_centroid_hz": null,
+        "end_sibilant_centroid_hz": null,
+        "wholly_sibilant_centroid_hz": null
+      },
+      "split_from_pitch": false,
+      "split_from_breath": false
+    },
+    {
+      "index": 10,
+      "start": 150237,
+      "count": 11579,
+      "start_s": 3.1299375,
+      "duration_s": 0.24122916666666666,
+      "silent": false,
+      "pitch_cents": 7061.0,
+      "midi": 70.61,
+      "note": "B4",
+      "cents_offset": -39.0,
+      "quick_pitch_cents": 7059.512799748243,
+      "anchor": 120,
+      "release": 11579,
+      "pitch_relevance": 3463,
+      "voice_onset": 0,
+      "arrival": 0,
+      "attack": {
+        "start": 150237,
+        "count": 2304,
+        "position": 150357
+      },
+      "formants": {
+        "f1_hz": 495.0,
+        "f2_hz": 2401.0,
+        "f3_hz": 2924.0
+      },
+      "sibilant": {
+        "start_sibilant_end": null,
+        "end_sibilant_start": 6095,
+        "suggested_start_sibilant_end": null,
+        "wholly_sibilant": false,
+        "has_sibilant_item": true,
+        "start_sibilant_centroid_hz": null,
+        "end_sibilant_centroid_hz": 7814.0,
+        "wholly_sibilant_centroid_hz": null
+      },
+      "split_from_pitch": false,
+      "split_from_breath": false
+    },
+    {
+      "index": 11,
+      "start": 161816,
+      "count": 11702,
+      "start_s": 3.371166666666667,
+      "duration_s": 0.24379166666666666,
+      "silent": false,
+      "pitch_cents": 6917.0,
+      "midi": 69.17,
+      "note": "A4",
+      "cents_offset": 17.0,
+      "quick_pitch_cents": 6907.557290497077,
+      "anchor": 120,
+      "release": 11702,
+      "pitch_relevance": 3062,
+      "voice_onset": 143,
+      "arrival": 687,
+      "attack": {
+        "start": 161816,
+        "count": 2304,
+        "position": 161936
+      },
+      "formants": {
+        "f1_hz": 868.0,
+        "f2_hz": 1345.0,
+        "f3_hz": 3153.0
+      },
+      "sibilant": {
+        "start_sibilant_end": null,
+        "end_sibilant_start": 6204,
+        "suggested_start_sibilant_end": null,
+        "wholly_sibilant": false,
+        "has_sibilant_item": true,
+        "start_sibilant_centroid_hz": null,
+        "end_sibilant_centroid_hz": 8861.0,
+        "wholly_sibilant_centroid_hz": null
+      },
+      "split_from_pitch": false,
+      "split_from_breath": false
+    },
+    {
+      "index": 12,
+      "start": 173518,
+      "count": 10972,
+      "start_s": 3.6149583333333335,
+      "duration_s": 0.22858333333333333,
+      "silent": false,
+      "pitch_cents": 6826.0,
+      "midi": 68.26,
+      "note": "G#4",
+      "cents_offset": 26.0,
+      "quick_pitch_cents": 6810.818430372964,
+      "anchor": 120,
+      "release": 10972,
+      "pitch_relevance": 4997,
+      "voice_onset": 196,
+      "arrival": 523,
+      "attack": {
+        "start": 173518,
+        "count": 2304,
+        "position": 173638
+      },
+      "formants": {
+        "f1_hz": 544.0,
+        "f2_hz": 1235.0,
+        "f3_hz": 3143.0
+      },
+      "sibilant": {
+        "start_sibilant_end": null,
+        "end_sibilant_start": null,
+        "suggested_start_sibilant_end": null,
+        "wholly_sibilant": false,
+        "has_sibilant_item": false,
+        "start_sibilant_centroid_hz": null,
+        "end_sibilant_centroid_hz": null,
+        "wholly_sibilant_centroid_hz": null
+      },
+      "split_from_pitch": false,
+      "split_from_breath": false
+    },
+    {
+      "index": 13,
+      "start": 184490,
+      "count": 13120,
+      "start_s": 3.843541666666667,
+      "duration_s": 0.2733333333333333,
+      "silent": false,
+      "pitch_cents": 6720.0,
+      "midi": 67.2,
+      "note": "G4",
+      "cents_offset": 20.0,
+      "quick_pitch_cents": 6754.9374522749185,
+      "anchor": 0,
+      "release": 13120,
+      "pitch_relevance": 5421,
+      "voice_onset": 0,
+      "arrival": 4571,
+      "attack": null,
+      "formants": {
+        "f1_hz": 817.0,
+        "f2_hz": 1279.0,
+        "f3_hz": 3240.0
+      },
+      "sibilant": {
+        "start_sibilant_end": null,
+        "end_sibilant_start": null,
+        "suggested_start_sibilant_end": null,
+        "wholly_sibilant": false,
+        "has_sibilant_item": false,
+        "start_sibilant_centroid_hz": null,
+        "end_sibilant_centroid_hz": null,
+        "wholly_sibilant_centroid_hz": null
+      },
+      "split_from_pitch": false,
+      "split_from_breath": false
+    },
+    {
+      "index": 14,
+      "start": 197610,
+      "count": 14678,
+      "start_s": 4.116875,
+      "duration_s": 0.3057916666666667,
+      "silent": false,
+      "pitch_cents": 6532.0,
+      "midi": 65.32,
+      "note": "F4",
+      "cents_offset": 32.0,
+      "quick_pitch_cents": 6531.483793984803,
+      "anchor": 120,
+      "release": 14678,
+      "pitch_relevance": 6025,
+      "voice_onset": 50,
+      "arrival": 1138,
+      "attack": {
+        "start": 197610,
+        "count": 2304,
+        "position": 197730
+      },
+      "formants": {
+        "f1_hz": 358.0,
+        "f2_hz": 2394.0,
+        "f3_hz": 2978.0
+      },
+      "sibilant": {
+        "start_sibilant_end": null,
+        "end_sibilant_start": null,
+        "suggested_start_sibilant_end": null,
+        "wholly_sibilant": false,
+        "has_sibilant_item": false,
+        "start_sibilant_centroid_hz": null,
+        "end_sibilant_centroid_hz": null,
+        "wholly_sibilant_centroid_hz": null
+      },
+      "split_from_pitch": false,
+      "split_from_breath": false
+    },
+    {
+      "index": 15,
+      "start": 212288,
+      "count": 30204,
+      "start_s": 4.422666666666666,
+      "duration_s": 0.62925,
+      "silent": false,
+      "pitch_cents": 6384.0,
+      "midi": 63.84,
+      "note": "E4",
+      "cents_offset": -16.0,
+      "quick_pitch_cents": 6384.0,
+      "anchor": 240,
+      "release": 30204,
+      "pitch_relevance": 14016,
+      "voice_onset": 0,
+      "arrival": 1154,
+      "attack": {
+        "start": 212336,
+        "count": 2304,
+        "position": 212528
+      },
+      "formants": {
+        "f1_hz": 588.0,
+        "f2_hz": 1008.0,
+        "f3_hz": 3243.0
+      },
+      "sibilant": {
+        "start_sibilant_end": null,
+        "end_sibilant_start": null,
+        "suggested_start_sibilant_end": null,
+        "wholly_sibilant": false,
+        "has_sibilant_item": false,
+        "start_sibilant_centroid_hz": null,
+        "end_sibilant_centroid_hz": null,
+        "wholly_sibilant_centroid_hz": null
+      },
+      "split_from_pitch": false,
+      "split_from_breath": false
+    },
+    {
+      "index": 16,
+      "start": 242492,
+      "count": 9045,
+      "start_s": 5.051916666666667,
+      "duration_s": 0.1884375,
+      "silent": false,
+      "pitch_cents": 7548.0,
+      "midi": 75.48,
+      "note": "D#5",
+      "cents_offset": 48.0,
+      "quick_pitch_cents": 7554.26017827176,
+      "anchor": 0,
+      "release": 9045,
+      "pitch_relevance": 5122,
+      "voice_onset": 1318,
+      "arrival": 2515,
+      "attack": null,
+      "formants": {
+        "f1_hz": 733.0,
+        "f2_hz": 1320.0,
+        "f3_hz": 3315.0
+      },
+      "sibilant": {
+        "start_sibilant_end": null,
+        "end_sibilant_start": null,
+        "suggested_start_sibilant_end": null,
+        "wholly_sibilant": false,
+        "has_sibilant_item": false,
+        "start_sibilant_centroid_hz": null,
+        "end_sibilant_centroid_hz": null,
+        "wholly_sibilant_centroid_hz": null
+      },
+      "split_from_pitch": false,
+      "split_from_breath": false
+    },
+    {
+      "index": 17,
+      "start": 251537,
+      "count": 17555,
+      "start_s": 5.240354166666667,
+      "duration_s": 0.36572916666666666,
+      "silent": false,
+      "pitch_cents": 7369.0,
+      "midi": 73.69,
+      "note": "D5",
+      "cents_offset": -31.0,
+      "quick_pitch_cents": 7349.089930878327,
+      "anchor": 0,
+      "release": 17555,
+      "pitch_relevance": 7633,
+      "voice_onset": 0,
+      "arrival": 2939,
+      "attack": null,
+      "formants": {
+        "f1_hz": 629.0,
+        "f2_hz": 2124.0,
+        "f3_hz": 3376.0
+      },
+      "sibilant": {
+        "start_sibilant_end": null,
+        "end_sibilant_start": null,
+        "suggested_start_sibilant_end": null,
+        "wholly_sibilant": false,
+        "has_sibilant_item": false,
+        "start_sibilant_centroid_hz": null,
+        "end_sibilant_centroid_hz": null,
+        "wholly_sibilant_centroid_hz": null
+      },
+      "split_from_pitch": false,
+      "split_from_breath": false
+    },
+    {
+      "index": 18,
+      "start": 269092,
+      "count": 8894,
+      "start_s": 5.606083333333333,
+      "duration_s": 0.18529166666666666,
+      "silent": false,
+      "pitch_cents": 7257.0,
+      "midi": 72.57,
+      "note": "C#5",
+      "cents_offset": -43.0,
+      "quick_pitch_cents": 7218.502154714659,
+      "anchor": 133,
+      "release": 8894,
+      "pitch_relevance": 4447,
+      "voice_onset": 0,
+      "arrival": 0,
+      "attack": {
+        "start": 269092,
+        "count": 2304,
+        "position": 269225
+      },
+      "formants": {
+        "f1_hz": 1019.0,
+        "f2_hz": 1579.0,
+        "f3_hz": 3138.0
+      },
+      "sibilant": {
+        "start_sibilant_end": null,
+        "end_sibilant_start": null,
+        "suggested_start_sibilant_end": null,
+        "wholly_sibilant": false,
+        "has_sibilant_item": false,
+        "start_sibilant_centroid_hz": null,
+        "end_sibilant_centroid_hz": null,
+        "wholly_sibilant_centroid_hz": null
+      },
+      "split_from_pitch": false,
+      "split_from_breath": false
+    },
+    {
+      "index": 19,
+      "start": 277986,
+      "count": 9850,
+      "start_s": 5.791375,
+      "duration_s": 0.20520833333333333,
+      "silent": false,
+      "pitch_cents": 7160.0,
+      "midi": 71.6,
+      "note": "C5",
+      "cents_offset": -40.0,
+      "quick_pitch_cents": 7110.608219076284,
+      "anchor": 0,
+      "release": 9850,
+      "pitch_relevance": 4706,
+      "voice_onset": 0,
+      "arrival": 5007,
+      "attack": null,
+      "formants": {
+        "f1_hz": 516.0,
+        "f2_hz": 2386.0,
+        "f3_hz": 3040.0
+      },
+      "sibilant": {
+        "start_sibilant_end": null,
+        "end_sibilant_start": null,
+        "suggested_start_sibilant_end": null,
+        "wholly_sibilant": false,
+        "has_sibilant_item": false,
+        "start_sibilant_centroid_hz": null,
+        "end_sibilant_centroid_hz": null,
+        "wholly_sibilant_centroid_hz": null
+      },
+      "split_from_pitch": false,
+      "split_from_breath": false
+    },
+    {
+      "index": 20,
+      "start": 287836,
+      "count": 10940,
+      "start_s": 5.996583333333334,
+      "duration_s": 0.22791666666666666,
+      "silent": false,
+      "pitch_cents": 7041.0,
+      "midi": 70.41,
+      "note": "A#4",
+      "cents_offset": 41.0,
+      "quick_pitch_cents": 7027.58646211499,
+      "anchor": 1426,
+      "release": 10940,
+      "pitch_relevance": 5632,
+      "voice_onset": 1144,
+      "arrival": 1688,
+      "attack": {
+        "start": 289070,
+        "count": 2304,
+        "position": 289262
+      },
+      "formants": {
+        "f1_hz": 931.0,
+        "f2_hz": 1524.0,
+        "f3_hz": 3201.0
+      },
+      "sibilant": {
+        "start_sibilant_end": null,
+        "end_sibilant_start": null,
+        "suggested_start_sibilant_end": null,
+        "wholly_sibilant": false,
+        "has_sibilant_item": false,
+        "start_sibilant_centroid_hz": null,
+        "end_sibilant_centroid_hz": null,
+        "wholly_sibilant_centroid_hz": null
+      },
+      "split_from_pitch": false,
+      "split_from_breath": false
+    },
+    {
+      "index": 21,
+      "start": 298776,
+      "count": 12620,
+      "start_s": 6.2245,
+      "duration_s": 0.2629166666666667,
+      "silent": false,
+      "pitch_cents": 6843.0,
+      "midi": 68.43,
+      "note": "G#4",
+      "cents_offset": 43.0,
+      "quick_pitch_cents": 6861.093773541122,
+      "anchor": 0,
+      "release": 12620,
+      "pitch_relevance": 5875,
+      "voice_onset": 0,
+      "arrival": 108,
+      "attack": null,
+      "formants": {
+        "f1_hz": 438.0,
+        "f2_hz": 2215.0,
+        "f3_hz": 2850.0
+      },
+      "sibilant": {
+        "start_sibilant_end": null,
+        "end_sibilant_start": null,
+        "suggested_start_sibilant_end": null,
+        "wholly_sibilant": false,
+        "has_sibilant_item": false,
+        "start_sibilant_centroid_hz": null,
+        "end_sibilant_centroid_hz": null,
+        "wholly_sibilant_centroid_hz": null
+      },
+      "split_from_pitch": false,
+      "split_from_breath": false
+    },
+    {
+      "index": 22,
+      "start": 311396,
+      "count": 14046,
+      "start_s": 6.487416666666666,
+      "duration_s": 0.292625,
+      "silent": false,
+      "pitch_cents": 6774.0,
+      "midi": 67.74,
+      "note": "G#4",
+      "cents_offset": -26.0,
+      "quick_pitch_cents": 6778.777789672614,
+      "anchor": 352,
+      "release": 14046,
+      "pitch_relevance": 8820,
+      "voice_onset": 1965,
+      "arrival": 2291,
+      "attack": {
+        "start": 311556,
+        "count": 2304,
+        "position": 311748
+      },
+      "formants": {
+        "f1_hz": 831.0,
+        "f2_hz": 1487.0,
+        "f3_hz": 3201.0
+      },
+      "sibilant": {
+        "start_sibilant_end": null,
+        "end_sibilant_start": null,
+        "suggested_start_sibilant_end": null,
+        "wholly_sibilant": false,
+        "has_sibilant_item": false,
+        "start_sibilant_centroid_hz": null,
+        "end_sibilant_centroid_hz": null,
+        "wholly_sibilant_centroid_hz": null
+      },
+      "split_from_pitch": false,
+      "split_from_breath": false
+    },
+    {
+      "index": 23,
+      "start": 325442,
+      "count": 34057,
+      "start_s": 6.7800416666666665,
+      "duration_s": 0.7095208333333334,
+      "silent": false,
+      "pitch_cents": 6654.0,
+      "midi": 66.54,
+      "note": "G4",
+      "cents_offset": -46.0,
+      "quick_pitch_cents": 6654.0,
+      "anchor": 0,
+      "release": 34057,
+      "pitch_relevance": 15886,
+      "voice_onset": 0,
+      "arrival": 3592,
+      "attack": null,
+      "formants": {
+        "f1_hz": 739.0,
+        "f2_hz": 1164.0,
+        "f3_hz": 3488.0
+      },
+      "sibilant": {
+        "start_sibilant_end": null,
+        "end_sibilant_start": null,
+        "suggested_start_sibilant_end": null,
+        "wholly_sibilant": false,
+        "has_sibilant_item": false,
+        "start_sibilant_centroid_hz": null,
+        "end_sibilant_centroid_hz": null,
+        "wholly_sibilant_centroid_hz": null
+      },
+      "split_from_pitch": false,
+      "split_from_breath": false
+    },
+    {
+      "index": 24,
+      "start": 359499,
+      "count": 10134,
+      "start_s": 7.4895625,
+      "duration_s": 0.211125,
+      "silent": false,
+      "pitch_cents": 6767.0,
+      "midi": 67.67,
+      "note": "G#4",
+      "cents_offset": -33.0,
+      "quick_pitch_cents": 6756.464518037956,
+      "anchor": 3706,
+      "release": 10134,
+      "pitch_relevance": 6756,
+      "voice_onset": 3821,
+      "arrival": 5236,
+      "attack": {
+        "start": 363013,
+        "count": 2304,
+        "position": 363205
+      },
+      "formants": {
+        "f1_hz": 714.0,
+        "f2_hz": 1385.0,
+        "f3_hz": 3423.0
+      },
+      "sibilant": {
+        "start_sibilant_end": 3701,
+        "end_sibilant_start": null,
+        "suggested_start_sibilant_end": 3701,
+        "wholly_sibilant": false,
+        "has_sibilant_item": true,
+        "start_sibilant_centroid_hz": 5049.0,
+        "end_sibilant_centroid_hz": null,
+        "wholly_sibilant_centroid_hz": null
+      },
+      "split_from_pitch": false,
+      "split_from_breath": false
+    },
+    {
+      "index": 25,
+      "start": 369633,
+      "count": 9284,
+      "start_s": 7.7006875,
+      "duration_s": 0.19341666666666665,
+      "silent": false,
+      "pitch_cents": 7109.0,
+      "midi": 71.09,
+      "note": "B4",
+      "cents_offset": 9.0,
+      "quick_pitch_cents": 7091.42082349077,
+      "anchor": 0,
+      "release": 9284,
+      "pitch_relevance": 2512,
+      "voice_onset": 0,
+      "arrival": 1088,
+      "attack": null,
+      "formants": {
+        "f1_hz": 971.0,
+        "f2_hz": 1515.0,
+        "f3_hz": 3517.0
+      },
+      "sibilant": {
+        "start_sibilant_end": null,
+        "end_sibilant_start": 4898,
+        "suggested_start_sibilant_end": null,
+        "wholly_sibilant": false,
+        "has_sibilant_item": true,
+        "start_sibilant_centroid_hz": null,
+        "end_sibilant_centroid_hz": 1377.0,
+        "wholly_sibilant_centroid_hz": null
+      },
+      "split_from_pitch": false,
+      "split_from_breath": false
+    },
+    {
+      "index": 26,
+      "start": 378917,
+      "count": 6777,
+      "start_s": 7.894104166666667,
+      "duration_s": 0.1411875,
+      "silent": false,
+      "pitch_cents": 6962.0,
+      "midi": 69.62,
+      "note": "A#4",
+      "cents_offset": -38.0,
+      "quick_pitch_cents": 6955.177655373948,
+      "anchor": 768,
+      "release": 6777,
+      "pitch_relevance": 2689,
+      "voice_onset": 947,
+      "arrival": 947,
+      "attack": {
+        "start": 379493,
+        "count": 2304,
+        "position": 379685
+      },
+      "formants": {
+        "f1_hz": 457.0,
+        "f2_hz": 2283.0,
+        "f3_hz": 3177.0
+      },
+      "sibilant": {
+        "start_sibilant_end": null,
+        "end_sibilant_start": null,
+        "suggested_start_sibilant_end": null,
+        "wholly_sibilant": false,
+        "has_sibilant_item": false,
+        "start_sibilant_centroid_hz": null,
+        "end_sibilant_centroid_hz": null,
+        "wholly_sibilant_centroid_hz": null
+      },
+      "split_from_pitch": false,
+      "split_from_breath": false
+    },
+    {
+      "index": 27,
+      "start": 385694,
+      "count": 7189,
+      "start_s": 8.035291666666666,
+      "duration_s": 0.14977083333333333,
+      "silent": false,
+      "pitch_cents": 7069.0,
+      "midi": 70.69,
+      "note": "B4",
+      "cents_offset": -31.0,
+      "quick_pitch_cents": 7053.0066673027395,
+      "anchor": 287,
+      "release": 7189,
+      "pitch_relevance": 3703,
+      "voice_onset": 483,
+      "arrival": 592,
+      "attack": {
+        "start": 385789,
+        "count": 2304,
+        "position": 385981
+      },
+      "formants": {
+        "f1_hz": 692.0,
+        "f2_hz": 1283.0,
+        "f3_hz": 2991.0
+      },
+      "sibilant": {
+        "start_sibilant_end": null,
+        "end_sibilant_start": null,
+        "suggested_start_sibilant_end": null,
+        "wholly_sibilant": false,
+        "has_sibilant_item": false,
+        "start_sibilant_centroid_hz": null,
+        "end_sibilant_centroid_hz": null,
+        "wholly_sibilant_centroid_hz": null
+      },
+      "split_from_pitch": false,
+      "split_from_breath": false
+    },
+    {
+      "index": 28,
+      "start": 392883,
+      "count": 12055,
+      "start_s": 8.1850625,
+      "duration_s": 0.25114583333333335,
+      "silent": false,
+      "pitch_cents": 6928.0,
+      "midi": 69.28,
+      "note": "A4",
+      "cents_offset": 28.0,
+      "quick_pitch_cents": 6895.436994948801,
+      "anchor": 1736,
+      "release": 12055,
+      "pitch_relevance": 4932,
+      "voice_onset": 151,
+      "arrival": 1893,
+      "attack": {
+        "start": 394427,
+        "count": 2304,
+        "position": 394619
+      },
+      "formants": {
+        "f1_hz": 510.0,
+        "f2_hz": 1810.0,
+        "f3_hz": 2762.0
+      },
+      "sibilant": {
+        "start_sibilant_end": null,
+        "end_sibilant_start": null,
+        "suggested_start_sibilant_end": null,
+        "wholly_sibilant": false,
+        "has_sibilant_item": false,
+        "start_sibilant_centroid_hz": null,
+        "end_sibilant_centroid_hz": null,
+        "wholly_sibilant_centroid_hz": null
+      },
+      "split_from_pitch": false,
+      "split_from_breath": false
+    },
+    {
+      "index": 29,
+      "start": 404938,
+      "count": 12944,
+      "start_s": 8.436208333333333,
+      "duration_s": 0.26966666666666667,
+      "silent": false,
+      "pitch_cents": 6825.0,
+      "midi": 68.25,
+      "note": "G#4",
+      "cents_offset": 25.0,
+      "quick_pitch_cents": 6807.315400002584,
+      "anchor": 120,
+      "release": 12944,
+      "pitch_relevance": 3263,
+      "voice_onset": 0,
+      "arrival": 395,
+      "attack": {
+        "start": 404938,
+        "count": 2304,
+        "position": 405058
+      },
+      "formants": {
+        "f1_hz": 428.0,
+        "f2_hz": 2530.0,
+        "f3_hz": 3153.0
+      },
+      "sibilant": {
+        "start_sibilant_end": null,
+        "end_sibilant_start": 5986,
+        "suggested_start_sibilant_end": null,
+        "wholly_sibilant": false,
+        "has_sibilant_item": true,
+        "start_sibilant_centroid_hz": null,
+        "end_sibilant_centroid_hz": 8241.0,
+        "wholly_sibilant_centroid_hz": null
+      },
+      "split_from_pitch": false,
+      "split_from_breath": false
+    },
+    {
+      "index": 30,
+      "start": 417882,
+      "count": 13703,
+      "start_s": 8.705875,
+      "duration_s": 0.2854791666666667,
+      "silent": false,
+      "pitch_cents": 6690.0,
+      "midi": 66.9,
+      "note": "G4",
+      "cents_offset": -10.0,
+      "quick_pitch_cents": 6685.476738565559,
+      "anchor": 120,
+      "release": 13703,
+      "pitch_relevance": 2501,
+      "voice_onset": 0,
+      "arrival": 0,
+      "attack": {
+        "start": 417882,
+        "count": 2304,
+        "position": 418002
+      },
+      "formants": {
+        "f1_hz": 723.0,
+        "f2_hz": 1203.0,
+        "f3_hz": 3527.0
+      },
+      "sibilant": {
+        "start_sibilant_end": null,
+        "end_sibilant_start": 5116,
+        "suggested_start_sibilant_end": null,
+        "wholly_sibilant": false,
+        "has_sibilant_item": true,
+        "start_sibilant_centroid_hz": null,
+        "end_sibilant_centroid_hz": 9093.0,
+        "wholly_sibilant_centroid_hz": null
+      },
+      "split_from_pitch": false,
+      "split_from_breath": false
+    },
+    {
+      "index": 31,
+      "start": 431585,
+      "count": 23412,
+      "start_s": 8.991354166666667,
+      "duration_s": 0.48775,
+      "silent": false,
+      "pitch_cents": 6316.0,
+      "midi": 63.16,
+      "note": "D#4",
+      "cents_offset": 16.0,
+      "quick_pitch_cents": 6346.420509579485,
+      "anchor": 120,
+      "release": 23412,
+      "pitch_relevance": 7296,
+      "voice_onset": 197,
+      "arrival": 197,
+      "attack": {
+        "start": 431585,
+        "count": 2304,
+        "position": 431705
+      },
+      "formants": {
+        "f1_hz": 577.0,
+        "f2_hz": 976.0,
+        "f3_hz": 3312.0
+      },
+      "sibilant": {
+        "start_sibilant_end": null,
+        "end_sibilant_start": null,
+        "suggested_start_sibilant_end": null,
+        "wholly_sibilant": false,
+        "has_sibilant_item": false,
+        "start_sibilant_centroid_hz": null,
+        "end_sibilant_centroid_hz": null,
+        "wholly_sibilant_centroid_hz": null
+      },
+      "split_from_pitch": false,
+      "split_from_breath": false
+    },
+    {
+      "index": 32,
+      "start": 454997,
+      "count": 20112,
+      "start_s": 9.479104166666668,
+      "duration_s": 0.419,
+      "silent": false,
+      "pitch_cents": 6331.0,
+      "midi": 63.31,
+      "note": "D#4",
+      "cents_offset": 31.0,
+      "quick_pitch_cents": 6353.152011783592,
+      "anchor": 120,
+      "release": 20112,
+      "pitch_relevance": 8262,
+      "voice_onset": 187,
+      "arrival": 5738,
+      "attack": {
+        "start": 454997,
+        "count": 2304,
+        "position": 455117
+      },
+      "formants": {
+        "f1_hz": 712.0,
+        "f2_hz": 1450.0,
+        "f3_hz": 3287.0
+      },
+      "sibilant": {
+        "start_sibilant_end": null,
+        "end_sibilant_start": null,
+        "suggested_start_sibilant_end": null,
+        "wholly_sibilant": false,
+        "has_sibilant_item": false,
+        "start_sibilant_centroid_hz": null,
+        "end_sibilant_centroid_hz": null,
+        "wholly_sibilant_centroid_hz": null
+      },
+      "split_from_pitch": false,
+      "split_from_breath": false
+    },
+    {
+      "index": 33,
+      "start": 475109,
+      "count": 4891,
+      "start_s": 9.898104166666666,
+      "duration_s": 0.10189583333333334,
+      "silent": false,
+      "pitch_cents": 6490.0,
+      "midi": 64.9,
+      "note": "F4",
+      "cents_offset": -10.0,
+      "quick_pitch_cents": 6490.697301928763,
+      "anchor": 1551,
+      "release": 4891,
+      "pitch_relevance": 3043,
+      "voice_onset": 1626,
+      "arrival": 1626,
+      "attack": {
+        "start": 476468,
+        "count": 2304,
+        "position": 476660
+      },
+      "formants": {
+        "f1_hz": 352.0,
+        "f2_hz": 2350.0,
+        "f3_hz": 2760.0
+      },
+      "sibilant": {
+        "start_sibilant_end": 1524,
+        "end_sibilant_start": null,
+        "suggested_start_sibilant_end": 1524,
+        "wholly_sibilant": false,
+        "has_sibilant_item": true,
+        "start_sibilant_centroid_hz": 6870.0,
+        "end_sibilant_centroid_hz": null,
+        "wholly_sibilant_centroid_hz": null
+      },
+      "split_from_pitch": false,
+      "split_from_breath": false
+    }
+  ],
+  "audio_sha256": "54a43d1830fb24226eaac4c01a441377df35c727c24eb1f3c4935b3235a73cdf",
+  "sr": 48000,
+  "n_samples": 480000,
+  "duration_s": 10.0,
+  "n_notes": 34,
+  "context": {
+    "tuning_anchor": 6028.0,
+    "tuning_cents_from_a440": 28.0,
+    "tempo_bpm": 117.91647226778348,
+    "key": "F# Minor",
+    "tempo": {
+      "anchors": [
+        [
+          "0",
+          1.532684217848458
+        ],
+        [
+          "1/4",
+          1.659628684585498
+        ],
+        [
+          "1/2",
+          1.7866386482509924
+        ],
+        [
+          "3/4",
+          1.9138487884000936
+        ],
+        [
+          "1",
+          2.041518978981258
+        ],
+        [
+          "5/4",
+          2.1711163202830854
+        ],
+        [
+          "3/2",
+          2.3009222910956657
+        ],
+        [
+          "7/4",
+          2.431116841595617
+        ],
+        [
+          "2",
+          2.561837167949423
+        ],
+        [
+          "9/4",
+          2.6929004768341596
+        ],
+        [
+          "5/2",
+          2.824257074156386
+        ],
+        [
+          "3",
+          3.0873122585394146
+        ],
+        [
+          "13/4",
+          3.2187859239839978
+        ],
+        [
+          "7/2",
+          3.350108266570987
+        ],
+        [
+          "15/4",
+          3.481223820015358
+        ],
+        [
+          "4",
+          3.6120667585938677
+        ],
+        [
+          "17/4",
+          3.7425976300899633
+        ],
+        [
+          "9/2",
+          3.872772147081452
+        ],
+        [
+          "19/4",
+          4.002569292535482
+        ],
+        [
+          "5",
+          4.131956362656285
+        ],
+        [
+          "21/4",
+          4.260913644514744
+        ],
+        [
+          "11/2",
+          4.389411224266488
+        ],
+        [
+          "23/4",
+          4.517428239577663
+        ],
+        [
+          "6",
+          4.644939196350785
+        ],
+        [
+          "25/4",
+          4.77193303495193
+        ],
+        [
+          "13/2",
+          4.898406996647707
+        ],
+        [
+          "27/4",
+          5.0243669372043005
+        ],
+        [
+          "7",
+          5.149819171669684
+        ],
+        [
+          "29/4",
+          5.274767355192568
+        ],
+        [
+          "15/2",
+          5.39921339945971
+        ],
+        [
+          "31/4",
+          5.523157659169384
+        ],
+        [
+          "8",
+          5.64660049122293
+        ],
+        [
+          "33/4",
+          5.769550820270242
+        ],
+        [
+          "17/2",
+          5.892023922685933
+        ],
+        [
+          "35/4",
+          6.014049450290338
+        ],
+        [
+          "9",
+          6.135651788085602
+        ],
+        [
+          "37/4",
+          6.256862536491926
+        ],
+        [
+          "19/2",
+          6.377711419077949
+        ],
+        [
+          "39/4",
+          6.4982377605054085
+        ],
+        [
+          "10",
+          6.618480333012602
+        ],
+        [
+          "41/4",
+          6.7384704417235906
+        ],
+        [
+          "21/2",
+          6.858234277799443
+        ],
+        [
+          "43/4",
+          6.977792824263463
+        ],
+        [
+          "11",
+          7.0971670284569015
+        ],
+        [
+          "45/4",
+          7.216381209863489
+        ],
+        [
+          "23/2",
+          7.3354613010890555
+        ],
+        [
+          "47/4",
+          7.454439434354221
+        ],
+        [
+          "51/4",
+          7.929765525077235
+        ],
+        [
+          "13",
+          8.048498379201089
+        ],
+        [
+          "87/4",
+          12.196940205891968
+        ],
+        [
+          "22",
+          12.315440266927126
+        ]
+      ],
+      "regions": [
+        [
+          "0",
+          "2"
+        ]
+      ],
+      "meter": [
+        [
+          "0",
+          4,
+          4
+        ]
+      ]
+    }
+  }
+}

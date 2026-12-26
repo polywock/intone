@@ -1,0 +1,46 @@
+# Rust build output
+/target
+**/*.rs.bk
+
+# Cargo.lock is kept: intone is a binary/application crate.
+
+# macOS
+.DS_Store
+._*
+
+# Editors and IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local settings and caches
+.claude/settings.local.json
+.claude/worktrees/
+.cache/
+*.log
+__pycache__/
+
+# Evaluation: the frozen reference builds, the corpus audio, its recorded run and reports
+.reference/
+corpus/audio/
+corpus/reference/
+corpus/reports/
+
+# Test recordings whose terms don't allow sharing them (testdata/README.md)
+/testdata/audio/local/
+
+# The npm package's build, and copies of it packed to try
+/bindings/node/intone.wasm
+/bindings/node/LICENSE
+/bindings/node/THIRD-PARTY-NOTICES
+*.tgz
+node_modules/

@@ -1,0 +1,5551 @@
+{
+  "schema_version": 1,
+  "about": "The reference's own noise floor: intone-v1 compared with its recorded run (corpus/reference) under 12 imperceptible perturbations of every input. Written by `intone-eval noise-floor`; read by `compare` for the two-tier verdict of eval/thresholds.toml ([noise_floor]).",
+  "reference": {
+    "path": "intone-v1",
+    "sha256": "3a835eac57bc3a5fac75e685738c5b1dd509bdc7db229377d31d1617fed8625b"
+  },
+  "runs": [
+    {
+      "name": "control",
+      "role": "control",
+      "perturbation": {
+        "kind": "control"
+      },
+      "strict_pass": true,
+      "strict_failed": 0,
+      "calibrated_pass": true,
+      "calibrated_failures": [],
+      "differences": {
+        "notes": 0,
+        "renders": 0,
+        "exit_codes": 0
+      },
+      "flips": 0,
+      "coverage": 1.0,
+      "wall_s": 40.263810791
+    },
+    {
+      "name": "dither-1",
+      "role": "calibration",
+      "perturbation": {
+        "kind": "dither",
+        "seed": 1,
+        "rms_dbfs": -100.0
+      },
+      "strict_pass": false,
+      "strict_failed": 455,
+      "calibrated_pass": true,
+      "calibrated_failures": [],
+      "differences": {
+        "notes": 156,
+        "renders": 1565,
+        "exit_codes": 0
+      },
+      "flips": 143,
+      "coverage": 0.9671929958549204,
+      "wall_s": 78.363136833
+    },
+    {
+      "name": "dither-2",
+      "role": "calibration",
+      "perturbation": {
+        "kind": "dither",
+        "seed": 2,
+        "rms_dbfs": -100.0
+      },
+      "strict_pass": false,
+      "strict_failed": 404,
+      "calibrated_pass": true,
+      "calibrated_failures": [],
+      "differences": {
+        "notes": 157,
+        "renders": 1565,
+        "exit_codes": 0
+      },
+      "flips": 125,
+      "coverage": 0.9689514248513725,
+      "wall_s": 78.953726833
+    },
+    {
+      "name": "dither-3",
+      "role": "calibration",
+      "perturbation": {
+        "kind": "dither",
+        "seed": 3,
+        "rms_dbfs": -100.0
+      },
+      "strict_pass": false,
+      "strict_failed": 399,
+      "calibrated_pass": true,
+      "calibrated_failures": [],
+      "differences": {
+        "notes": 156,
+        "renders": 1565,
+        "exit_codes": 0
+      },
+      "flips": 111,
+      "coverage": 0.9721541617718709,
+      "wall_s": 80.486169916
+    },
+    {
+      "name": "dither-4",
+      "role": "calibration",
+      "perturbation": {
+        "kind": "dither",
+        "seed": 4,
+        "rms_dbfs": -100.0
+      },
+      "strict_pass": false,
+      "strict_failed": 412,
+      "calibrated_pass": true,
+      "calibrated_failures": [],
+      "differences": {
+        "notes": 155,
+        "renders": 1565,
+        "exit_codes": 0
+      },
+      "flips": 113,
+      "coverage": 0.9735346916002627,
+      "wall_s": 83.652240291
+    },
+    {
+      "name": "dither-5",
+      "role": "calibration",
+      "perturbation": {
+        "kind": "dither",
+        "seed": 5,
+        "rms_dbfs": -100.0
+      },
+      "strict_pass": false,
+      "strict_failed": 401,
+      "calibrated_pass": true,
+      "calibrated_failures": [],
+      "differences": {
+        "notes": 156,
+        "renders": 1565,
+        "exit_codes": 0
+      },
+      "flips": 122,
+      "coverage": 0.9700719773357732,
+      "wall_s": 81.830440958
+    },
+    {
+      "name": "dither-6",
+      "role": "calibration",
+      "perturbation": {
+        "kind": "dither",
+        "seed": 6,
+        "rms_dbfs": -100.0
+      },
+      "strict_pass": false,
+      "strict_failed": 420,
+      "calibrated_pass": true,
+      "calibrated_failures": [],
+      "differences": {
+        "notes": 156,
+        "renders": 1565,
+        "exit_codes": 0
+      },
+      "flips": 120,
+      "coverage": 0.9711527435466415,
+      "wall_s": 85.375440125
+    },
+    {
+      "name": "dither-7",
+      "role": "calibration",
+      "perturbation": {
+        "kind": "dither",
+        "seed": 7,
+        "rms_dbfs": -100.0
+      },
+      "strict_pass": false,
+      "strict_failed": 391,
+      "calibrated_pass": true,
+      "calibrated_failures": [],
+      "differences": {
+        "notes": 156,
+        "renders": 1565,
+        "exit_codes": 0
+      },
+      "flips": 111,
+      "coverage": 0.9721210021603282,
+      "wall_s": 86.729879584
+    },
+    {
+      "name": "dither-8",
+      "role": "holdout",
+      "perturbation": {
+        "kind": "dither",
+        "seed": 8,
+        "rms_dbfs": -100.0
+      },
+      "strict_pass": false,
+      "strict_failed": 422,
+      "calibrated_pass": true,
+      "calibrated_failures": [],
+      "differences": {
+        "notes": 156,
+        "renders": 1565,
+        "exit_codes": 0
+      },
+      "flips": 128,
+      "coverage": 0.9695068675719859,
+      "wall_s": 90.740718666
+    },
+    {
+      "name": "dither-9",
+      "role": "holdout",
+      "perturbation": {
+        "kind": "dither",
+        "seed": 9,
+        "rms_dbfs": -100.0
+      },
+      "strict_pass": false,
+      "strict_failed": 420,
+      "calibrated_pass": true,
+      "calibrated_failures": [],
+      "differences": {
+        "notes": 156,
+        "renders": 1565,
+        "exit_codes": 0
+      },
+      "flips": 128,
+      "coverage": 0.9680425004655897,
+      "wall_s": 86.113386541
+    },
+    {
+      "name": "gain",
+      "role": "holdout",
+      "perturbation": {
+        "kind": "gain",
+        "db": 0.001
+      },
+      "strict_pass": false,
+      "strict_failed": 54,
+      "calibrated_pass": true,
+      "calibrated_failures": [],
+      "differences": {
+        "notes": 152,
+        "renders": 1565,
+        "exit_codes": 0
+      },
+      "flips": 1,
+      "coverage": 0.9998731597006262,
+      "wall_s": 85.962959583
+    },
+    {
+      "name": "pad",
+      "role": "report_only",
+      "perturbation": {
+        "kind": "pad",
+        "frames": 1
+      },
+      "strict_pass": false,
+      "strict_failed": 2072,
+      "calibrated_pass": false,
+      "calibrated_failures": [
+        "render.length_frames @ corpus.tts-indian / identity",
+        "render.length_frames @ corpus.tts-indian / pitch_up3",
+        "render.length_frames @ corpus.tts-indian / pitch_down5",
+        "render.length_frames @ corpus.tts-indian / formant_up250",
+        "render.length_frames @ corpus.tts-indian / modulation0",
+        "render.length_frames @ corpus.tts-indian / drift0",
+        "render.length_frames @ cases.tts_indian / identity",
+        "render.length_frames @ cases.tts_indian / pitch_up3",
+        "render.length_frames @ cases.tts_indian / pitch_down5",
+        "render.length_frames @ cases.tts_indian / formant_up250",
+        "render.length_frames @ cases.tts_indian / modulation0",
+        "render.length_frames @ cases.tts_indian / drift0",
+        "render.length_frames @ synth.flat_tuning_16k / identity",
+        "render.length_frames @ synth.flat_tuning_16k / pitch_up3",
+        "render.length_frames @ synth.flat_tuning_16k / pitch_down5",
+        "render.length_frames @ synth.flat_tuning_16k / formant_up250",
+        "render.length_frames @ synth.flat_tuning_16k / modulation0",
+        "render.length_frames @ synth.flat_tuning_16k / drift0",
+        "render.length_frames @ synth.low_bass_16k / identity",
+        "render.length_frames @ synth.low_bass_16k / pitch_up3",
+        "render.length_frames @ synth.low_bass_16k / pitch_down5",
+        "render.length_frames @ synth.low_bass_16k / formant_up250",
+        "render.length_frames @ synth.low_bass_16k / modulation0",
+        "render.length_frames @ synth.low_bass_16k / drift0",
+        "render.length_frames @ corpus.music-acappella-female / identity",
+        "render.length_frames @ corpus.music-acappella-female / pitch_up3",
+        "render.length_frames @ corpus.music-acappella-female / pitch_down5",
+        "render.length_frames @ corpus.music-acappella-female / formant_up250",
+        "render.length_frames @ corpus.music-acappella-female / modulation0",
+        "render.length_frames @ corpus.music-acappella-female / drift0",
+        "render.length_frames @ corpus.music-child-nursery / identity",
+        "render.length_frames @ corpus.music-child-nursery / pitch_up3",
+        "render.length_frames @ corpus.music-child-nursery / pitch_down5",
+        "render.length_frames @ corpus.music-child-nursery / formant_up250",
+        "render.length_frames @ corpus.music-child-nursery / modulation0",
+        "render.length_frames @ corpus.music-child-nursery / drift0",
+        "render.length_frames @ corpus.music-humming-tune / identity",
+        "render.length_frames @ corpus.music-humming-tune / pitch_up3",
+        "render.length_frames @ corpus.music-humming-tune / pitch_down5",
+        "render.length_frames @ corpus.music-humming-tune / formant_up250",
+        "render.length_frames @ corpus.music-humming-tune / modulation0",
+        "render.length_frames @ corpus.music-humming-tune / drift0",
+        "render.length_frames @ corpus.tts-cantonese / identity",
+        "render.length_frames @ corpus.tts-cantonese / pitch_up3",
+        "render.length_frames @ corpus.tts-cantonese / pitch_down5",
+        "render.length_frames @ corpus.tts-cantonese / formant_up250",
+        "render.length_frames @ corpus.tts-cantonese / modulation0",
+        "render.length_frames @ corpus.tts-cantonese / drift0",
+        "render.length_frames @ corpus.tts-husky / identity",
+        "render.length_frames @ corpus.tts-husky / pitch_up3",
+        "render.length_frames @ corpus.tts-husky / pitch_down5",
+        "render.length_frames @ corpus.tts-husky / formant_up250",
+        "render.length_frames @ corpus.tts-husky / modulation0",
+        "render.length_frames @ corpus.tts-husky / drift0",
+        "render.length_frames @ corpus.yt-whistling-hwbmXORqcqs / identity",
+        "render.length_frames @ corpus.yt-whistling-hwbmXORqcqs / pitch_up3",
+        "render.length_frames @ corpus.yt-whistling-hwbmXORqcqs / pitch_down5",
+        "render.length_frames @ corpus.yt-whistling-hwbmXORqcqs / formant_up250",
+        "render.length_frames @ corpus.yt-whistling-hwbmXORqcqs / modulation0",
+        "render.length_frames @ corpus.yt-whistling-hwbmXORqcqs / drift0",
+        "render.length_frames @ cases.arabella / identity",
+        "render.length_frames @ cases.arabella / pitch_up3",
+        "render.length_frames @ cases.arabella / pitch_down5",
+        "render.length_frames @ cases.arabella / formant_up250",
+        "render.length_frames @ cases.arabella / modulation0",
+        "render.length_frames @ cases.arabella / drift0",
+        "render.length_frames @ cases.girl_humming / identity",
+        "render.length_frames @ cases.girl_humming / pitch_up3",
+        "render.length_frames @ cases.girl_humming / pitch_down5",
+        "render.length_frames @ cases.girl_humming / formant_up250",
+        "render.length_frames @ cases.girl_humming / modulation0",
+        "render.length_frames @ cases.girl_humming / drift0",
+        "render.length_frames @ cases.music_humming_tune / identity",
+        "render.length_frames @ cases.music_humming_tune / pitch_up3",
+        "render.length_frames @ cases.music_humming_tune / pitch_down5",
+        "render.length_frames @ cases.music_humming_tune / formant_up250",
+        "render.length_frames @ cases.music_humming_tune / modulation0",
+        "render.length_frames @ cases.music_humming_tune / drift0",
+        "render.length_frames @ cases.tts_cantonese / identity",
+        "render.length_frames @ cases.tts_cantonese / pitch_up3",
+        "render.length_frames @ cases.tts_cantonese / pitch_down5",
+        "render.length_frames @ cases.tts_cantonese / formant_up250",
+        "render.length_frames @ cases.tts_cantonese / modulation0",
+        "render.length_frames @ cases.tts_cantonese / drift0",
+        "render.length_frames @ cases.tts_husky / identity",
+        "render.length_frames @ cases.tts_husky / pitch_up3",
+        "render.length_frames @ cases.tts_husky / pitch_down5",
+        "render.length_frames @ cases.tts_husky / formant_up250",
+        "render.length_frames @ cases.tts_husky / modulation0",
+        "render.length_frames @ cases.tts_husky / drift0",
+        "render.length_frames @ synth.alto_phrase_22k / identity",
+        "render.length_frames @ synth.alto_phrase_22k / pitch_up3",
+        "render.length_frames @ synth.alto_phrase_22k / pitch_down5",
+        "render.length_frames @ synth.alto_phrase_22k / formant_up250",
+        "render.length_frames @ synth.alto_phrase_22k / modulation0",
+        "render.length_frames @ synth.alto_phrase_22k / drift0",
+        "render.length_frames @ synth.vowels_drift_22k / identity",
+        "render.length_frames @ synth.vowels_drift_22k / pitch_up3",
+        "render.length_frames @ synth.vowels_drift_22k / pitch_down5",
+        "render.length_frames @ synth.vowels_drift_22k / formant_up250",
+        "render.length_frames @ synth.vowels_drift_22k / modulation0",
+        "render.length_frames @ synth.vowels_drift_22k / drift0",
+        "render.length_frames @ corpus.music-acappella-male / identity",
+        "render.length_frames @ corpus.music-acappella-male / pitch_up3",
+        "render.length_frames @ corpus.music-acappella-male / pitch_down5",
+        "render.length_frames @ corpus.music-acappella-male / formant_up250",
+        "render.length_frames @ corpus.music-acappella-male / modulation0",
+        "render.length_frames @ corpus.music-acappella-male / drift0",
+        "render.length_frames @ corpus.music-alto-jazz-scat / identity",
+        "render.length_frames @ corpus.music-alto-jazz-scat / pitch_up3",
+        "render.length_frames @ corpus.music-alto-jazz-scat / pitch_down5",
+        "render.length_frames @ corpus.music-alto-jazz-scat / formant_up250",
+        "render.length_frames @ corpus.music-alto-jazz-scat / modulation0",
+        "render.length_frames @ corpus.music-alto-jazz-scat / drift0",
+        "render.length_frames @ corpus.music-baritone-sea-shanty / identity",
+        "render.length_frames @ corpus.music-baritone-sea-shanty / pitch_up3",
+        "render.length_frames @ corpus.music-baritone-sea-shanty / pitch_down5",
+        "render.length_frames @ corpus.music-baritone-sea-shanty / formant_up250",
+        "render.length_frames @ corpus.music-baritone-sea-shanty / modulation0",
+        "render.length_frames @ corpus.music-baritone-sea-shanty / drift0",
+        "render.length_frames @ corpus.music-bass-spiritual / identity",
+        "render.length_frames @ corpus.music-bass-spiritual / pitch_up3",
+        "render.length_frames @ corpus.music-bass-spiritual / pitch_down5",
+        "render.length_frames @ corpus.music-bass-spiritual / formant_up250",
+        "render.length_frames @ corpus.music-bass-spiritual / modulation0",
+        "render.length_frames @ corpus.music-bass-spiritual / drift0",
+        "render.length_frames @ corpus.music-blues-growl / identity",
+        "render.length_frames @ corpus.music-blues-growl / pitch_up3",
+        "render.length_frames @ corpus.music-blues-growl / pitch_down5",
+        "render.length_frames @ corpus.music-blues-growl / formant_up250",
+        "render.length_frames @ corpus.music-blues-growl / modulation0",
+        "render.length_frames @ corpus.music-blues-growl / drift0",
+        "render.length_frames @ corpus.music-breathy-pop / identity",
+        "render.length_frames @ corpus.music-breathy-pop / pitch_up3",
+        "render.length_frames @ corpus.music-breathy-pop / pitch_down5",
+        "render.length_frames @ corpus.music-breathy-pop / formant_up250",
+        "render.length_frames @ corpus.music-breathy-pop / modulation0",
+        "render.length_frames @ corpus.music-breathy-pop / drift0",
+        "render.length_frames @ corpus.music-chinese-opera / identity",
+        "render.length_frames @ corpus.music-chinese-opera / pitch_up3",
+        "render.length_frames @ corpus.music-chinese-opera / pitch_down5",
+        "render.length_frames @ corpus.music-chinese-opera / formant_up250",
+        "render.length_frames @ corpus.music-chinese-opera / modulation0",
+        "render.length_frames @ corpus.music-chinese-opera / drift0",
+        "render.length_frames @ corpus.music-country-yodel / identity",
+        "render.length_frames @ corpus.music-country-yodel / pitch_up3",
+        "render.length_frames @ corpus.music-country-yodel / pitch_down5",
+        "render.length_frames @ corpus.music-country-yodel / formant_up250",
+        "render.length_frames @ corpus.music-country-yodel / modulation0",
+        "render.length_frames @ corpus.music-country-yodel / drift0",
+        "render.length_frames @ corpus.music-fast-runs / identity",
+        "render.length_frames @ corpus.music-fast-runs / pitch_up3",
+        "render.length_frames @ corpus.music-fast-runs / pitch_down5",
+        "render.length_frames @ corpus.music-fast-runs / formant_up250",
+        "render.length_frames @ corpus.music-fast-runs / modulation0",
+        "render.length_frames @ corpus.music-fast-runs / drift0",
+        "render.length_frames @ corpus.music-folk-irish-sean-nos / identity",
+        "render.length_frames @ corpus.music-folk-irish-sean-nos / pitch_up3",
+        "render.length_frames @ corpus.music-folk-irish-sean-nos / pitch_down5",
+        "render.length_frames @ corpus.music-folk-irish-sean-nos / formant_up250",
+        "render.length_frames @ corpus.music-folk-irish-sean-nos / modulation0",
+        "render.length_frames @ corpus.music-folk-irish-sean-nos / drift0",
+        "render.length_frames @ corpus.music-gospel-melisma / identity",
+        "render.length_frames @ corpus.music-gospel-melisma / pitch_up3",
+        "render.length_frames @ corpus.music-gospel-melisma / pitch_down5",
+        "render.length_frames @ corpus.music-gospel-melisma / formant_up250",
+        "render.length_frames @ corpus.music-gospel-melisma / modulation0",
+        "render.length_frames @ corpus.music-gospel-melisma / drift0",
+        "render.length_frames @ corpus.music-lullaby-whisper / identity",
+        "render.length_frames @ corpus.music-lullaby-whisper / pitch_up3",
+        "render.length_frames @ corpus.music-lullaby-whisper / pitch_down5",
+        "render.length_frames @ corpus.music-lullaby-whisper / formant_up250",
+        "render.length_frames @ corpus.music-lullaby-whisper / modulation0",
+        "render.length_frames @ corpus.music-lullaby-whisper / drift0",
+        "render.length_frames @ corpus.music-maqam-taqsim / identity",
+        "render.length_frames @ corpus.music-maqam-taqsim / pitch_up3",
+        "render.length_frames @ corpus.music-maqam-taqsim / pitch_down5",
+        "render.length_frames @ corpus.music-maqam-taqsim / formant_up250",
+        "render.length_frames @ corpus.music-maqam-taqsim / modulation0",
+        "render.length_frames @ corpus.music-maqam-taqsim / drift0",
+        "render.length_frames @ corpus.music-mezzo-art-song / identity",
+        "render.length_frames @ corpus.music-mezzo-art-song / pitch_up3",
+        "render.length_frames @ corpus.music-mezzo-art-song / pitch_down5",
+        "render.length_frames @ corpus.music-mezzo-art-song / formant_up250",
+        "render.length_frames @ corpus.music-mezzo-art-song / modulation0",
+        "render.length_frames @ corpus.music-mezzo-art-song / drift0",
+        "render.length_frames @ corpus.music-octave-leaps / identity",
+        "render.length_frames @ corpus.music-octave-leaps / pitch_up3",
+        "render.length_frames @ corpus.music-octave-leaps / pitch_down5",
+        "render.length_frames @ corpus.music-octave-leaps / formant_up250",
+        "render.length_frames @ corpus.music-octave-leaps / modulation0",
+        "render.length_frames @ corpus.music-octave-leaps / drift0",
+        "render.length_frames @ corpus.music-pop-staccato / identity",
+        "render.length_frames @ corpus.music-pop-staccato / pitch_up3",
+        "render.length_frames @ corpus.music-pop-staccato / pitch_down5",
+        "render.length_frames @ corpus.music-pop-staccato / formant_up250",
+        "render.length_frames @ corpus.music-pop-staccato / modulation0",
+        "render.length_frames @ corpus.music-pop-staccato / drift0",
+        "render.length_frames @ corpus.music-raga-alap / identity",
+        "render.length_frames @ corpus.music-raga-alap / pitch_up3",
+        "render.length_frames @ corpus.music-raga-alap / pitch_down5",
+        "render.length_frames @ corpus.music-raga-alap / formant_up250",
+        "render.length_frames @ corpus.music-raga-alap / modulation0",
+        "render.length_frames @ corpus.music-raga-alap / drift0",
+        "render.length_frames @ corpus.music-rnb-runs / identity",
+        "render.length_frames @ corpus.music-rnb-runs / pitch_up3",
+        "render.length_frames @ corpus.music-rnb-runs / pitch_down5",
+        "render.length_frames @ corpus.music-rnb-runs / formant_up250",
+        "render.length_frames @ corpus.music-rnb-runs / modulation0",
+        "render.length_frames @ corpus.music-rnb-runs / drift0",
+        "render.length_frames @ corpus.music-rock-belt / identity",
+        "render.length_frames @ corpus.music-rock-belt / pitch_up3",
+        "render.length_frames @ corpus.music-rock-belt / pitch_down5",
+        "render.length_frames @ corpus.music-rock-belt / formant_up250",
+        "render.length_frames @ corpus.music-rock-belt / modulation0",
+        "render.length_frames @ corpus.music-rock-belt / drift0",
+        "render.length_frames @ corpus.music-sibilant-lyrics / identity",
+        "render.length_frames @ corpus.music-sibilant-lyrics / pitch_up3",
+        "render.length_frames @ corpus.music-sibilant-lyrics / pitch_down5",
+        "render.length_frames @ corpus.music-sibilant-lyrics / formant_up250",
+        "render.length_frames @ corpus.music-sibilant-lyrics / modulation0",
+        "render.length_frames @ corpus.music-sibilant-lyrics / drift0",
+        "render.length_frames @ corpus.music-soprano-aria / identity",
+        "render.length_frames @ corpus.music-soprano-aria / pitch_up3",
+        "render.length_frames @ corpus.music-soprano-aria / pitch_down5",
+        "render.length_frames @ corpus.music-soprano-aria / formant_up250",
+        "render.length_frames @ corpus.music-soprano-aria / modulation0",
+        "render.length_frames @ corpus.music-soprano-aria / drift0",
+        "render.length_frames @ corpus.music-stereo-church / identity",
+        "render.length_frames @ corpus.music-stereo-church / pitch_up3",
+        "render.length_frames @ corpus.music-stereo-church / pitch_down5",
+        "render.length_frames @ corpus.music-stereo-church / formant_up250",
+        "render.length_frames @ corpus.music-stereo-church / modulation0",
+        "render.length_frames @ corpus.music-stereo-church / drift0",
+        "render.length_frames @ corpus.music-straight-tone / identity",
+        "render.length_frames @ corpus.music-straight-tone / pitch_up3",
+        "render.length_frames @ corpus.music-straight-tone / pitch_down5",
+        "render.length_frames @ corpus.music-straight-tone / formant_up250",
+        "render.length_frames @ corpus.music-straight-tone / modulation0",
+        "render.length_frames @ corpus.music-straight-tone / drift0",
+        "render.length_frames @ corpus.music-tenor-ballad / identity",
+        "render.length_frames @ corpus.music-tenor-ballad / pitch_up3",
+        "render.length_frames @ corpus.music-tenor-ballad / pitch_down5",
+        "render.length_frames @ corpus.music-tenor-ballad / formant_up250",
+        "render.length_frames @ corpus.music-tenor-ballad / modulation0",
+        "render.length_frames @ corpus.music-tenor-ballad / drift0",
+        "render.length_frames @ corpus.music-throat-singing / identity",
+        "render.length_frames @ corpus.music-throat-singing / pitch_up3",
+        "render.length_frames @ corpus.music-throat-singing / pitch_down5",
+        "render.length_frames @ corpus.music-throat-singing / formant_up250",
+        "render.length_frames @ corpus.music-throat-singing / modulation0",
+        "render.length_frames @ corpus.music-throat-singing / drift0",
+        "render.length_frames @ corpus.music-vibrato-wide / identity",
+        "render.length_frames @ corpus.music-vibrato-wide / pitch_up3",
+        "render.length_frames @ corpus.music-vibrato-wide / pitch_down5",
+        "render.length_frames @ corpus.music-vibrato-wide / formant_up250",
+        "render.length_frames @ corpus.music-vibrato-wide / modulation0",
+        "render.length_frames @ corpus.music-vibrato-wide / drift0",
+        "render.length_frames @ corpus.sfx-applause / identity",
+        "render.length_frames @ corpus.sfx-applause / pitch_up3",
+        "render.length_frames @ corpus.sfx-applause / pitch_down5",
+        "render.length_frames @ corpus.sfx-applause / formant_up250",
+        "render.length_frames @ corpus.sfx-applause / modulation0",
+        "render.length_frames @ corpus.sfx-applause / drift0",
+        "render.length_frames @ corpus.sfx-birdsong / identity",
+        "render.length_frames @ corpus.sfx-birdsong / pitch_up3",
+        "render.length_frames @ corpus.sfx-birdsong / pitch_down5",
+        "render.length_frames @ corpus.sfx-birdsong / formant_up250",
+        "render.length_frames @ corpus.sfx-birdsong / modulation0",
+        "render.length_frames @ corpus.sfx-birdsong / drift0",
+        "render.length_frames @ corpus.sfx-breathing / identity",
+        "render.length_frames @ corpus.sfx-breathing / pitch_up3",
+        "render.length_frames @ corpus.sfx-breathing / pitch_down5",
+        "render.length_frames @ corpus.sfx-breathing / formant_up250",
+        "render.length_frames @ corpus.sfx-breathing / modulation0",
+        "render.length_frames @ corpus.sfx-breathing / drift0",
+        "render.length_frames @ corpus.sfx-cat / identity",
+        "render.length_frames @ corpus.sfx-cat / pitch_up3",
+        "render.length_frames @ corpus.sfx-cat / pitch_down5",
+        "render.length_frames @ corpus.sfx-cat / formant_up250",
+        "render.length_frames @ corpus.sfx-cat / modulation0",
+        "render.length_frames @ corpus.sfx-cat / drift0",
+        "render.length_frames @ corpus.sfx-choir-ooh / identity",
+        "render.length_frames @ corpus.sfx-choir-ooh / pitch_up3",
+        "render.length_frames @ corpus.sfx-choir-ooh / pitch_down5",
+        "render.length_frames @ corpus.sfx-choir-ooh / formant_up250",
+        "render.length_frames @ corpus.sfx-choir-ooh / modulation0",
+        "render.length_frames @ corpus.sfx-choir-ooh / drift0",
+        "render.length_frames @ corpus.sfx-flute / identity",
+        "render.length_frames @ corpus.sfx-flute / pitch_up3",
+        "render.length_frames @ corpus.sfx-flute / pitch_down5",
+        "render.length_frames @ corpus.sfx-flute / formant_up250",
+        "render.length_frames @ corpus.sfx-flute / modulation0",
+        "render.length_frames @ corpus.sfx-flute / drift0",
+        "render.length_frames @ corpus.sfx-humming / identity",
+        "render.length_frames @ corpus.sfx-humming / pitch_up3",
+        "render.length_frames @ corpus.sfx-humming / pitch_down5",
+        "render.length_frames @ corpus.sfx-humming / formant_up250",
+        "render.length_frames @ corpus.sfx-humming / modulation0",
+        "render.length_frames @ corpus.sfx-humming / drift0",
+        "render.length_frames @ corpus.sfx-knocks / identity",
+        "render.length_frames @ corpus.sfx-knocks / pitch_up3",
+        "render.length_frames @ corpus.sfx-knocks / pitch_down5",
+        "render.length_frames @ corpus.sfx-knocks / formant_up250",
+        "render.length_frames @ corpus.sfx-knocks / modulation0",
+        "render.length_frames @ corpus.sfx-knocks / drift0",
+        "render.length_frames @ corpus.sfx-room-tone / identity",
+        "render.length_frames @ corpus.sfx-room-tone / pitch_up3",
+        "render.length_frames @ corpus.sfx-room-tone / pitch_down5",
+        "render.length_frames @ corpus.sfx-room-tone / formant_up250",
+        "render.length_frames @ corpus.sfx-room-tone / modulation0",
+        "render.length_frames @ corpus.sfx-room-tone / drift0",
+        "render.length_frames @ corpus.sfx-violin / identity",
+        "render.length_frames @ corpus.sfx-violin / pitch_up3",
+        "render.length_frames @ corpus.sfx-violin / pitch_down5",
+        "render.length_frames @ corpus.sfx-violin / formant_up250",
+        "render.length_frames @ corpus.sfx-violin / modulation0",
+        "render.length_frames @ corpus.sfx-violin / drift0",
+        "render.length_frames @ corpus.sfx-whistle / identity",
+        "render.length_frames @ corpus.sfx-whistle / pitch_up3",
+        "render.length_frames @ corpus.sfx-whistle / pitch_down5",
+        "render.length_frames @ corpus.sfx-whistle / formant_up250",
+        "render.length_frames @ corpus.sfx-whistle / modulation0",
+        "render.length_frames @ corpus.sfx-whistle / drift0",
+        "render.length_frames @ corpus.sfx-wind / identity",
+        "render.length_frames @ corpus.sfx-wind / pitch_up3",
+        "render.length_frames @ corpus.sfx-wind / pitch_down5",
+        "render.length_frames @ corpus.sfx-wind / formant_up250",
+        "render.length_frames @ corpus.sfx-wind / modulation0",
+        "render.length_frames @ corpus.sfx-wind / drift0",
+        "render.length_frames @ corpus.tts-announcer / identity",
+        "render.length_frames @ corpus.tts-announcer / pitch_up3",
+        "render.length_frames @ corpus.tts-announcer / pitch_down5",
+        "render.length_frames @ corpus.tts-announcer / formant_up250",
+        "render.length_frames @ corpus.tts-announcer / modulation0",
+        "render.length_frames @ corpus.tts-announcer / drift0",
+        "render.length_frames @ corpus.tts-breaths / identity",
+        "render.length_frames @ corpus.tts-breaths / pitch_up3",
+        "render.length_frames @ corpus.tts-breaths / pitch_down5",
+        "render.length_frames @ corpus.tts-breaths / formant_up250",
+        "render.length_frames @ corpus.tts-breaths / modulation0",
+        "render.length_frames @ corpus.tts-breaths / drift0",
+        "render.length_frames @ corpus.tts-child / identity",
+        "render.length_frames @ corpus.tts-child / pitch_up3",
+        "render.length_frames @ corpus.tts-child / pitch_down5",
+        "render.length_frames @ corpus.tts-child / formant_up250",
+        "render.length_frames @ corpus.tts-child / modulation0",
+        "render.length_frames @ corpus.tts-child / drift0",
+        "render.length_frames @ corpus.tts-danish / identity",
+        "render.length_frames @ corpus.tts-danish / pitch_up3",
+        "render.length_frames @ corpus.tts-danish / pitch_down5",
+        "render.length_frames @ corpus.tts-danish / formant_up250",
+        "render.length_frames @ corpus.tts-danish / modulation0",
+        "render.length_frames @ corpus.tts-danish / drift0",
+        "render.length_frames @ corpus.tts-deep-slow / identity",
+        "render.length_frames @ corpus.tts-deep-slow / pitch_up3",
+        "render.length_frames @ corpus.tts-deep-slow / pitch_down5",
+        "render.length_frames @ corpus.tts-deep-slow / formant_up250",
+        "render.length_frames @ corpus.tts-deep-slow / modulation0",
+        "render.length_frames @ corpus.tts-deep-slow / drift0",
+        "render.length_frames @ corpus.tts-excited / identity",
+        "render.length_frames @ corpus.tts-excited / pitch_up3",
+        "render.length_frames @ corpus.tts-excited / pitch_down5",
+        "render.length_frames @ corpus.tts-excited / formant_up250",
+        "render.length_frames @ corpus.tts-excited / modulation0",
+        "render.length_frames @ corpus.tts-excited / drift0",
+        "render.length_frames @ corpus.tts-fast / identity",
+        "render.length_frames @ corpus.tts-fast / pitch_up3",
+        "render.length_frames @ corpus.tts-fast / pitch_down5",
+        "render.length_frames @ corpus.tts-fast / formant_up250",
+        "render.length_frames @ corpus.tts-fast / modulation0",
+        "render.length_frames @ corpus.tts-fast / drift0",
+        "render.length_frames @ corpus.tts-french / identity",
+        "render.length_frames @ corpus.tts-french / pitch_up3",
+        "render.length_frames @ corpus.tts-french / pitch_down5",
+        "render.length_frames @ corpus.tts-french / formant_up250",
+        "render.length_frames @ corpus.tts-french / modulation0",
+        "render.length_frames @ corpus.tts-french / drift0",
+        "render.length_frames @ corpus.tts-mandarin / identity",
+        "render.length_frames @ corpus.tts-mandarin / pitch_up3",
+        "render.length_frames @ corpus.tts-mandarin / pitch_down5",
+        "render.length_frames @ corpus.tts-mandarin / formant_up250",
+        "render.length_frames @ corpus.tts-mandarin / modulation0",
+        "render.length_frames @ corpus.tts-mandarin / drift0",
+        "render.length_frames @ corpus.tts-nigerian / identity",
+        "render.length_frames @ corpus.tts-nigerian / pitch_up3",
+        "render.length_frames @ corpus.tts-nigerian / pitch_down5",
+        "render.length_frames @ corpus.tts-nigerian / formant_up250",
+        "render.length_frames @ corpus.tts-nigerian / modulation0",
+        "render.length_frames @ corpus.tts-nigerian / drift0",
+        "render.length_frames @ corpus.tts-old-british / identity",
+        "render.length_frames @ corpus.tts-old-british / pitch_up3",
+        "render.length_frames @ corpus.tts-old-british / pitch_down5",
+        "render.length_frames @ corpus.tts-old-british / formant_up250",
+        "render.length_frames @ corpus.tts-old-british / modulation0",
+        "render.length_frames @ corpus.tts-old-british / drift0",
+        "render.length_frames @ corpus.tts-pauses / identity",
+        "render.length_frames @ corpus.tts-pauses / pitch_up3",
+        "render.length_frames @ corpus.tts-pauses / pitch_down5",
+        "render.length_frames @ corpus.tts-pauses / formant_up250",
+        "render.length_frames @ corpus.tts-pauses / modulation0",
+        "render.length_frames @ corpus.tts-pauses / drift0",
+        "render.length_frames @ corpus.tts-sibilants / identity",
+        "render.length_frames @ corpus.tts-sibilants / pitch_up3",
+        "render.length_frames @ corpus.tts-sibilants / pitch_down5",
+        "render.length_frames @ corpus.tts-sibilants / formant_up250",
+        "render.length_frames @ corpus.tts-sibilants / modulation0",
+        "render.length_frames @ corpus.tts-sibilants / drift0",
+        "render.length_frames @ corpus.tts-sings-female / identity",
+        "render.length_frames @ corpus.tts-sings-female / pitch_up3",
+        "render.length_frames @ corpus.tts-sings-female / pitch_down5",
+        "render.length_frames @ corpus.tts-sings-female / formant_up250",
+        "render.length_frames @ corpus.tts-sings-female / modulation0",
+        "render.length_frames @ corpus.tts-sings-female / drift0",
+        "render.length_frames @ corpus.tts-sings-male / identity",
+        "render.length_frames @ corpus.tts-sings-male / pitch_up3",
+        "render.length_frames @ corpus.tts-sings-male / pitch_down5",
+        "render.length_frames @ corpus.tts-sings-male / formant_up250",
+        "render.length_frames @ corpus.tts-sings-male / modulation0",
+        "render.length_frames @ corpus.tts-sings-male / drift0",
+        "render.length_frames @ corpus.tts-spanish / identity",
+        "render.length_frames @ corpus.tts-spanish / pitch_up3",
+        "render.length_frames @ corpus.tts-spanish / pitch_down5",
+        "render.length_frames @ corpus.tts-spanish / formant_up250",
+        "render.length_frames @ corpus.tts-spanish / modulation0",
+        "render.length_frames @ corpus.tts-spanish / drift0",
+        "render.length_frames @ corpus.tts-whisper / identity",
+        "render.length_frames @ corpus.tts-whisper / pitch_up3",
+        "render.length_frames @ corpus.tts-whisper / pitch_down5",
+        "render.length_frames @ corpus.tts-whisper / formant_up250",
+        "render.length_frames @ corpus.tts-whisper / modulation0",
+        "render.length_frames @ corpus.tts-whisper / drift0",
+        "render.length_frames @ corpus.yt-beatbox-z5-hhLzCigU / identity",
+        "render.length_frames @ corpus.yt-beatbox-z5-hhLzCigU / pitch_up3",
+        "render.length_frames @ corpus.yt-beatbox-z5-hhLzCigU / pitch_down5",
+        "render.length_frames @ corpus.yt-beatbox-z5-hhLzCigU / formant_up250",
+        "render.length_frames @ corpus.yt-beatbox-z5-hhLzCigU / modulation0",
+        "render.length_frames @ corpus.yt-beatbox-z5-hhLzCigU / drift0",
+        "render.length_frames @ corpus.yt-child-ZdOAo39z77w / identity",
+        "render.length_frames @ corpus.yt-child-ZdOAo39z77w / pitch_up3",
+        "render.length_frames @ corpus.yt-child-ZdOAo39z77w / pitch_down5",
+        "render.length_frames @ corpus.yt-child-ZdOAo39z77w / formant_up250",
+        "render.length_frames @ corpus.yt-child-ZdOAo39z77w / modulation0",
+        "render.length_frames @ corpus.yt-child-ZdOAo39z77w / drift0",
+        "render.length_frames @ corpus.yt-choir-o5KwuPUKLZ8 / identity",
+        "render.length_frames @ corpus.yt-choir-o5KwuPUKLZ8 / pitch_up3",
+        "render.length_frames @ corpus.yt-choir-o5KwuPUKLZ8 / pitch_down5",
+        "render.length_frames @ corpus.yt-choir-o5KwuPUKLZ8 / formant_up250",
+        "render.length_frames @ corpus.yt-choir-o5KwuPUKLZ8 / modulation0",
+        "render.length_frames @ corpus.yt-choir-o5KwuPUKLZ8 / drift0",
+        "render.length_frames @ corpus.yt-classical-K1pYZGM4uDU / identity",
+        "render.length_frames @ corpus.yt-classical-K1pYZGM4uDU / pitch_up3",
+        "render.length_frames @ corpus.yt-classical-K1pYZGM4uDU / pitch_down5",
+        "render.length_frames @ corpus.yt-classical-K1pYZGM4uDU / formant_up250",
+        "render.length_frames @ corpus.yt-classical-K1pYZGM4uDU / modulation0",
+        "render.length_frames @ corpus.yt-classical-K1pYZGM4uDU / drift0",
+        "render.length_frames @ corpus.yt-classical-OutQGPa5yHo / identity",
+        "render.length_frames @ corpus.yt-classical-OutQGPa5yHo / pitch_up3",
+        "render.length_frames @ corpus.yt-classical-OutQGPa5yHo / pitch_down5",
+        "render.length_frames @ corpus.yt-classical-OutQGPa5yHo / formant_up250",
+        "render.length_frames @ corpus.yt-classical-OutQGPa5yHo / modulation0",
+        "render.length_frames @ corpus.yt-classical-OutQGPa5yHo / drift0",
+        "render.length_frames @ corpus.yt-folk-GdgUUc6bQAM / identity",
+        "render.length_frames @ corpus.yt-folk-GdgUUc6bQAM / pitch_up3",
+        "render.length_frames @ corpus.yt-folk-GdgUUc6bQAM / pitch_down5",
+        "render.length_frames @ corpus.yt-folk-GdgUUc6bQAM / formant_up250",
+        "render.length_frames @ corpus.yt-folk-GdgUUc6bQAM / modulation0",
+        "render.length_frames @ corpus.yt-folk-GdgUUc6bQAM / drift0",
+        "render.length_frames @ corpus.yt-folk-t1bs_CkcJJE / identity",
+        "render.length_frames @ corpus.yt-folk-t1bs_CkcJJE / pitch_up3",
+        "render.length_frames @ corpus.yt-folk-t1bs_CkcJJE / pitch_down5",
+        "render.length_frames @ corpus.yt-folk-t1bs_CkcJJE / formant_up250",
+        "render.length_frames @ corpus.yt-folk-t1bs_CkcJJE / modulation0",
+        "render.length_frames @ corpus.yt-folk-t1bs_CkcJJE / drift0",
+        "render.length_frames @ corpus.yt-folk-wbygdU0C7Lk / identity",
+        "render.length_frames @ corpus.yt-folk-wbygdU0C7Lk / pitch_up3",
+        "render.length_frames @ corpus.yt-folk-wbygdU0C7Lk / pitch_down5",
+        "render.length_frames @ corpus.yt-folk-wbygdU0C7Lk / formant_up250",
+        "render.length_frames @ corpus.yt-folk-wbygdU0C7Lk / modulation0",
+        "render.length_frames @ corpus.yt-folk-wbygdU0C7Lk / drift0",
+        "render.length_frames @ corpus.yt-humming-9MM5m_TWc5E / identity",
+        "render.length_frames @ corpus.yt-humming-9MM5m_TWc5E / pitch_up3",
+        "render.length_frames @ corpus.yt-humming-9MM5m_TWc5E / pitch_down5",
+        "render.length_frames @ corpus.yt-humming-9MM5m_TWc5E / formant_up250",
+        "render.length_frames @ corpus.yt-humming-9MM5m_TWc5E / modulation0",
+        "render.length_frames @ corpus.yt-humming-9MM5m_TWc5E / drift0",
+        "render.length_frames @ corpus.yt-humming-EJdetQGxqw4 / identity",
+        "render.length_frames @ corpus.yt-humming-EJdetQGxqw4 / pitch_up3",
+        "render.length_frames @ corpus.yt-humming-EJdetQGxqw4 / pitch_down5",
+        "render.length_frames @ corpus.yt-humming-EJdetQGxqw4 / formant_up250",
+        "render.length_frames @ corpus.yt-humming-EJdetQGxqw4 / modulation0",
+        "render.length_frames @ corpus.yt-humming-EJdetQGxqw4 / drift0",
+        "render.length_frames @ corpus.yt-scales-7YRCwe904OI / identity",
+        "render.length_frames @ corpus.yt-scales-7YRCwe904OI / pitch_up3",
+        "render.length_frames @ corpus.yt-scales-7YRCwe904OI / pitch_down5",
+        "render.length_frames @ corpus.yt-scales-7YRCwe904OI / formant_up250",
+        "render.length_frames @ corpus.yt-scales-7YRCwe904OI / modulation0",
+        "render.length_frames @ corpus.yt-scales-7YRCwe904OI / drift0",
+        "render.length_frames @ corpus.yt-scales-t8Nfnk24xoA / identity",
+        "render.length_frames @ corpus.yt-scales-t8Nfnk24xoA / pitch_up3",
+        "render.length_frames @ corpus.yt-scales-t8Nfnk24xoA / pitch_down5",
+        "render.length_frames @ corpus.yt-scales-t8Nfnk24xoA / formant_up250",
+        "render.length_frames @ corpus.yt-scales-t8Nfnk24xoA / modulation0",
+        "render.length_frames @ corpus.yt-scales-t8Nfnk24xoA / drift0",
+        "render.length_frames @ corpus.yt-solo-female-GhBnO84J3eU / identity",
+        "render.length_frames @ corpus.yt-solo-female-GhBnO84J3eU / pitch_up3",
+        "render.length_frames @ corpus.yt-solo-female-GhBnO84J3eU / pitch_down5",
+        "render.length_frames @ corpus.yt-solo-female-GhBnO84J3eU / formant_up250",
+        "render.length_frames @ corpus.yt-solo-female-GhBnO84J3eU / modulation0",
+        "render.length_frames @ corpus.yt-solo-female-GhBnO84J3eU / drift0",
+        "render.length_frames @ corpus.yt-solo-female-KrJUbgaP7U0 / identity",
+        "render.length_frames @ corpus.yt-solo-female-KrJUbgaP7U0 / pitch_up3",
+        "render.length_frames @ corpus.yt-solo-female-KrJUbgaP7U0 / pitch_down5",
+        "render.length_frames @ corpus.yt-solo-female-KrJUbgaP7U0 / formant_up250",
+        "render.length_frames @ corpus.yt-solo-female-KrJUbgaP7U0 / modulation0",
+        "render.length_frames @ corpus.yt-solo-female-KrJUbgaP7U0 / drift0",
+        "render.length_frames @ corpus.yt-solo-female-PE5wLY31Nqk / identity",
+        "render.length_frames @ corpus.yt-solo-female-PE5wLY31Nqk / pitch_up3",
+        "render.length_frames @ corpus.yt-solo-female-PE5wLY31Nqk / pitch_down5",
+        "render.length_frames @ corpus.yt-solo-female-PE5wLY31Nqk / formant_up250",
+        "render.length_frames @ corpus.yt-solo-female-PE5wLY31Nqk / modulation0",
+        "render.length_frames @ corpus.yt-solo-female-PE5wLY31Nqk / drift0",
+        "render.length_frames @ corpus.yt-solo-female-ZNhM0axoz5k / identity",
+        "render.length_frames @ corpus.yt-solo-female-ZNhM0axoz5k / pitch_up3",
+        "render.length_frames @ corpus.yt-solo-female-ZNhM0axoz5k / pitch_down5",
+        "render.length_frames @ corpus.yt-solo-female-ZNhM0axoz5k / formant_up250",
+        "render.length_frames @ corpus.yt-solo-female-ZNhM0axoz5k / modulation0",
+        "render.length_frames @ corpus.yt-solo-female-ZNhM0axoz5k / drift0",
+        "render.length_frames @ corpus.yt-solo-male-177v6Laqhi4 / identity",
+        "render.length_frames @ corpus.yt-solo-male-177v6Laqhi4 / pitch_up3",
+        "render.length_frames @ corpus.yt-solo-male-177v6Laqhi4 / pitch_down5",
+        "render.length_frames @ corpus.yt-solo-male-177v6Laqhi4 / formant_up250",
+        "render.length_frames @ corpus.yt-solo-male-177v6Laqhi4 / modulation0",
+        "render.length_frames @ corpus.yt-solo-male-177v6Laqhi4 / drift0",
+        "render.length_frames @ corpus.yt-solo-male-TnmhwgdqOM0 / identity",
+        "render.length_frames @ corpus.yt-solo-male-TnmhwgdqOM0 / pitch_up3",
+        "render.length_frames @ corpus.yt-solo-male-TnmhwgdqOM0 / pitch_down5",
+        "render.length_frames @ corpus.yt-solo-male-TnmhwgdqOM0 / formant_up250",
+        "render.length_frames @ corpus.yt-solo-male-TnmhwgdqOM0 / modulation0",
+        "render.length_frames @ corpus.yt-solo-male-TnmhwgdqOM0 / drift0",
+        "render.length_frames @ corpus.yt-solo-male-bge7DF9Krgs / identity",
+        "render.length_frames @ corpus.yt-solo-male-bge7DF9Krgs / pitch_up3",
+        "render.length_frames @ corpus.yt-solo-male-bge7DF9Krgs / pitch_down5",
+        "render.length_frames @ corpus.yt-solo-male-bge7DF9Krgs / formant_up250",
+        "render.length_frames @ corpus.yt-solo-male-bge7DF9Krgs / modulation0",
+        "render.length_frames @ corpus.yt-solo-male-bge7DF9Krgs / drift0",
+        "render.length_frames @ corpus.yt-solo-male-kB-fzGm5Y5w / identity",
+        "render.length_frames @ corpus.yt-solo-male-kB-fzGm5Y5w / pitch_up3",
+        "render.length_frames @ corpus.yt-solo-male-kB-fzGm5Y5w / pitch_down5",
+        "render.length_frames @ corpus.yt-solo-male-kB-fzGm5Y5w / formant_up250",
+        "render.length_frames @ corpus.yt-solo-male-kB-fzGm5Y5w / modulation0",
+        "render.length_frames @ corpus.yt-solo-male-kB-fzGm5Y5w / drift0",
+        "render.length_frames @ corpus.yt-speech-LJxZi17G0yw / identity",
+        "render.length_frames @ corpus.yt-speech-LJxZi17G0yw / pitch_up3",
+        "render.length_frames @ corpus.yt-speech-LJxZi17G0yw / pitch_down5",
+        "render.length_frames @ corpus.yt-speech-LJxZi17G0yw / formant_up250",
+        "render.length_frames @ corpus.yt-speech-LJxZi17G0yw / modulation0",
+        "render.length_frames @ corpus.yt-speech-LJxZi17G0yw / drift0",
+        "render.length_frames @ cases.man_nonsense / identity",
+        "render.length_frames @ cases.man_nonsense / pitch_up3",
+        "render.length_frames @ cases.man_nonsense / pitch_down5",
+        "render.length_frames @ cases.man_nonsense / formant_up250",
+        "render.length_frames @ cases.man_nonsense / modulation0",
+        "render.length_frames @ cases.man_nonsense / drift0",
+        "render.length_frames @ cases.miguel / identity",
+        "render.length_frames @ cases.miguel / pitch_up3",
+        "render.length_frames @ cases.miguel / pitch_down5",
+        "render.length_frames @ cases.miguel / formant_up250",
+        "render.length_frames @ cases.miguel / modulation0",
+        "render.length_frames @ cases.miguel / drift0",
+        "render.length_frames @ cases.squeeky_alien / identity",
+        "render.length_frames @ cases.squeeky_alien / pitch_up3",
+        "render.length_frames @ cases.squeeky_alien / pitch_down5",
+        "render.length_frames @ cases.squeeky_alien / formant_up250",
+        "render.length_frames @ cases.squeeky_alien / modulation0",
+        "render.length_frames @ cases.squeeky_alien / drift0",
+        "render.length_frames @ cases.tone_a2_110hz / identity",
+        "render.length_frames @ cases.tone_a2_110hz / pitch_up3",
+        "render.length_frames @ cases.tone_a2_110hz / pitch_down5",
+        "render.length_frames @ cases.tone_a2_110hz / formant_up250",
+        "render.length_frames @ cases.tone_a2_110hz / modulation0",
+        "render.length_frames @ cases.tone_a2_110hz / drift0",
+        "render.length_frames @ cases.tone_a3_220hz / identity",
+        "render.length_frames @ cases.tone_a3_220hz / pitch_up3",
+        "render.length_frames @ cases.tone_a3_220hz / pitch_down5",
+        "render.length_frames @ cases.tone_a3_220hz / formant_up250",
+        "render.length_frames @ cases.tone_a3_220hz / modulation0",
+        "render.length_frames @ cases.tone_a3_220hz / drift0",
+        "render.length_frames @ cases.music_acappella_female / identity",
+        "render.length_frames @ cases.music_acappella_female / pitch_up3",
+        "render.length_frames @ cases.music_acappella_female / pitch_down5",
+        "render.length_frames @ cases.music_acappella_female / formant_up250",
+        "render.length_frames @ cases.music_acappella_female / modulation0",
+        "render.length_frames @ cases.music_acappella_female / drift0",
+        "render.length_frames @ cases.music_acappella_male / identity",
+        "render.length_frames @ cases.music_acappella_male / pitch_up3",
+        "render.length_frames @ cases.music_acappella_male / pitch_down5",
+        "render.length_frames @ cases.music_acappella_male / formant_up250",
+        "render.length_frames @ cases.music_acappella_male / modulation0",
+        "render.length_frames @ cases.music_acappella_male / drift0",
+        "render.length_frames @ cases.music_fast_runs / identity",
+        "render.length_frames @ cases.music_fast_runs / pitch_up3",
+        "render.length_frames @ cases.music_fast_runs / pitch_down5",
+        "render.length_frames @ cases.music_fast_runs / formant_up250",
+        "render.length_frames @ cases.music_fast_runs / modulation0",
+        "render.length_frames @ cases.music_fast_runs / drift0",
+        "render.length_frames @ cases.music_vibrato_wide / identity",
+        "render.length_frames @ cases.music_vibrato_wide / pitch_up3",
+        "render.length_frames @ cases.music_vibrato_wide / pitch_down5",
+        "render.length_frames @ cases.music_vibrato_wide / formant_up250",
+        "render.length_frames @ cases.music_vibrato_wide / modulation0",
+        "render.length_frames @ cases.music_vibrato_wide / drift0",
+        "render.length_frames @ cases.music_stereo_church / identity",
+        "render.length_frames @ cases.music_stereo_church / pitch_up3",
+        "render.length_frames @ cases.music_stereo_church / pitch_down5",
+        "render.length_frames @ cases.music_stereo_church / formant_up250",
+        "render.length_frames @ cases.music_stereo_church / modulation0",
+        "render.length_frames @ cases.music_stereo_church / drift0",
+        "render.length_frames @ cases.music_throat_singing / identity",
+        "render.length_frames @ cases.music_throat_singing / pitch_up3",
+        "render.length_frames @ cases.music_throat_singing / pitch_down5",
+        "render.length_frames @ cases.music_throat_singing / formant_up250",
+        "render.length_frames @ cases.music_throat_singing / modulation0",
+        "render.length_frames @ cases.music_throat_singing / drift0",
+        "render.length_frames @ cases.music_pop_staccato / identity",
+        "render.length_frames @ cases.music_pop_staccato / pitch_up3",
+        "render.length_frames @ cases.music_pop_staccato / pitch_down5",
+        "render.length_frames @ cases.music_pop_staccato / formant_up250",
+        "render.length_frames @ cases.music_pop_staccato / modulation0",
+        "render.length_frames @ cases.music_pop_staccato / drift0",
+        "render.length_frames @ cases.music_baritone_sea_shanty / identity",
+        "render.length_frames @ cases.music_baritone_sea_shanty / pitch_up3",
+        "render.length_frames @ cases.music_baritone_sea_shanty / pitch_down5",
+        "render.length_frames @ cases.music_baritone_sea_shanty / formant_up250",
+        "render.length_frames @ cases.music_baritone_sea_shanty / modulation0",
+        "render.length_frames @ cases.music_baritone_sea_shanty / drift0",
+        "render.length_frames @ cases.tts_sings_male / identity",
+        "render.length_frames @ cases.tts_sings_male / pitch_up3",
+        "render.length_frames @ cases.tts_sings_male / pitch_down5",
+        "render.length_frames @ cases.tts_sings_male / formant_up250",
+        "render.length_frames @ cases.tts_sings_male / modulation0",
+        "render.length_frames @ cases.tts_sings_male / drift0",
+        "render.length_frames @ cases.tts_mandarin / identity",
+        "render.length_frames @ cases.tts_mandarin / pitch_up3",
+        "render.length_frames @ cases.tts_mandarin / pitch_down5",
+        "render.length_frames @ cases.tts_mandarin / formant_up250",
+        "render.length_frames @ cases.tts_mandarin / modulation0",
+        "render.length_frames @ cases.tts_mandarin / drift0",
+        "render.length_frames @ cases.tts_french / identity",
+        "render.length_frames @ cases.tts_french / pitch_up3",
+        "render.length_frames @ cases.tts_french / pitch_down5",
+        "render.length_frames @ cases.tts_french / formant_up250",
+        "render.length_frames @ cases.tts_french / modulation0",
+        "render.length_frames @ cases.tts_french / drift0",
+        "render.length_frames @ cases.tts_spanish / identity",
+        "render.length_frames @ cases.tts_spanish / pitch_up3",
+        "render.length_frames @ cases.tts_spanish / pitch_down5",
+        "render.length_frames @ cases.tts_spanish / formant_up250",
+        "render.length_frames @ cases.tts_spanish / modulation0",
+        "render.length_frames @ cases.tts_spanish / drift0",
+        "render.length_frames @ cases.tts_danish / identity",
+        "render.length_frames @ cases.tts_danish / pitch_up3",
+        "render.length_frames @ cases.tts_danish / pitch_down5",
+        "render.length_frames @ cases.tts_danish / formant_up250",
+        "render.length_frames @ cases.tts_danish / modulation0",
+        "render.length_frames @ cases.tts_danish / drift0",
+        "render.length_frames @ cases.tts_whisper / identity",
+        "render.length_frames @ cases.tts_whisper / pitch_up3",
+        "render.length_frames @ cases.tts_whisper / pitch_down5",
+        "render.length_frames @ cases.tts_whisper / formant_up250",
+        "render.length_frames @ cases.tts_whisper / modulation0",
+        "render.length_frames @ cases.tts_whisper / drift0",
+        "render.length_frames @ cases.tts_fast / identity",
+        "render.length_frames @ cases.tts_fast / pitch_up3",
+        "render.length_frames @ cases.tts_fast / pitch_down5",
+        "render.length_frames @ cases.tts_fast / formant_up250",
+        "render.length_frames @ cases.tts_fast / modulation0",
+        "render.length_frames @ cases.tts_fast / drift0",
+        "render.length_frames @ cases.sfx_room_tone / identity",
+        "render.length_frames @ cases.sfx_room_tone / pitch_up3",
+        "render.length_frames @ cases.sfx_room_tone / pitch_down5",
+        "render.length_frames @ cases.sfx_room_tone / formant_up250",
+        "render.length_frames @ cases.sfx_room_tone / modulation0",
+        "render.length_frames @ cases.sfx_room_tone / drift0",
+        "render.length_frames @ cases.sfx_applause / identity",
+        "render.length_frames @ cases.sfx_applause / pitch_up3",
+        "render.length_frames @ cases.sfx_applause / pitch_down5",
+        "render.length_frames @ cases.sfx_applause / formant_up250",
+        "render.length_frames @ cases.sfx_applause / modulation0",
+        "render.length_frames @ cases.sfx_applause / drift0",
+        "render.length_frames @ cases.sfx_knocks / identity",
+        "render.length_frames @ cases.sfx_knocks / pitch_up3",
+        "render.length_frames @ cases.sfx_knocks / pitch_down5",
+        "render.length_frames @ cases.sfx_knocks / formant_up250",
+        "render.length_frames @ cases.sfx_knocks / modulation0",
+        "render.length_frames @ cases.sfx_knocks / drift0",
+        "render.length_frames @ cases.sfx_violin / identity",
+        "render.length_frames @ cases.sfx_violin / pitch_up3",
+        "render.length_frames @ cases.sfx_violin / pitch_down5",
+        "render.length_frames @ cases.sfx_violin / formant_up250",
+        "render.length_frames @ cases.sfx_violin / modulation0",
+        "render.length_frames @ cases.sfx_violin / drift0",
+        "render.length_frames @ cases.sfx_choir_ooh / identity",
+        "render.length_frames @ cases.sfx_choir_ooh / pitch_up3",
+        "render.length_frames @ cases.sfx_choir_ooh / pitch_down5",
+        "render.length_frames @ cases.sfx_choir_ooh / formant_up250",
+        "render.length_frames @ cases.sfx_choir_ooh / modulation0",
+        "render.length_frames @ cases.sfx_choir_ooh / drift0",
+        "render.length_frames @ cases.onset_words_v2_george / identity",
+        "render.length_frames @ cases.onset_words_v2_george / pitch_up3",
+        "render.length_frames @ cases.onset_words_v2_george / pitch_down5",
+        "render.length_frames @ cases.onset_words_v2_george / formant_up250",
+        "render.length_frames @ cases.onset_words_v2_george / modulation0",
+        "render.length_frames @ cases.onset_words_v2_george / drift0",
+        "render.length_frames @ cases.onset_words_v3b_alice / identity",
+        "render.length_frames @ cases.onset_words_v3b_alice / pitch_up3",
+        "render.length_frames @ cases.onset_words_v3b_alice / pitch_down5",
+        "render.length_frames @ cases.onset_words_v3b_alice / formant_up250",
+        "render.length_frames @ cases.onset_words_v3b_alice / modulation0",
+        "render.length_frames @ cases.onset_words_v3b_alice / drift0",
+        "render.length_frames @ cases.onset_words_flash_alice / identity",
+        "render.length_frames @ cases.onset_words_flash_alice / pitch_up3",
+        "render.length_frames @ cases.onset_words_flash_alice / pitch_down5",
+        "render.length_frames @ cases.onset_words_flash_alice / formant_up250",
+        "render.length_frames @ cases.onset_words_flash_alice / modulation0",
+        "render.length_frames @ cases.onset_words_flash_alice / drift0",
+        "render.length_frames @ cases.onset_words_fast_lily / identity",
+        "render.length_frames @ cases.onset_words_fast_lily / pitch_up3",
+        "render.length_frames @ cases.onset_words_fast_lily / pitch_down5",
+        "render.length_frames @ cases.onset_words_fast_lily / formant_up250",
+        "render.length_frames @ cases.onset_words_fast_lily / modulation0",
+        "render.length_frames @ cases.onset_words_fast_lily / drift0",
+        "render.length_frames @ cases.onset_words_slow_alice / identity",
+        "render.length_frames @ cases.onset_words_slow_alice / pitch_up3",
+        "render.length_frames @ cases.onset_words_slow_alice / pitch_down5",
+        "render.length_frames @ cases.onset_words_slow_alice / formant_up250",
+        "render.length_frames @ cases.onset_words_slow_alice / modulation0",
+        "render.length_frames @ cases.onset_words_slow_alice / drift0",
+        "render.length_frames @ cases.onset_phrases1_sarah / identity",
+        "render.length_frames @ cases.onset_phrases1_sarah / pitch_up3",
+        "render.length_frames @ cases.onset_phrases1_sarah / pitch_down5",
+        "render.length_frames @ cases.onset_phrases1_sarah / formant_up250",
+        "render.length_frames @ cases.onset_phrases1_sarah / modulation0",
+        "render.length_frames @ cases.onset_phrases1_sarah / drift0",
+        "render.length_frames @ cases.onset_phrases2_bill / identity",
+        "render.length_frames @ cases.onset_phrases2_bill / pitch_up3",
+        "render.length_frames @ cases.onset_phrases2_bill / pitch_down5",
+        "render.length_frames @ cases.onset_phrases2_bill / formant_up250",
+        "render.length_frames @ cases.onset_phrases2_bill / modulation0",
+        "render.length_frames @ cases.onset_phrases2_bill / drift0",
+        "render.length_frames @ cases.onset_phrases3_lily / identity",
+        "render.length_frames @ cases.onset_phrases3_lily / pitch_up3",
+        "render.length_frames @ cases.onset_phrases3_lily / pitch_down5",
+        "render.length_frames @ cases.onset_phrases3_lily / formant_up250",
+        "render.length_frames @ cases.onset_phrases3_lily / modulation0",
+        "render.length_frames @ cases.onset_phrases3_lily / drift0",
+        "render.length_frames @ cases.onset_plosives1_george / identity",
+        "render.length_frames @ cases.onset_plosives1_george / pitch_up3",
+        "render.length_frames @ cases.onset_plosives1_george / pitch_down5",
+        "render.length_frames @ cases.onset_plosives1_george / formant_up250",
+        "render.length_frames @ cases.onset_plosives1_george / modulation0",
+        "render.length_frames @ cases.onset_plosives1_george / drift0",
+        "render.length_frames @ cases.onset_plosives2_jessica / identity",
+        "render.length_frames @ cases.onset_plosives2_jessica / pitch_up3",
+        "render.length_frames @ cases.onset_plosives2_jessica / pitch_down5",
+        "render.length_frames @ cases.onset_plosives2_jessica / formant_up250",
+        "render.length_frames @ cases.onset_plosives2_jessica / modulation0",
+        "render.length_frames @ cases.onset_plosives2_jessica / drift0",
+        "render.length_frames @ cases.onset_continuous1_brian / identity",
+        "render.length_frames @ cases.onset_continuous1_brian / pitch_up3",
+        "render.length_frames @ cases.onset_continuous1_brian / pitch_down5",
+        "render.length_frames @ cases.onset_continuous1_brian / formant_up250",
+        "render.length_frames @ cases.onset_continuous1_brian / modulation0",
+        "render.length_frames @ cases.onset_continuous1_brian / drift0",
+        "render.length_frames @ cases.onset_continuous2_sarah / identity",
+        "render.length_frames @ cases.onset_continuous2_sarah / pitch_up3",
+        "render.length_frames @ cases.onset_continuous2_sarah / pitch_down5",
+        "render.length_frames @ cases.onset_continuous2_sarah / formant_up250",
+        "render.length_frames @ cases.onset_continuous2_sarah / modulation0",
+        "render.length_frames @ cases.onset_continuous2_sarah / drift0",
+        "render.length_frames @ cases.onset_sung1_v3_george / identity",
+        "render.length_frames @ cases.onset_sung1_v3_george / pitch_up3",
+        "render.length_frames @ cases.onset_sung1_v3_george / pitch_down5",
+        "render.length_frames @ cases.onset_sung1_v3_george / formant_up250",
+        "render.length_frames @ cases.onset_sung1_v3_george / modulation0",
+        "render.length_frames @ cases.onset_sung1_v3_george / drift0",
+        "render.length_frames @ cases.onset_sung3_v3_jessica / identity",
+        "render.length_frames @ cases.onset_sung3_v3_jessica / pitch_up3",
+        "render.length_frames @ cases.onset_sung3_v3_jessica / pitch_down5",
+        "render.length_frames @ cases.onset_sung3_v3_jessica / formant_up250",
+        "render.length_frames @ cases.onset_sung3_v3_jessica / modulation0",
+        "render.length_frames @ cases.onset_sung3_v3_jessica / drift0",
+        "render.length_frames @ cases.onset_sung_v2_alice / identity",
+        "render.length_frames @ cases.onset_sung_v2_alice / pitch_up3",
+        "render.length_frames @ cases.onset_sung_v2_alice / pitch_down5",
+        "render.length_frames @ cases.onset_sung_v2_alice / formant_up250",
+        "render.length_frames @ cases.onset_sung_v2_alice / modulation0",
+        "render.length_frames @ cases.onset_sung_v2_alice / drift0",
+        "render.length_frames @ cases.onset_fr1_camille / identity",
+        "render.length_frames @ cases.onset_fr1_camille / pitch_up3",
+        "render.length_frames @ cases.onset_fr1_camille / pitch_down5",
+        "render.length_frames @ cases.onset_fr1_camille / formant_up250",
+        "render.length_frames @ cases.onset_fr1_camille / modulation0",
+        "render.length_frames @ cases.onset_fr1_camille / drift0",
+        "render.length_frames @ cases.onset_es3_diego / identity",
+        "render.length_frames @ cases.onset_es3_diego / pitch_up3",
+        "render.length_frames @ cases.onset_es3_diego / pitch_down5",
+        "render.length_frames @ cases.onset_es3_diego / formant_up250",
+        "render.length_frames @ cases.onset_es3_diego / modulation0",
+        "render.length_frames @ cases.onset_es3_diego / drift0",
+        "render.length_frames @ cases.onset_de13_lukas / identity",
+        "render.length_frames @ cases.onset_de13_lukas / pitch_up3",
+        "render.length_frames @ cases.onset_de13_lukas / pitch_down5",
+        "render.length_frames @ cases.onset_de13_lukas / formant_up250",
+        "render.length_frames @ cases.onset_de13_lukas / modulation0",
+        "render.length_frames @ cases.onset_de13_lukas / drift0",
+        "render.length_frames @ cases.onset_it14_alice / identity",
+        "render.length_frames @ cases.onset_it14_alice / pitch_up3",
+        "render.length_frames @ cases.onset_it14_alice / pitch_down5",
+        "render.length_frames @ cases.onset_it14_alice / formant_up250",
+        "render.length_frames @ cases.onset_it14_alice / modulation0",
+        "render.length_frames @ cases.onset_it14_alice / drift0",
+        "render.length_frames @ cases.onset_zh15_shanshan / identity",
+        "render.length_frames @ cases.onset_zh15_shanshan / pitch_up3",
+        "render.length_frames @ cases.onset_zh15_shanshan / pitch_down5",
+        "render.length_frames @ cases.onset_zh15_shanshan / formant_up250",
+        "render.length_frames @ cases.onset_zh15_shanshan / modulation0",
+        "render.length_frames @ cases.onset_zh15_shanshan / drift0",
+        "render.length_frames @ synth.bass_scale / identity",
+        "render.length_frames @ synth.bass_scale / pitch_up3",
+        "render.length_frames @ synth.bass_scale / pitch_down5",
+        "render.length_frames @ synth.bass_scale / formant_up250",
+        "render.length_frames @ synth.bass_scale / modulation0",
+        "render.length_frames @ synth.bass_scale / drift0",
+        "render.length_frames @ synth.baritone_legato / identity",
+        "render.length_frames @ synth.baritone_legato / pitch_up3",
+        "render.length_frames @ synth.baritone_legato / pitch_down5",
+        "render.length_frames @ synth.baritone_legato / formant_up250",
+        "render.length_frames @ synth.baritone_legato / modulation0",
+        "render.length_frames @ synth.baritone_legato / drift0",
+        "render.length_frames @ synth.tenor_vibrato_stereo / identity",
+        "render.length_frames @ synth.tenor_vibrato_stereo / pitch_up3",
+        "render.length_frames @ synth.tenor_vibrato_stereo / pitch_down5",
+        "render.length_frames @ synth.tenor_vibrato_stereo / formant_up250",
+        "render.length_frames @ synth.tenor_vibrato_stereo / modulation0",
+        "render.length_frames @ synth.tenor_vibrato_stereo / drift0",
+        "render.length_frames @ synth.fast_run / identity",
+        "render.length_frames @ synth.fast_run / pitch_up3",
+        "render.length_frames @ synth.fast_run / pitch_down5",
+        "render.length_frames @ synth.fast_run / formant_up250",
+        "render.length_frames @ synth.fast_run / modulation0",
+        "render.length_frames @ synth.fast_run / drift0",
+        "render.length_frames @ synth.wide_vibrato_32k / identity",
+        "render.length_frames @ synth.wide_vibrato_32k / pitch_up3",
+        "render.length_frames @ synth.wide_vibrato_32k / pitch_down5",
+        "render.length_frames @ synth.wide_vibrato_32k / formant_up250",
+        "render.length_frames @ synth.wide_vibrato_32k / modulation0",
+        "render.length_frames @ synth.wide_vibrato_32k / drift0",
+        "render.length_frames @ synth.repeated_consonants / identity",
+        "render.length_frames @ synth.repeated_consonants / pitch_up3",
+        "render.length_frames @ synth.repeated_consonants / pitch_down5",
+        "render.length_frames @ synth.repeated_consonants / formant_up250",
+        "render.length_frames @ synth.repeated_consonants / modulation0",
+        "render.length_frames @ synth.repeated_consonants / drift0",
+        "render.length_frames @ synth.soft_notes / identity",
+        "render.length_frames @ synth.soft_notes / pitch_up3",
+        "render.length_frames @ synth.soft_notes / pitch_down5",
+        "render.length_frames @ synth.soft_notes / formant_up250",
+        "render.length_frames @ synth.soft_notes / modulation0",
+        "render.length_frames @ synth.soft_notes / drift0",
+        "render.length_frames @ synth.long_sustain / identity",
+        "render.length_frames @ synth.long_sustain / pitch_up3",
+        "render.length_frames @ synth.long_sustain / pitch_down5",
+        "render.length_frames @ synth.long_sustain / formant_up250",
+        "render.length_frames @ synth.long_sustain / modulation0",
+        "render.length_frames @ synth.long_sustain / drift0",
+        "render.length_frames @ synth.octave_leaps / identity",
+        "render.length_frames @ synth.octave_leaps / pitch_up3",
+        "render.length_frames @ synth.octave_leaps / pitch_down5",
+        "render.length_frames @ synth.octave_leaps / formant_up250",
+        "render.length_frames @ synth.octave_leaps / modulation0",
+        "render.length_frames @ synth.octave_leaps / drift0",
+        "render.length_frames @ synth.portamento / identity",
+        "render.length_frames @ synth.portamento / pitch_up3",
+        "render.length_frames @ synth.portamento / pitch_down5",
+        "render.length_frames @ synth.portamento / formant_up250",
+        "render.length_frames @ synth.portamento / modulation0",
+        "render.length_frames @ synth.portamento / drift0",
+        "render.length_frames @ synth.staccato / identity",
+        "render.length_frames @ synth.staccato / pitch_up3",
+        "render.length_frames @ synth.staccato / pitch_down5",
+        "render.length_frames @ synth.staccato / formant_up250",
+        "render.length_frames @ synth.staccato / modulation0",
+        "render.length_frames @ synth.staccato / drift0",
+        "render.length_frames @ synth.breathy_stereo / identity",
+        "render.length_frames @ synth.breathy_stereo / pitch_up3",
+        "render.length_frames @ synth.breathy_stereo / pitch_down5",
+        "render.length_frames @ synth.breathy_stereo / formant_up250",
+        "render.length_frames @ synth.breathy_stereo / modulation0",
+        "render.length_frames @ synth.breathy_stereo / drift0",
+        "render.length_frames @ synth.sharp_tuning / identity",
+        "render.length_frames @ synth.sharp_tuning / pitch_up3",
+        "render.length_frames @ synth.sharp_tuning / pitch_down5",
+        "render.length_frames @ synth.sharp_tuning / formant_up250",
+        "render.length_frames @ synth.sharp_tuning / modulation0",
+        "render.length_frames @ synth.sharp_tuning / drift0",
+        "render.length_frames @ synth.rhythmic_grid / identity",
+        "render.length_frames @ synth.rhythmic_grid / pitch_up3",
+        "render.length_frames @ synth.rhythmic_grid / pitch_down5",
+        "render.length_frames @ synth.rhythmic_grid / formant_up250",
+        "render.length_frames @ synth.rhythmic_grid / modulation0",
+        "render.length_frames @ synth.rhythmic_grid / drift0",
+        "render.length_frames @ synth.sibilant_words / identity",
+        "render.length_frames @ synth.sibilant_words / pitch_up3",
+        "render.length_frames @ synth.sibilant_words / pitch_down5",
+        "render.length_frames @ synth.sibilant_words / formant_up250",
+        "render.length_frames @ synth.sibilant_words / modulation0",
+        "render.length_frames @ synth.sibilant_words / drift0",
+        "noise_floor.render.null_db.unseen_inputs @ pooled",
+        "noise_floor.render.null_db.inputs @ pooled",
+        "noise_floor.tempo.unseen_inputs @ pooled",
+        "noise_floor.notes.unseen_inputs @ pooled",
+        "noise_floor.render.lsd_db_mean.unseen_inputs @ pooled",
+        "noise_floor.render.f0_cents_p50.unseen_inputs @ pooled",
+        "noise_floor.render.lsd_db_p95.unseen_inputs @ pooled",
+        "noise_floor.render.lsd_db_mean.inputs @ pooled",
+        "noise_floor.key.unseen_inputs @ pooled",
+        "noise_floor.intent.pitch_up3.notes_within_10ct.unseen_inputs @ pooled",
+        "noise_floor.intent.pitch_down5.median_error_cents.unseen_inputs @ pooled",
+        "noise_floor.intent.pitch_down5.notes_within_10ct.unseen_inputs @ pooled",
+        "noise_floor.intent.modulation0.vibrato_ratio.inputs @ pooled",
+        "noise_floor.intent.modulation0.vibrato_ratio.unseen_inputs @ pooled",
+        "render.f0_cents_p95.pooled_p95 @ pooled",
+        "noise_floor.tuning.unseen_inputs @ pooled",
+        "detection.flips_fraction @ pooled",
+        "intent.drift0.drift_ratio @ corpus.yt-solo-female-ZNhM0axoz5k / drift0",
+        "noise_floor.notes.inputs @ pooled",
+        "noise_floor.render.f0_cents_p50.inputs @ pooled",
+        "noise_floor.render.f0_cents_p95.unseen_inputs @ pooled",
+        "render.null_window_db @ corpus.yt-humming-9MM5m_TWc5E / identity",
+        "noise_floor.tempo.inputs @ pooled",
+        "render.null_window_db @ corpus.yt-folk-wbygdU0C7Lk / identity",
+        "render.null_window_db @ cases.onset_phrases2_bill / identity",
+        "render.null_window_db @ corpus.yt-folk-GdgUUc6bQAM / identity",
+        "render.null_window_db @ corpus.yt-speech-LJxZi17G0yw / identity",
+        "render.null_window_db @ corpus.music-lullaby-whisper / identity",
+        "render.null_window_db @ corpus.music-rock-belt / identity",
+        "render.null_window_db @ corpus.yt-solo-male-kB-fzGm5Y5w / identity",
+        "render.null_window_db @ corpus.music-country-yodel / identity",
+        "render.null_window_db @ corpus.tts-deep-slow / identity",
+        "render.null_window_db @ corpus.tts-pauses / identity",
+        "render.null_window_db @ corpus.yt-child-ZdOAo39z77w / identity",
+        "render.null_window_db @ corpus.music-rnb-runs / identity",
+        "render.null_window_db @ corpus.music-chinese-opera / identity",
+        "render.null_window_db @ corpus.music-acappella-female / identity",
+        "render.null_window_db @ cases.music_acappella_female / identity",
+        "render.null_window_db @ corpus.yt-choir-o5KwuPUKLZ8 / identity",
+        "render.null_window_db @ corpus.yt-solo-male-TnmhwgdqOM0 / identity",
+        "render.null_window_db @ corpus.yt-classical-OutQGPa5yHo / identity",
+        "render.null_window_db @ corpus.music-vibrato-wide / identity",
+        "render.null_window_db @ corpus.music-blues-growl / identity",
+        "render.null_window_db @ corpus.music-soprano-aria / identity",
+        "render.null_window_db @ corpus.yt-solo-female-PE5wLY31Nqk / identity",
+        "render.null_window_db @ corpus.yt-solo-male-177v6Laqhi4 / identity",
+        "render.null_window_db @ cases.music_acappella_male / identity",
+        "render.null_window_db @ corpus.yt-solo-female-ZNhM0axoz5k / identity",
+        "render.null_window_db @ corpus.yt-whistling-hwbmXORqcqs / identity",
+        "render.null_window_db @ corpus.music-raga-alap / identity",
+        "render.null_window_db @ corpus.music-gospel-melisma / identity",
+        "render.null_window_db @ corpus.yt-classical-K1pYZGM4uDU / identity",
+        "render.null_window_db @ synth.alto_phrase_22k / identity",
+        "render.null_window_db @ corpus.yt-solo-female-GhBnO84J3eU / identity",
+        "render.null_window_db @ corpus.music-alto-jazz-scat / identity",
+        "render.null_window_db @ corpus.music-maqam-taqsim / identity",
+        "render.null_window_db @ corpus.yt-solo-female-KrJUbgaP7U0 / identity",
+        "render.null_window_db @ cases.music_baritone_sea_shanty / identity",
+        "render.null_window_db @ cases.onset_words_slow_alice / identity",
+        "render.null_window_db @ corpus.music-stereo-church / identity",
+        "render.null_window_db @ cases.onset_sung1_v3_george / identity",
+        "render.null_window_db @ cases.girl_humming / identity",
+        "render.null_window_db @ corpus.music-fast-runs / identity",
+        "render.null_window_db @ corpus.music-pop-staccato / identity",
+        "render.null_window_db @ corpus.music-baritone-sea-shanty / identity",
+        "render.null_window_db @ corpus.music-breathy-pop / identity",
+        "render.null_window_db @ cases.music_stereo_church / identity",
+        "render.lsd_db_mean.pooled_p95 @ pooled",
+        "render.null_window_db @ corpus.sfx-violin / identity",
+        "render.null_window_db @ cases.sfx_violin / identity",
+        "render.null_window_db @ cases.music_fast_runs / identity",
+        "render.null_window_db @ corpus.tts-sings-female / identity",
+        "render.null_window_db @ synth.breathy_stereo / identity",
+        "render.null_window_db @ corpus.music-humming-tune / identity",
+        "render.null_window_db @ cases.onset_sung3_v3_jessica / identity",
+        "render.null_window_db @ corpus.yt-solo-male-bge7DF9Krgs / identity",
+        "render.f0_voicing_mismatch.pooled_p95 @ pooled",
+        "render.null_window_db @ synth.fast_run / identity",
+        "render.null_window_db @ corpus.yt-scales-7YRCwe904OI / identity",
+        "render.null_window_db @ corpus.music-folk-irish-sean-nos / identity",
+        "render.null_window_db @ synth.soft_notes / identity",
+        "render.null_window_db @ cases.onset_es3_diego / identity",
+        "render.null_window_db @ corpus.yt-beatbox-z5-hhLzCigU / identity",
+        "render.null_window_db @ corpus.sfx-flute / identity",
+        "noise_floor.intent.pitch_down5.median_error_cents.inputs @ pooled",
+        "render.null_window_db @ cases.music_humming_tune / identity",
+        "render.null_window_db @ cases.music_legato_vocalise / identity",
+        "render.null_window_db @ corpus.music-child-nursery / identity",
+        "render.null_window_db @ cases.onset_zh15_shanshan / identity",
+        "render.null_window_db @ corpus.music-legato-vocalise / identity",
+        "render.null_window_db @ synth.octave_leaps / identity",
+        "render.null_window_db @ cases.music_pop_staccato / identity",
+        "render.null_window_db @ cases.onset_phrases1_sarah / identity",
+        "render.null_window_db @ cases.onset_phrases3_lily / identity",
+        "render.null_window_db @ corpus.sfx-humming / identity",
+        "render.null_window_db @ synth.baritone_legato / identity",
+        "render.null_window_db @ corpus.music-octave-leaps / identity",
+        "render.null_window_db @ corpus.tts-mandarin / identity",
+        "render.null_window_db @ cases.tts_mandarin / identity",
+        "render.null_window_db @ corpus.sfx-choir-ooh / identity",
+        "render.null_window_db @ cases.sfx_choir_ooh / identity",
+        "render.null_window_db @ corpus.yt-scales-t8Nfnk24xoA / identity",
+        "render.null_window_db @ corpus.music-acappella-male / identity",
+        "render.null_window_db @ cases.man_nonsense / identity",
+        "noise_floor.intent.pitch_down5.notes_within_10ct.inputs @ pooled",
+        "render.null_window_db @ corpus.yt-humming-EJdetQGxqw4 / identity",
+        "noise_floor.render.lsd_db_p95.inputs @ pooled",
+        "render.null_window_db @ corpus.music-bass-spiritual / identity",
+        "render.null_window_db @ corpus.tts-old-british / identity",
+        "render.null_window_db @ corpus.music-straight-tone / identity",
+        "render.null_window_db @ corpus.yt-vibrato-uRtx9-AVFSA / identity",
+        "render.null_window_db @ synth.portamento / identity",
+        "noise_floor.render.f0_voicing_mismatch.unseen_inputs @ pooled",
+        "render.null_window_db @ corpus.sfx-room-tone / identity",
+        "render.null_window_db @ cases.sfx_room_tone / identity",
+        "render.null_window_db @ corpus.tts-child / identity",
+        "intent.drift0.drift_ratio @ cases.onset_words_slow_alice / drift0",
+        "render.null_window_db @ corpus.music-throat-singing / identity",
+        "noise_floor.key.inputs @ pooled",
+        "context.key_mismatches @ pooled",
+        "detection.coverage @ pooled",
+        "noise_floor.tuning.inputs @ pooled"
+      ],
+      "differences": {
+        "notes": 157,
+        "renders": 1565,
+        "exit_codes": 0
+      },
+      "flips": 472,
+      "coverage": 0.931356416847354,
+      "wall_s": 83.909901916
+    }
+  ],
+  "calibration": [
+    "dither-1",
+    "dither-2",
+    "dither-3",
+    "dither-4",
+    "dither-5",
+    "dither-6",
+    "dither-7"
+  ],
+  "flips_max": {
+    "flips": 143,
+    "notes": 6044
+  },
+  "pooled": {
+    "detection.coverage": {
+      "op": ">=",
+      "limit": 0.98,
+      "worst": 0.9671929958549204
+    },
+    "detection.onset_ms_p50": {
+      "op": "<=",
+      "limit": 1.1,
+      "worst": 0.0
+    },
+    "detection.onset_ms_p95": {
+      "op": "<=",
+      "limit": 2.3,
+      "worst": 0.0
+    },
+    "detection.offset_ms_p95": {
+      "op": "<=",
+      "limit": 2.3,
+      "worst": 0.0
+    },
+    "detection.pitch_cents_p50": {
+      "op": "<=",
+      "limit": 0.5,
+      "worst": 0.0
+    },
+    "detection.pitch_cents_p95": {
+      "op": "<=",
+      "limit": 2.0,
+      "worst": 0.0
+    },
+    "detection.flips_fraction": {
+      "op": "<=",
+      "limit": 0.01,
+      "worst": 0.023659827928524155
+    },
+    "context.key_mismatches": {
+      "op": "<=",
+      "limit": 0.0,
+      "worst": 38.0
+    },
+    "render.lsd_db_mean.pooled_p50": {
+      "op": "<=",
+      "limit": 0.1,
+      "worst": 0.06904455067144466
+    },
+    "render.lsd_db_mean.pooled_p95": {
+      "op": "<=",
+      "limit": 0.75,
+      "worst": 0.9818880049122636
+    },
+    "render.lsd_db_p95.pooled_p50": {
+      "op": "<=",
+      "limit": 1.0,
+      "worst": 0.2798082080438068
+    },
+    "render.f0_cents_p50.pooled_p50": {
+      "op": "<=",
+      "limit": 0.05,
+      "worst": 0.0017272449251777289
+    },
+    "render.f0_cents_p95.pooled_p50": {
+      "op": "<=",
+      "limit": 0.5,
+      "worst": 0.05609469316277685
+    },
+    "render.f0_cents_p95.pooled_p95": {
+      "op": "<=",
+      "limit": 1.0,
+      "worst": 12.894155773566572
+    },
+    "render.f0_voicing_mismatch.pooled_p95": {
+      "op": "<=",
+      "limit": 0.005,
+      "worst": 0.033827227439576675
+    },
+    "truth.mean_note_f_drop": {
+      "op": "<=",
+      "limit": 0.02,
+      "worst": 0.0
+    },
+    "truth.pitch_p95_increase": {
+      "op": "<=",
+      "limit": 2.0,
+      "worst": 0.0
+    },
+    "truth.sibilant_iou_drop": {
+      "op": "<=",
+      "limit": 0.05,
+      "worst": 0.0
+    },
+    "truth.tuning_error_increase": {
+      "op": "<=",
+      "limit": 2.0,
+      "worst": 0.3500000000000001
+    }
+  },
+  "classes": {
+    "key": {
+      "tier": "decision",
+      "per_run": {
+        "dither-1": 34,
+        "dither-2": 40,
+        "dither-3": 38,
+        "dither-4": 34,
+        "dither-5": 41,
+        "dither-6": 43,
+        "dither-7": 42
+      },
+      "inputs_max": 43,
+      "unseen_max": 3,
+      "unstable": {
+        "cases.arabella": {
+          "checks": [
+            "context.key_mismatch"
+          ],
+          "runs": 1
+        },
+        "cases.girl_humming": {
+          "checks": [
+            "context.key_mismatch"
+          ],
+          "runs": 2
+        },
+        "cases.miguel": {
+          "checks": [
+            "context.key_mismatch",
+            "intent.center100_snap.median_grid_deviation_cents"
+          ],
+          "runs": 6
+        },
+        "cases.music_stereo_church": {
+          "checks": [
+            "context.key_mismatch"
+          ],
+          "runs": 1
+        },
+        "cases.music_vibrato_wide": {
+          "checks": [
+            "context.key_mismatch"
+          ],
+          "runs": 1
+        },
+        "cases.onset_continuous1_brian": {
+          "checks": [
+            "context.key_mismatch"
+          ],
+          "runs": 4
+        },
+        "cases.onset_continuous2_sarah": {
+          "checks": [
+            "context.key_mismatch"
+          ],
+          "runs": 2
+        },
+        "cases.onset_de13_lukas": {
+          "checks": [
+            "context.key_mismatch"
+          ],
+          "runs": 2
+        },
+        "cases.onset_es3_diego": {
+          "checks": [
+            "context.key_mismatch",
+            "intent.center100_snap.median_grid_deviation_cents"
+          ],
+          "runs": 6
+        },
+        "cases.onset_fr1_camille": {
+          "checks": [
+            "context.key_mismatch",
+            "intent.center100_snap.median_grid_deviation_cents"
+          ],
+          "runs": 6
+        },
+        "cases.onset_it14_alice": {
+          "checks": [
+            "context.key_mismatch",
+            "intent.center100_snap.median_grid_deviation_cents"
+          ],
+          "runs": 6
+        },
+        "cases.onset_phrases1_sarah": {
+          "checks": [
+            "context.key_mismatch",
+            "intent.center100_snap.median_grid_deviation_cents"
+          ],
+          "runs": 7
+        },
+        "cases.onset_phrases2_bill": {
+          "checks": [
+            "context.key_mismatch",
+            "intent.center100_snap.median_grid_deviation_cents"
+          ],
+          "runs": 6
+        },
+        "cases.onset_phrases3_lily": {
+          "checks": [
+            "context.key_mismatch"
+          ],
+          "runs": 1
+        },
+        "cases.onset_plosives1_george": {
+          "checks": [
+            "context.key_mismatch"
+          ],
+          "runs": 4
+        },
+        "cases.onset_plosives2_jessica": {
+          "checks": [
+            "context.key_mismatch",
+            "intent.center100_snap.median_grid_deviation_cents"
+          ],
+          "runs": 6
+        },
+        "cases.onset_sung1_v3_george": {
+          "checks": [
+            "context.key_mismatch"
+          ],
+          "runs": 7
+        },
+        "cases.onset_sung3_v3_jessica": {
+          "checks": [
+            "context.key_mismatch"
+          ],
+          "runs": 4
+        },
+        "cases.onset_sung_v2_alice": {
+          "checks": [
+            "context.key_mismatch"
+          ],
+          "runs": 7
+        },
+        "cases.onset_words_fast_lily": {
+          "checks": [
+            "context.key_mismatch"
+          ],
+          "runs": 2
+        },
+        "cases.onset_words_flash_alice": {
+          "checks": [
+            "context.key_mismatch"
+          ],
+          "runs": 4
+        },
+        "cases.onset_words_slow_alice": {
+          "checks": [
+            "context.key_mismatch",
+            "intent.center100_snap.median_grid_deviation_cents"
+          ],
+          "runs": 2
+        },
+        "cases.onset_words_v2_george": {
+          "checks": [
+            "context.key_mismatch"
+          ],
+          "runs": 6
+        },
+        "cases.onset_words_v3b_alice": {
+          "checks": [
+            "context.key_mismatch",
+            "intent.center100_snap.median_grid_deviation_cents"
+          ],
+          "runs": 4
+        },
+        "cases.onset_zh15_shanshan": {
+          "checks": [
+            "intent.center100_snap.median_grid_deviation_cents"
+          ],
+          "runs": 3
+        },
+        "cases.squeeky_alien": {
+          "checks": [
+            "context.key_mismatch",
+            "intent.center100_snap.median_grid_deviation_cents"
+          ],
+          "runs": 1
+        },
+        "cases.tts_cantonese": {
+          "checks": [
+            "context.key_mismatch",
+            "intent.center100_snap.median_grid_deviation_cents"
+          ],
+          "runs": 7
+        },
+        "cases.tts_danish": {
+          "checks": [
+            "context.key_mismatch",
+            "intent.center100_snap.median_grid_deviation_cents"
+          ],
+          "runs": 6
+        },
+        "cases.tts_fast": {
+          "checks": [
+            "context.key_mismatch"
+          ],
+          "runs": 2
+        },
+        "cases.tts_french": {
+          "checks": [
+            "context.key_mismatch"
+          ],
+          "runs": 2
+        },
+        "cases.tts_husky": {
+          "checks": [
+            "context.key_mismatch"
+          ],
+          "runs": 5
+        },
+        "cases.tts_mandarin": {
+          "checks": [
+            "context.key_mismatch",
+            "intent.center100_snap.median_grid_deviation_cents"
+          ],
+          "runs": 2
+        },
+        "cases.tts_sings_male": {
+          "checks": [
+            "context.key_mismatch",
+            "intent.center100_snap.median_grid_deviation_cents"
+          ],
+          "runs": 6
+        },
+        "cases.tts_spanish": {
+          "checks": [
+            "context.key_mismatch"
+          ],
+          "runs": 4
+        },
+        "corpus.music-alto-jazz-scat": {
+          "checks": [
+            "context.key_mismatch"
+          ],
+          "runs": 7
+        },
+        "corpus.music-baritone-sea-shanty": {
+          "checks": [
+            "context.key_mismatch",
+            "intent.center100_snap.median_grid_deviation_cents"
+          ],
+          "runs": 6
+        },
+        "corpus.music-breathy-pop": {
+          "checks": [
+            "context.key_mismatch"
+          ],
+          "runs": 1
+        },
+        "corpus.music-chinese-opera": {
+          "checks": [
+            "context.key_mismatch",
+            "intent.center100_snap.median_grid_deviation_cents"
+          ],
+          "runs": 5
+        },
+        "corpus.music-folk-irish-sean-nos": {
+          "checks": [
+            "context.key_mismatch",
+            "intent.center100_snap.median_grid_deviation_cents"
+          ],
+          "runs": 6
+        },
+        "corpus.music-humming-tune": {
+          "checks": [
+            "context.key_mismatch"
+          ],
+          "runs": 2
+        },
+        "corpus.music-lullaby-whisper": {
+          "checks": [
+            "context.key_mismatch"
+          ],
+          "runs": 1
+        },
+        "corpus.music-mezzo-art-song": {
+          "checks": [
+            "context.key_mismatch",
+            "intent.center100_snap.median_grid_deviation_cents"
+          ],
+          "runs": 4
+        },
+        "corpus.music-rnb-runs": {
+          "checks": [
+            "context.key_mismatch"
+          ],
+          "runs": 1
+        },
+        "corpus.music-rock-belt": {
+          "checks": [
+            "context.key_mismatch"
+          ],
+          "runs": 2
+        },
+        "corpus.sfx-birdsong": {
+          "checks": [
+            "context.key_mismatch"
+          ],
+          "runs": 4
+        },
+        "corpus.sfx-breathing": {
+          "checks": [
+            "context.key_mismatch"
+          ],
+          "runs": 6
+        },
+        "corpus.sfx-wind": {
+          "checks": [
+            "context.key_mismatch"
+          ],
+          "runs": 1
+        },
+        "corpus.tts-breaths": {
+          "checks": [
+            "context.key_mismatch"
+          ],
+          "runs": 6
+        },
+        "corpus.tts-cantonese": {
+          "checks": [
+            "context.key_mismatch",
+            "intent.center100_snap.median_grid_deviation_cents"
+          ],
+          "runs": 6
+        },
+        "corpus.tts-danish": {
+          "checks": [
+            "context.key_mismatch",
+            "intent.center100_snap.median_grid_deviation_cents"
+          ],
+          "runs": 7
+        },
+        "corpus.tts-deep-slow": {
+          "checks": [
+            "intent.center100_snap.median_grid_deviation_cents"
+          ],
+          "runs": 5
+        },
+        "corpus.tts-fast": {
+          "checks": [
+            "context.key_mismatch"
+          ],
+          "runs": 1
+        },
+        "corpus.tts-french": {
+          "checks": [
+            "context.key_mismatch"
+          ],
+          "runs": 4
+        },
+        "corpus.tts-husky": {
+          "checks": [
+            "context.key_mismatch"
+          ],
+          "runs": 3
+        },
+        "corpus.tts-mandarin": {
+          "checks": [
+            "context.key_mismatch",
+            "intent.center100_snap.median_grid_deviation_cents"
+          ],
+          "runs": 5
+        },
+        "corpus.tts-nigerian": {
+          "checks": [
+            "context.key_mismatch"
+          ],
+          "runs": 1
+        },
+        "corpus.tts-old-british": {
+          "checks": [
+            "context.key_mismatch"
+          ],
+          "runs": 7
+        },
+        "corpus.tts-sibilants": {
+          "checks": [
+            "intent.center100_snap.median_grid_deviation_cents"
+          ],
+          "runs": 4
+        },
+        "corpus.tts-sings-female": {
+          "checks": [
+            "context.key_mismatch"
+          ],
+          "runs": 1
+        },
+        "corpus.tts-sings-male": {
+          "checks": [
+            "context.key_mismatch",
+            "intent.center100_snap.median_grid_deviation_cents"
+          ],
+          "runs": 5
+        },
+        "corpus.tts-spanish": {
+          "checks": [
+            "context.key_mismatch"
+          ],
+          "runs": 4
+        },
+        "corpus.tts-whisper": {
+          "checks": [
+            "context.key_mismatch"
+          ],
+          "runs": 2
+        },
+        "corpus.yt-beatbox-z5-hhLzCigU": {
+          "checks": [
+            "context.key_mismatch",
+            "intent.center100_snap.median_grid_deviation_cents"
+          ],
+          "runs": 3
+        },
+        "corpus.yt-classical-OutQGPa5yHo": {
+          "checks": [
+            "context.key_mismatch",
+            "intent.center100_snap.median_grid_deviation_cents"
+          ],
+          "runs": 4
+        },
+        "corpus.yt-folk-GdgUUc6bQAM": {
+          "checks": [
+            "context.key_mismatch"
+          ],
+          "runs": 3
+        },
+        "corpus.yt-humming-9MM5m_TWc5E": {
+          "checks": [
+            "context.key_mismatch"
+          ],
+          "runs": 1
+        },
+        "corpus.yt-solo-female-GhBnO84J3eU": {
+          "checks": [
+            "context.key_mismatch"
+          ],
+          "runs": 1
+        },
+        "corpus.yt-solo-female-KrJUbgaP7U0": {
+          "checks": [
+            "context.key_mismatch"
+          ],
+          "runs": 6
+        },
+        "corpus.yt-solo-male-177v6Laqhi4": {
+          "checks": [
+            "context.key_mismatch"
+          ],
+          "runs": 2
+        },
+        "synth.portamento": {
+          "checks": [
+            "context.key_mismatch"
+          ],
+          "runs": 1
+        },
+        "synth.sibilant_words": {
+          "checks": [
+            "context.key_mismatch"
+          ],
+          "runs": 1
+        },
+        "synth.staccato": {
+          "checks": [
+            "context.key_mismatch"
+          ],
+          "runs": 3
+        },
+        "synth.wide_vibrato_32k": {
+          "checks": [
+            "context.key_mismatch"
+          ],
+          "runs": 5
+        }
+      }
+    },
+    "tuning": {
+      "tier": "decision",
+      "per_run": {
+        "dither-1": 41,
+        "dither-2": 40,
+        "dither-3": 33,
+        "dither-4": 41,
+        "dither-5": 52,
+        "dither-6": 47,
+        "dither-7": 45
+      },
+      "inputs_max": 52,
+      "unseen_max": 3,
+      "unstable": {
+        "cases.arabella": {
+          "checks": [
+            "context.tuning_cents"
+          ],
+          "runs": 1
+        },
+        "cases.miguel": {
+          "checks": [
+            "context.tuning_cents",
+            "intent.center100_snap.median_grid_deviation_cents"
+          ],
+          "runs": 6
+        },
+        "cases.music_baritone_sea_shanty": {
+          "checks": [
+            "context.tuning_cents"
+          ],
+          "runs": 1
+        },
+        "cases.onset_continuous1_brian": {
+          "checks": [
+            "context.tuning_cents"
+          ],
+          "runs": 7
+        },
+        "cases.onset_de13_lukas": {
+          "checks": [
+            "context.tuning_cents"
+          ],
+          "runs": 5
+        },
+        "cases.onset_es3_diego": {
+          "checks": [
+            "context.tuning_cents",
+            "intent.center100_snap.median_grid_deviation_cents"
+          ],
+          "runs": 7
+        },
+        "cases.onset_fr1_camille": {
+          "checks": [
+            "context.tuning_cents",
+            "intent.center100_snap.median_grid_deviation_cents"
+          ],
+          "runs": 7
+        },
+        "cases.onset_it14_alice": {
+          "checks": [
+            "context.tuning_cents",
+            "intent.center100_snap.median_grid_deviation_cents"
+          ],
+          "runs": 6
+        },
+        "cases.onset_phrases1_sarah": {
+          "checks": [
+            "context.tuning_cents",
+            "intent.center100_snap.median_grid_deviation_cents"
+          ],
+          "runs": 7
+        },
+        "cases.onset_phrases2_bill": {
+          "checks": [
+            "context.tuning_cents",
+            "intent.center100_snap.median_grid_deviation_cents"
+          ],
+          "runs": 6
+        },
+        "cases.onset_plosives1_george": {
+          "checks": [
+            "context.tuning_cents"
+          ],
+          "runs": 3
+        },
+        "cases.onset_plosives2_jessica": {
+          "checks": [
+            "context.tuning_cents",
+            "intent.center100_snap.median_grid_deviation_cents"
+          ],
+          "runs": 5
+        },
+        "cases.onset_sung1_v3_george": {
+          "checks": [
+            "context.tuning_cents"
+          ],
+          "runs": 1
+        },
+        "cases.onset_sung3_v3_jessica": {
+          "checks": [
+            "context.tuning_cents"
+          ],
+          "runs": 4
+        },
+        "cases.onset_sung_v2_alice": {
+          "checks": [
+            "context.tuning_cents"
+          ],
+          "runs": 7
+        },
+        "cases.onset_words_fast_lily": {
+          "checks": [
+            "context.tuning_cents"
+          ],
+          "runs": 6
+        },
+        "cases.onset_words_flash_alice": {
+          "checks": [
+            "context.tuning_cents"
+          ],
+          "runs": 5
+        },
+        "cases.onset_words_slow_alice": {
+          "checks": [
+            "context.tuning_cents",
+            "intent.center100_snap.median_grid_deviation_cents"
+          ],
+          "runs": 4
+        },
+        "cases.onset_words_v2_george": {
+          "checks": [
+            "context.tuning_cents"
+          ],
+          "runs": 7
+        },
+        "cases.onset_words_v3b_alice": {
+          "checks": [
+            "context.tuning_cents",
+            "intent.center100_snap.median_grid_deviation_cents"
+          ],
+          "runs": 7
+        },
+        "cases.onset_zh15_shanshan": {
+          "checks": [
+            "context.tuning_cents",
+            "intent.center100_snap.median_grid_deviation_cents"
+          ],
+          "runs": 7
+        },
+        "cases.sfx_applause": {
+          "checks": [
+            "context.tuning_cents"
+          ],
+          "runs": 1
+        },
+        "cases.sfx_knocks": {
+          "checks": [
+            "context.tuning_cents"
+          ],
+          "runs": 5
+        },
+        "cases.sfx_room_tone": {
+          "checks": [
+            "context.tuning_cents"
+          ],
+          "runs": 4
+        },
+        "cases.squeeky_alien": {
+          "checks": [
+            "context.tuning_cents",
+            "intent.center100_snap.median_grid_deviation_cents"
+          ],
+          "runs": 2
+        },
+        "cases.tone_a2_110hz": {
+          "checks": [
+            "context.tuning_cents"
+          ],
+          "runs": 5
+        },
+        "cases.tts_cantonese": {
+          "checks": [
+            "context.tuning_cents",
+            "intent.center100_snap.median_grid_deviation_cents"
+          ],
+          "runs": 7
+        },
+        "cases.tts_danish": {
+          "checks": [
+            "context.tuning_cents",
+            "intent.center100_snap.median_grid_deviation_cents"
+          ],
+          "runs": 6
+        },
+        "cases.tts_french": {
+          "checks": [
+            "context.tuning_cents"
+          ],
+          "runs": 3
+        },
+        "cases.tts_husky": {
+          "checks": [
+            "context.tuning_cents"
+          ],
+          "runs": 5
+        },
+        "cases.tts_mandarin": {
+          "checks": [
+            "context.tuning_cents",
+            "intent.center100_snap.median_grid_deviation_cents"
+          ],
+          "runs": 4
+        },
+        "cases.tts_sings_male": {
+          "checks": [
+            "context.tuning_cents",
+            "intent.center100_snap.median_grid_deviation_cents"
+          ],
+          "runs": 3
+        },
+        "cases.tts_spanish": {
+          "checks": [
+            "context.tuning_cents"
+          ],
+          "runs": 3
+        },
+        "cases.tts_whisper": {
+          "checks": [
+            "context.tuning_cents"
+          ],
+          "runs": 6
+        },
+        "corpus.music-baritone-sea-shanty": {
+          "checks": [
+            "intent.center100_snap.median_grid_deviation_cents"
+          ],
+          "runs": 5
+        },
+        "corpus.music-chinese-opera": {
+          "checks": [
+            "intent.center100_snap.median_grid_deviation_cents"
+          ],
+          "runs": 2
+        },
+        "corpus.music-folk-irish-sean-nos": {
+          "checks": [
+            "intent.center100_snap.median_grid_deviation_cents"
+          ],
+          "runs": 3
+        },
+        "corpus.music-mezzo-art-song": {
+          "checks": [
+            "context.tuning_cents",
+            "intent.center100_snap.median_grid_deviation_cents"
+          ],
+          "runs": 5
+        },
+        "corpus.music-pop-staccato": {
+          "checks": [
+            "context.tuning_cents"
+          ],
+          "runs": 4
+        },
+        "corpus.music-sibilant-lyrics": {
+          "checks": [
+            "context.tuning_cents"
+          ],
+          "runs": 2
+        },
+        "corpus.sfx-applause": {
+          "checks": [
+            "context.tuning_cents"
+          ],
+          "runs": 2
+        },
+        "corpus.sfx-birdsong": {
+          "checks": [
+            "context.tuning_cents"
+          ],
+          "runs": 2
+        },
+        "corpus.sfx-breathing": {
+          "checks": [
+            "context.tuning_cents"
+          ],
+          "runs": 6
+        },
+        "corpus.sfx-choir-ooh": {
+          "checks": [
+            "context.tuning_cents"
+          ],
+          "runs": 1
+        },
+        "corpus.sfx-knocks": {
+          "checks": [
+            "context.tuning_cents"
+          ],
+          "runs": 4
+        },
+        "corpus.sfx-room-tone": {
+          "checks": [
+            "context.tuning_cents"
+          ],
+          "runs": 4
+        },
+        "corpus.sfx-whistle": {
+          "checks": [
+            "context.tuning_cents"
+          ],
+          "runs": 4
+        },
+        "corpus.tts-announcer": {
+          "checks": [
+            "context.tuning_cents"
+          ],
+          "runs": 5
+        },
+        "corpus.tts-breaths": {
+          "checks": [
+            "context.tuning_cents"
+          ],
+          "runs": 7
+        },
+        "corpus.tts-cantonese": {
+          "checks": [
+            "context.tuning_cents",
+            "intent.center100_snap.median_grid_deviation_cents"
+          ],
+          "runs": 4
+        },
+        "corpus.tts-danish": {
+          "checks": [
+            "context.tuning_cents",
+            "intent.center100_snap.median_grid_deviation_cents"
+          ],
+          "runs": 7
+        },
+        "corpus.tts-deep-slow": {
+          "checks": [
+            "context.tuning_cents",
+            "intent.center100_snap.median_grid_deviation_cents"
+          ],
+          "runs": 7
+        },
+        "corpus.tts-excited": {
+          "checks": [
+            "context.tuning_cents"
+          ],
+          "runs": 5
+        },
+        "corpus.tts-french": {
+          "checks": [
+            "context.tuning_cents"
+          ],
+          "runs": 5
+        },
+        "corpus.tts-husky": {
+          "checks": [
+            "context.tuning_cents"
+          ],
+          "runs": 4
+        },
+        "corpus.tts-mandarin": {
+          "checks": [
+            "context.tuning_cents",
+            "intent.center100_snap.median_grid_deviation_cents"
+          ],
+          "runs": 5
+        },
+        "corpus.tts-nigerian": {
+          "checks": [
+            "context.tuning_cents"
+          ],
+          "runs": 5
+        },
+        "corpus.tts-old-british": {
+          "checks": [
+            "context.tuning_cents"
+          ],
+          "runs": 2
+        },
+        "corpus.tts-pauses": {
+          "checks": [
+            "context.tuning_cents"
+          ],
+          "runs": 7
+        },
+        "corpus.tts-sibilants": {
+          "checks": [
+            "context.tuning_cents",
+            "intent.center100_snap.median_grid_deviation_cents"
+          ],
+          "runs": 5
+        },
+        "corpus.tts-sings-female": {
+          "checks": [
+            "context.tuning_cents"
+          ],
+          "runs": 1
+        },
+        "corpus.tts-sings-male": {
+          "checks": [
+            "context.tuning_cents",
+            "intent.center100_snap.median_grid_deviation_cents"
+          ],
+          "runs": 2
+        },
+        "corpus.tts-spanish": {
+          "checks": [
+            "context.tuning_cents"
+          ],
+          "runs": 3
+        },
+        "corpus.tts-whisper": {
+          "checks": [
+            "context.tuning_cents"
+          ],
+          "runs": 4
+        },
+        "corpus.yt-beatbox-z5-hhLzCigU": {
+          "checks": [
+            "context.tuning_cents",
+            "intent.center100_snap.median_grid_deviation_cents"
+          ],
+          "runs": 4
+        },
+        "corpus.yt-classical-OutQGPa5yHo": {
+          "checks": [
+            "intent.center100_snap.median_grid_deviation_cents"
+          ],
+          "runs": 1
+        },
+        "corpus.yt-humming-9MM5m_TWc5E": {
+          "checks": [
+            "context.tuning_cents"
+          ],
+          "runs": 1
+        },
+        "synth.sharp_tuning": {
+          "checks": [
+            "context.tuning_cents"
+          ],
+          "runs": 3
+        },
+        "synth.sibilant_words": {
+          "checks": [
+            "context.tuning_cents"
+          ],
+          "runs": 2
+        },
+        "synth.staccato": {
+          "checks": [
+            "context.tuning_cents"
+          ],
+          "runs": 1
+        },
+        "synth.wide_vibrato_32k": {
+          "checks": [
+            "context.tuning_cents"
+          ],
+          "runs": 2
+        }
+      }
+    },
+    "tempo": {
+      "tier": "decision",
+      "per_run": {
+        "dither-1": 36,
+        "dither-2": 33,
+        "dither-3": 33,
+        "dither-4": 29,
+        "dither-5": 32,
+        "dither-6": 29,
+        "dither-7": 32
+      },
+      "inputs_max": 36,
+      "unseen_max": 2,
+      "unstable": {
+        "cases.girl_humming": {
+          "checks": [
+            "context.beat_ms_p95"
+          ],
+          "runs": 6
+        },
+        "cases.music_acappella_female": {
+          "checks": [
+            "context.beat_ms_p95"
+          ],
+          "runs": 2
+        },
+        "cases.onset_continuous1_brian": {
+          "checks": [
+            "context.beat_ms_p95"
+          ],
+          "runs": 1
+        },
+        "cases.onset_continuous2_sarah": {
+          "checks": [
+            "context.bpm_ratio_deviation",
+            "context.beat_ms_p95"
+          ],
+          "runs": 4
+        },
+        "cases.onset_de13_lukas": {
+          "checks": [
+            "context.bpm_ratio_deviation",
+            "context.beat_ms_p95"
+          ],
+          "runs": 1
+        },
+        "cases.onset_es3_diego": {
+          "checks": [
+            "context.beat_ms_p95"
+          ],
+          "runs": 6
+        },
+        "cases.onset_phrases2_bill": {
+          "checks": [
+            "context.bpm_ratio_deviation",
+            "context.beat_ms_p95"
+          ],
+          "runs": 7
+        },
+        "cases.onset_plosives1_george": {
+          "checks": [
+            "context.bpm_ratio_deviation",
+            "context.beat_ms_p95"
+          ],
+          "runs": 4
+        },
+        "cases.onset_plosives2_jessica": {
+          "checks": [
+            "context.beat_ms_p95"
+          ],
+          "runs": 7
+        },
+        "cases.onset_sung1_v3_george": {
+          "checks": [
+            "context.beat_ms_p95"
+          ],
+          "runs": 7
+        },
+        "cases.onset_words_fast_lily": {
+          "checks": [
+            "context.bpm_ratio_deviation",
+            "context.beat_ms_p95"
+          ],
+          "runs": 5
+        },
+        "cases.onset_words_v2_george": {
+          "checks": [
+            "context.bpm_ratio_deviation",
+            "context.beat_ms_p95"
+          ],
+          "runs": 7
+        },
+        "cases.onset_zh15_shanshan": {
+          "checks": [
+            "context.beat_ms_p95"
+          ],
+          "runs": 5
+        },
+        "cases.sfx_room_tone": {
+          "checks": [
+            "context.bpm_ratio_deviation",
+            "context.beat_ms_p95"
+          ],
+          "runs": 3
+        },
+        "cases.tts_cantonese": {
+          "checks": [
+            "context.bpm_ratio_deviation",
+            "context.beat_ms_p95"
+          ],
+          "runs": 2
+        },
+        "cases.tts_husky": {
+          "checks": [
+            "intent.quantize16.grid_distance_ratio"
+          ],
+          "runs": 2
+        },
+        "cases.tts_indian": {
+          "checks": [
+            "intent.quantize16.anchor_grid_distance"
+          ],
+          "runs": 3
+        },
+        "corpus.music-alto-jazz-scat": {
+          "checks": [
+            "context.bpm_ratio_deviation",
+            "context.beat_ms_p95"
+          ],
+          "runs": 7
+        },
+        "corpus.music-baritone-sea-shanty": {
+          "checks": [
+            "context.bpm_ratio_deviation",
+            "context.beat_ms_p95"
+          ],
+          "runs": 5
+        },
+        "corpus.music-breathy-pop": {
+          "checks": [
+            "context.beat_ms_p95"
+          ],
+          "runs": 7
+        },
+        "corpus.music-chinese-opera": {
+          "checks": [
+            "context.bpm_ratio_deviation",
+            "context.beat_ms_p95"
+          ],
+          "runs": 4
+        },
+        "corpus.music-country-yodel": {
+          "checks": [
+            "intent.quantize16.grid_distance_ratio"
+          ],
+          "runs": 1
+        },
+        "corpus.music-fast-runs": {
+          "checks": [
+            "context.beat_ms_p95"
+          ],
+          "runs": 2
+        },
+        "corpus.music-folk-irish-sean-nos": {
+          "checks": [
+            "context.bpm_ratio_deviation",
+            "context.beat_ms_p95"
+          ],
+          "runs": 6
+        },
+        "corpus.music-gospel-melisma": {
+          "checks": [
+            "context.bpm_ratio_deviation",
+            "context.beat_ms_p95"
+          ],
+          "runs": 2
+        },
+        "corpus.music-lullaby-whisper": {
+          "checks": [
+            "context.beat_ms_p95"
+          ],
+          "runs": 1
+        },
+        "corpus.music-maqam-taqsim": {
+          "checks": [
+            "context.beat_ms_p95"
+          ],
+          "runs": 2
+        },
+        "corpus.music-mezzo-art-song": {
+          "checks": [
+            "context.bpm_ratio_deviation",
+            "context.beat_ms_p95"
+          ],
+          "runs": 7
+        },
+        "corpus.music-octave-leaps": {
+          "checks": [
+            "context.bpm_ratio_deviation",
+            "context.beat_ms_p95"
+          ],
+          "runs": 7
+        },
+        "corpus.music-pop-staccato": {
+          "checks": [
+            "context.beat_ms_p95"
+          ],
+          "runs": 2
+        },
+        "corpus.music-rnb-runs": {
+          "checks": [
+            "context.bpm_ratio_deviation",
+            "context.beat_ms_p95"
+          ],
+          "runs": 3
+        },
+        "corpus.music-sibilant-lyrics": {
+          "checks": [
+            "context.beat_ms_p95"
+          ],
+          "runs": 7
+        },
+        "corpus.music-soprano-aria": {
+          "checks": [
+            "context.bpm_ratio_deviation",
+            "context.beat_ms_p95"
+          ],
+          "runs": 2
+        },
+        "corpus.sfx-birdsong": {
+          "checks": [
+            "context.beat_ms_p95"
+          ],
+          "runs": 3
+        },
+        "corpus.sfx-breathing": {
+          "checks": [
+            "context.bpm_ratio_deviation",
+            "context.beat_ms_p95"
+          ],
+          "runs": 1
+        },
+        "corpus.sfx-room-tone": {
+          "checks": [
+            "context.bpm_ratio_deviation",
+            "context.beat_ms_p95"
+          ],
+          "runs": 3
+        },
+        "corpus.sfx-wind": {
+          "checks": [
+            "context.beat_ms_p95"
+          ],
+          "runs": 5
+        },
+        "corpus.tts-cantonese": {
+          "checks": [
+            "context.bpm_ratio_deviation",
+            "context.beat_ms_p95"
+          ],
+          "runs": 4
+        },
+        "corpus.tts-deep-slow": {
+          "checks": [
+            "context.beat_ms_p95"
+          ],
+          "runs": 7
+        },
+        "corpus.tts-indian": {
+          "checks": [
+            "intent.quantize16.anchor_grid_distance"
+          ],
+          "runs": 2
+        },
+        "corpus.tts-sibilants": {
+          "checks": [
+            "context.bpm_ratio_deviation",
+            "context.beat_ms_p95"
+          ],
+          "runs": 4
+        },
+        "corpus.yt-beatbox-z5-hhLzCigU": {
+          "checks": [
+            "context.bpm_ratio_deviation",
+            "context.beat_ms_p95"
+          ],
+          "runs": 3
+        },
+        "corpus.yt-child-ZdOAo39z77w": {
+          "checks": [
+            "context.bpm_ratio_deviation",
+            "context.beat_ms_p95"
+          ],
+          "runs": 4
+        },
+        "corpus.yt-choir-o5KwuPUKLZ8": {
+          "checks": [
+            "context.beat_ms_p95"
+          ],
+          "runs": 2
+        },
+        "corpus.yt-classical-K1pYZGM4uDU": {
+          "checks": [
+            "context.bpm_ratio_deviation",
+            "context.beat_ms_p95"
+          ],
+          "runs": 7
+        },
+        "corpus.yt-folk-GdgUUc6bQAM": {
+          "checks": [
+            "context.beat_ms_p95"
+          ],
+          "runs": 6
+        },
+        "corpus.yt-folk-wbygdU0C7Lk": {
+          "checks": [
+            "intent.quantize16.grid_distance_ratio"
+          ],
+          "runs": 2
+        },
+        "corpus.yt-humming-9MM5m_TWc5E": {
+          "checks": [
+            "context.beat_ms_p95"
+          ],
+          "runs": 6
+        },
+        "corpus.yt-humming-EJdetQGxqw4": {
+          "checks": [
+            "context.bpm_ratio_deviation",
+            "context.beat_ms_p95"
+          ],
+          "runs": 2
+        },
+        "corpus.yt-scales-7YRCwe904OI": {
+          "checks": [
+            "context.beat_ms_p95"
+          ],
+          "runs": 1
+        },
+        "corpus.yt-solo-female-GhBnO84J3eU": {
+          "checks": [
+            "context.bpm_ratio_deviation",
+            "context.beat_ms_p95"
+          ],
+          "runs": 4
+        },
+        "corpus.yt-solo-female-KrJUbgaP7U0": {
+          "checks": [
+            "context.beat_ms_p95"
+          ],
+          "runs": 4
+        },
+        "corpus.yt-solo-female-PE5wLY31Nqk": {
+          "checks": [
+            "context.bpm_ratio_deviation",
+            "context.beat_ms_p95"
+          ],
+          "runs": 4
+        },
+        "corpus.yt-solo-female-ZNhM0axoz5k": {
+          "checks": [
+            "context.bpm_ratio_deviation",
+            "context.beat_ms_p95"
+          ],
+          "runs": 3
+        },
+        "corpus.yt-vibrato-uRtx9-AVFSA": {
+          "checks": [
+            "context.bpm_ratio_deviation",
+            "context.beat_ms_p95"
+          ],
+          "runs": 7
+        },
+        "synth.alto_phrase_22k": {
+          "checks": [
+            "context.bpm_ratio_deviation",
+            "context.beat_ms_p95"
+          ],
+          "runs": 1
+        },
+        "synth.tenor_vibrato_stereo": {
+          "checks": [
+            "context.beat_ms_p95"
+          ],
+          "runs": 2
+        }
+      }
+    },
+    "notes": {
+      "tier": "decision",
+      "per_run": {
+        "dither-1": 18,
+        "dither-2": 20,
+        "dither-3": 16,
+        "dither-4": 19,
+        "dither-5": 18,
+        "dither-6": 19,
+        "dither-7": 16
+      },
+      "inputs_max": 20,
+      "unseen_max": 2,
+      "unstable": {
+        "cases.girl_humming": {
+          "checks": [
+            "detection.flips"
+          ],
+          "runs": 7
+        },
+        "cases.music_acappella_female": {
+          "checks": [
+            "detection.flips"
+          ],
+          "runs": 1
+        },
+        "cases.music_legato_vocalise": {
+          "checks": [
+            "detection.coverage"
+          ],
+          "runs": 7
+        },
+        "cases.onset_es3_diego": {
+          "checks": [
+            "detection.flips",
+            "detection.coverage"
+          ],
+          "runs": 6
+        },
+        "cases.onset_sung1_v3_george": {
+          "checks": [
+            "detection.flips",
+            "detection.coverage"
+          ],
+          "runs": 7
+        },
+        "cases.onset_words_fast_lily": {
+          "checks": [
+            "detection.flips"
+          ],
+          "runs": 2
+        },
+        "cases.onset_words_v2_george": {
+          "checks": [
+            "detection.flips",
+            "detection.coverage"
+          ],
+          "runs": 7
+        },
+        "cases.onset_zh15_shanshan": {
+          "checks": [
+            "detection.flips",
+            "detection.coverage"
+          ],
+          "runs": 5
+        },
+        "cases.sfx_room_tone": {
+          "checks": [
+            "detection.flips",
+            "detection.coverage"
+          ],
+          "runs": 7
+        },
+        "corpus.music-breathy-pop": {
+          "checks": [
+            "detection.flips",
+            "detection.coverage"
+          ],
+          "runs": 7
+        },
+        "corpus.music-mezzo-art-song": {
+          "checks": [
+            "detection.flips"
+          ],
+          "runs": 5
+        },
+        "corpus.music-octave-leaps": {
+          "checks": [
+            "detection.flips",
+            "detection.coverage"
+          ],
+          "runs": 7
+        },
+        "corpus.music-soprano-aria": {
+          "checks": [
+            "detection.flips"
+          ],
+          "runs": 1
+        },
+        "corpus.sfx-birdsong": {
+          "checks": [
+            "detection.flips",
+            "detection.coverage"
+          ],
+          "runs": 4
+        },
+        "corpus.sfx-breathing": {
+          "checks": [
+            "detection.flips",
+            "detection.coverage"
+          ],
+          "runs": 4
+        },
+        "corpus.sfx-room-tone": {
+          "checks": [
+            "detection.flips",
+            "detection.coverage"
+          ],
+          "runs": 7
+        },
+        "corpus.sfx-whistle": {
+          "checks": [
+            "detection.coverage"
+          ],
+          "runs": 7
+        },
+        "corpus.sfx-wind": {
+          "checks": [
+            "detection.flips",
+            "detection.coverage"
+          ],
+          "runs": 5
+        },
+        "corpus.tts-deep-slow": {
+          "checks": [
+            "detection.flips",
+            "detection.coverage"
+          ],
+          "runs": 7
+        },
+        "corpus.tts-husky": {
+          "checks": [
+            "detection.coverage"
+          ],
+          "runs": 1
+        },
+        "corpus.tts-nigerian": {
+          "checks": [
+            "detection.coverage"
+          ],
+          "runs": 1
+        },
+        "corpus.yt-child-ZdOAo39z77w": {
+          "checks": [
+            "detection.flips"
+          ],
+          "runs": 2
+        },
+        "corpus.yt-classical-K1pYZGM4uDU": {
+          "checks": [
+            "detection.flips"
+          ],
+          "runs": 7
+        },
+        "corpus.yt-folk-GdgUUc6bQAM": {
+          "checks": [
+            "detection.flips"
+          ],
+          "runs": 2
+        },
+        "corpus.yt-humming-EJdetQGxqw4": {
+          "checks": [
+            "detection.flips"
+          ],
+          "runs": 2
+        },
+        "corpus.yt-solo-female-PE5wLY31Nqk": {
+          "checks": [
+            "detection.flips"
+          ],
+          "runs": 1
+        },
+        "corpus.yt-vibrato-uRtx9-AVFSA": {
+          "checks": [
+            "detection.flips"
+          ],
+          "runs": 5
+        },
+        "synth.tenor_vibrato_stereo": {
+          "checks": [
+            "detection.coverage"
+          ],
+          "runs": 2
+        }
+      }
+    },
+    "render.null_db": {
+      "tier": "quality",
+      "per_run": {
+        "dither-1": 3,
+        "dither-2": 3,
+        "dither-3": 3,
+        "dither-4": 3,
+        "dither-5": 3,
+        "dither-6": 3,
+        "dither-7": 3
+      },
+      "inputs_max": 3,
+      "unseen_max": 0,
+      "unstable": {
+        "cases.sfx_room_tone": {
+          "checks": [
+            "render.null_db"
+          ],
+          "runs": 7
+        },
+        "corpus.sfx-room-tone": {
+          "checks": [
+            "render.null_db"
+          ],
+          "runs": 7
+        },
+        "corpus.yt-folk-GdgUUc6bQAM": {
+          "checks": [
+            "render.null_db"
+          ],
+          "runs": 7
+        }
+      }
+    },
+    "render.lsd_db_mean": {
+      "tier": "quality",
+      "per_run": {
+        "dither-1": 11,
+        "dither-2": 6,
+        "dither-3": 5,
+        "dither-4": 10,
+        "dither-5": 9,
+        "dither-6": 6,
+        "dither-7": 5
+      },
+      "inputs_max": 11,
+      "unseen_max": 4,
+      "unstable": {
+        "cases.girl_humming": {
+          "checks": [
+            "render.lsd_db_mean"
+          ],
+          "runs": 4
+        },
+        "cases.onset_es3_diego": {
+          "checks": [
+            "render.lsd_db_mean"
+          ],
+          "runs": 6
+        },
+        "cases.onset_it14_alice": {
+          "checks": [
+            "render.lsd_db_mean"
+          ],
+          "runs": 3
+        },
+        "cases.onset_zh15_shanshan": {
+          "checks": [
+            "render.lsd_db_mean"
+          ],
+          "runs": 4
+        },
+        "cases.tone_a2_110hz": {
+          "checks": [
+            "render.lsd_db_mean"
+          ],
+          "runs": 3
+        },
+        "cases.tts_mandarin": {
+          "checks": [
+            "render.lsd_db_mean"
+          ],
+          "runs": 1
+        },
+        "corpus.music-chinese-opera": {
+          "checks": [
+            "render.lsd_db_mean"
+          ],
+          "runs": 1
+        },
+        "corpus.music-mezzo-art-song": {
+          "checks": [
+            "render.lsd_db_mean"
+          ],
+          "runs": 1
+        },
+        "corpus.music-soprano-aria": {
+          "checks": [
+            "render.lsd_db_mean"
+          ],
+          "runs": 4
+        },
+        "corpus.sfx-breathing": {
+          "checks": [
+            "render.lsd_db_mean"
+          ],
+          "runs": 1
+        },
+        "corpus.sfx-flute": {
+          "checks": [
+            "render.lsd_db_mean"
+          ],
+          "runs": 2
+        },
+        "corpus.tts-child": {
+          "checks": [
+            "render.lsd_db_mean"
+          ],
+          "runs": 3
+        },
+        "corpus.tts-deep-slow": {
+          "checks": [
+            "render.lsd_db_mean"
+          ],
+          "runs": 1
+        },
+        "corpus.yt-beatbox-z5-hhLzCigU": {
+          "checks": [
+            "render.lsd_db_mean"
+          ],
+          "runs": 5
+        },
+        "corpus.yt-folk-GdgUUc6bQAM": {
+          "checks": [
+            "render.lsd_db_mean"
+          ],
+          "runs": 1
+        },
+        "corpus.yt-solo-female-ZNhM0axoz5k": {
+          "checks": [
+            "render.lsd_db_mean"
+          ],
+          "runs": 1
+        },
+        "corpus.yt-solo-male-177v6Laqhi4": {
+          "checks": [
+            "render.lsd_db_mean"
+          ],
+          "runs": 2
+        },
+        "corpus.yt-vibrato-uRtx9-AVFSA": {
+          "checks": [
+            "render.lsd_db_mean"
+          ],
+          "runs": 6
+        },
+        "synth.soft_notes": {
+          "checks": [
+            "render.lsd_db_mean"
+          ],
+          "runs": 1
+        },
+        "synth.staccato": {
+          "checks": [
+            "render.lsd_db_mean"
+          ],
+          "runs": 2
+        }
+      }
+    },
+    "render.lsd_db_p95": {
+      "tier": "quality",
+      "per_run": {
+        "dither-1": 9,
+        "dither-2": 2,
+        "dither-3": 3,
+        "dither-4": 4,
+        "dither-5": 3,
+        "dither-6": 5,
+        "dither-7": 3
+      },
+      "inputs_max": 9,
+      "unseen_max": 3,
+      "unstable": {
+        "cases.onset_es3_diego": {
+          "checks": [
+            "render.lsd_db_p95"
+          ],
+          "runs": 6
+        },
+        "cases.onset_it14_alice": {
+          "checks": [
+            "render.lsd_db_p95"
+          ],
+          "runs": 3
+        },
+        "cases.onset_words_v2_george": {
+          "checks": [
+            "render.lsd_db_p95"
+          ],
+          "runs": 2
+        },
+        "cases.onset_zh15_shanshan": {
+          "checks": [
+            "render.lsd_db_p95"
+          ],
+          "runs": 4
+        },
+        "corpus.music-mezzo-art-song": {
+          "checks": [
+            "render.lsd_db_p95"
+          ],
+          "runs": 1
+        },
+        "corpus.sfx-breathing": {
+          "checks": [
+            "render.lsd_db_p95"
+          ],
+          "runs": 1
+        },
+        "corpus.tts-child": {
+          "checks": [
+            "render.lsd_db_p95"
+          ],
+          "runs": 2
+        },
+        "corpus.tts-husky": {
+          "checks": [
+            "render.lsd_db_p95"
+          ],
+          "runs": 1
+        },
+        "corpus.yt-beatbox-z5-hhLzCigU": {
+          "checks": [
+            "render.lsd_db_p95"
+          ],
+          "runs": 5
+        },
+        "corpus.yt-vibrato-uRtx9-AVFSA": {
+          "checks": [
+            "render.lsd_db_p95"
+          ],
+          "runs": 1
+        },
+        "synth.staccato": {
+          "checks": [
+            "render.lsd_db_p95"
+          ],
+          "runs": 3
+        }
+      }
+    },
+    "render.f0_cents_p50": {
+      "tier": "quality",
+      "per_run": {
+        "dither-1": 23,
+        "dither-2": 25,
+        "dither-3": 22,
+        "dither-4": 24,
+        "dither-5": 17,
+        "dither-6": 25,
+        "dither-7": 20
+      },
+      "inputs_max": 25,
+      "unseen_max": 4,
+      "unstable": {
+        "cases.arabella": {
+          "checks": [
+            "render.f0_cents_p50"
+          ],
+          "runs": 1
+        },
+        "cases.girl_humming": {
+          "checks": [
+            "render.f0_cents_p50"
+          ],
+          "runs": 2
+        },
+        "cases.man_nonsense": {
+          "checks": [
+            "render.f0_cents_p50"
+          ],
+          "runs": 1
+        },
+        "cases.miguel": {
+          "checks": [
+            "render.f0_cents_p50"
+          ],
+          "runs": 2
+        },
+        "cases.onset_continuous1_brian": {
+          "checks": [
+            "render.f0_cents_p50"
+          ],
+          "runs": 1
+        },
+        "cases.onset_continuous2_sarah": {
+          "checks": [
+            "render.f0_cents_p50"
+          ],
+          "runs": 3
+        },
+        "cases.onset_de13_lukas": {
+          "checks": [
+            "render.f0_cents_p50"
+          ],
+          "runs": 1
+        },
+        "cases.onset_es3_diego": {
+          "checks": [
+            "render.f0_cents_p50"
+          ],
+          "runs": 7
+        },
+        "cases.onset_it14_alice": {
+          "checks": [
+            "render.f0_cents_p50"
+          ],
+          "runs": 3
+        },
+        "cases.onset_phrases2_bill": {
+          "checks": [
+            "render.f0_cents_p50"
+          ],
+          "runs": 1
+        },
+        "cases.onset_sung1_v3_george": {
+          "checks": [
+            "render.f0_cents_p50"
+          ],
+          "runs": 4
+        },
+        "cases.onset_sung3_v3_jessica": {
+          "checks": [
+            "render.f0_cents_p50"
+          ],
+          "runs": 3
+        },
+        "cases.onset_words_v2_george": {
+          "checks": [
+            "render.f0_cents_p50"
+          ],
+          "runs": 2
+        },
+        "cases.onset_words_v3b_alice": {
+          "checks": [
+            "render.f0_cents_p50"
+          ],
+          "runs": 1
+        },
+        "cases.onset_zh15_shanshan": {
+          "checks": [
+            "render.f0_cents_p50"
+          ],
+          "runs": 7
+        },
+        "cases.sfx_room_tone": {
+          "checks": [
+            "render.f0_cents_p50"
+          ],
+          "runs": 2
+        },
+        "cases.tts_cantonese": {
+          "checks": [
+            "render.f0_cents_p50"
+          ],
+          "runs": 1
+        },
+        "cases.tts_fast": {
+          "checks": [
+            "render.f0_cents_p50"
+          ],
+          "runs": 1
+        },
+        "cases.tts_mandarin": {
+          "checks": [
+            "render.f0_cents_p50"
+          ],
+          "runs": 3
+        },
+        "corpus.music-alto-jazz-scat": {
+          "checks": [
+            "render.f0_cents_p50"
+          ],
+          "runs": 7
+        },
+        "corpus.music-breathy-pop": {
+          "checks": [
+            "render.f0_cents_p50"
+          ],
+          "runs": 7
+        },
+        "corpus.music-chinese-opera": {
+          "checks": [
+            "render.f0_cents_p50"
+          ],
+          "runs": 4
+        },
+        "corpus.music-country-yodel": {
+          "checks": [
+            "render.f0_cents_p50"
+          ],
+          "runs": 2
+        },
+        "corpus.music-folk-irish-sean-nos": {
+          "checks": [
+            "render.f0_cents_p50"
+          ],
+          "runs": 3
+        },
+        "corpus.music-mezzo-art-song": {
+          "checks": [
+            "render.f0_cents_p50"
+          ],
+          "runs": 4
+        },
+        "corpus.music-pop-staccato": {
+          "checks": [
+            "render.f0_cents_p50"
+          ],
+          "runs": 1
+        },
+        "corpus.music-rnb-runs": {
+          "checks": [
+            "render.f0_cents_p50"
+          ],
+          "runs": 6
+        },
+        "corpus.music-soprano-aria": {
+          "checks": [
+            "render.f0_cents_p50"
+          ],
+          "runs": 4
+        },
+        "corpus.music-tenor-ballad": {
+          "checks": [
+            "render.f0_cents_p50"
+          ],
+          "runs": 1
+        },
+        "corpus.sfx-room-tone": {
+          "checks": [
+            "render.f0_cents_p50"
+          ],
+          "runs": 3
+        },
+        "corpus.tts-cantonese": {
+          "checks": [
+            "render.f0_cents_p50"
+          ],
+          "runs": 1
+        },
+        "corpus.tts-child": {
+          "checks": [
+            "render.f0_cents_p50"
+          ],
+          "runs": 3
+        },
+        "corpus.tts-deep-slow": {
+          "checks": [
+            "render.f0_cents_p50"
+          ],
+          "runs": 4
+        },
+        "corpus.tts-fast": {
+          "checks": [
+            "render.f0_cents_p50"
+          ],
+          "runs": 2
+        },
+        "corpus.tts-mandarin": {
+          "checks": [
+            "render.f0_cents_p50"
+          ],
+          "runs": 4
+        },
+        "corpus.tts-pauses": {
+          "checks": [
+            "render.f0_cents_p50"
+          ],
+          "runs": 6
+        },
+        "corpus.tts-sings-female": {
+          "checks": [
+            "render.f0_cents_p50"
+          ],
+          "runs": 1
+        },
+        "corpus.yt-beatbox-z5-hhLzCigU": {
+          "checks": [
+            "render.f0_cents_p50"
+          ],
+          "runs": 5
+        },
+        "corpus.yt-choir-o5KwuPUKLZ8": {
+          "checks": [
+            "render.f0_cents_p50"
+          ],
+          "runs": 2
+        },
+        "corpus.yt-folk-GdgUUc6bQAM": {
+          "checks": [
+            "render.f0_cents_p50"
+          ],
+          "runs": 7
+        },
+        "corpus.yt-humming-9MM5m_TWc5E": {
+          "checks": [
+            "render.f0_cents_p50"
+          ],
+          "runs": 5
+        },
+        "corpus.yt-humming-EJdetQGxqw4": {
+          "checks": [
+            "render.f0_cents_p50"
+          ],
+          "runs": 7
+        },
+        "corpus.yt-scales-7YRCwe904OI": {
+          "checks": [
+            "render.f0_cents_p50"
+          ],
+          "runs": 4
+        },
+        "corpus.yt-scales-t8Nfnk24xoA": {
+          "checks": [
+            "render.f0_cents_p50"
+          ],
+          "runs": 1
+        },
+        "corpus.yt-solo-female-KrJUbgaP7U0": {
+          "checks": [
+            "render.f0_cents_p50"
+          ],
+          "runs": 4
+        },
+        "corpus.yt-solo-female-ZNhM0axoz5k": {
+          "checks": [
+            "render.f0_cents_p50"
+          ],
+          "runs": 1
+        },
+        "corpus.yt-solo-male-177v6Laqhi4": {
+          "checks": [
+            "render.f0_cents_p50"
+          ],
+          "runs": 2
+        },
+        "corpus.yt-solo-male-kB-fzGm5Y5w": {
+          "checks": [
+            "render.f0_cents_p50"
+          ],
+          "runs": 2
+        },
+        "corpus.yt-vibrato-uRtx9-AVFSA": {
+          "checks": [
+            "render.f0_cents_p50"
+          ],
+          "runs": 7
+        }
+      }
+    },
+    "render.f0_cents_p95": {
+      "tier": "quality",
+      "per_run": {
+        "dither-1": 67,
+        "dither-2": 63,
+        "dither-3": 64,
+        "dither-4": 71,
+        "dither-5": 67,
+        "dither-6": 69,
+        "dither-7": 65
+      },
+      "inputs_max": 71,
+      "unseen_max": 4,
+      "unstable": {
+        "cases.arabella": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 2
+        },
+        "cases.girl_humming": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 7
+        },
+        "cases.man_nonsense": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 6
+        },
+        "cases.miguel": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 2
+        },
+        "cases.music_pop_staccato": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 5
+        },
+        "cases.music_vibrato_wide": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 1
+        },
+        "cases.onset_continuous1_brian": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 1
+        },
+        "cases.onset_continuous2_sarah": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 3
+        },
+        "cases.onset_de13_lukas": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 3
+        },
+        "cases.onset_es3_diego": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 7
+        },
+        "cases.onset_it14_alice": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 6
+        },
+        "cases.onset_phrases1_sarah": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 6
+        },
+        "cases.onset_phrases2_bill": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 6
+        },
+        "cases.onset_phrases3_lily": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 4
+        },
+        "cases.onset_plosives1_george": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 6
+        },
+        "cases.onset_sung1_v3_george": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 7
+        },
+        "cases.onset_sung3_v3_jessica": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 3
+        },
+        "cases.onset_sung_v2_alice": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 6
+        },
+        "cases.onset_words_fast_lily": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 7
+        },
+        "cases.onset_words_flash_alice": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 7
+        },
+        "cases.onset_words_slow_alice": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 2
+        },
+        "cases.onset_words_v2_george": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 6
+        },
+        "cases.onset_words_v3b_alice": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 6
+        },
+        "cases.onset_zh15_shanshan": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 7
+        },
+        "cases.sfx_choir_ooh": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 5
+        },
+        "cases.sfx_room_tone": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 4
+        },
+        "cases.squeeky_alien": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 2
+        },
+        "cases.tts_cantonese": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 4
+        },
+        "cases.tts_danish": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 3
+        },
+        "cases.tts_fast": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 1
+        },
+        "cases.tts_french": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 2
+        },
+        "cases.tts_husky": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 2
+        },
+        "cases.tts_mandarin": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 7
+        },
+        "cases.tts_whisper": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 3
+        },
+        "corpus.music-acappella-female": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 4
+        },
+        "corpus.music-alto-jazz-scat": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 7
+        },
+        "corpus.music-baritone-sea-shanty": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 6
+        },
+        "corpus.music-blues-growl": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 7
+        },
+        "corpus.music-breathy-pop": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 7
+        },
+        "corpus.music-chinese-opera": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 7
+        },
+        "corpus.music-country-yodel": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 7
+        },
+        "corpus.music-fast-runs": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 1
+        },
+        "corpus.music-folk-irish-sean-nos": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 4
+        },
+        "corpus.music-gospel-melisma": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 6
+        },
+        "corpus.music-humming-tune": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 1
+        },
+        "corpus.music-legato-vocalise": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 1
+        },
+        "corpus.music-lullaby-whisper": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 6
+        },
+        "corpus.music-maqam-taqsim": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 7
+        },
+        "corpus.music-mezzo-art-song": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 7
+        },
+        "corpus.music-octave-leaps": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 1
+        },
+        "corpus.music-pop-staccato": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 7
+        },
+        "corpus.music-raga-alap": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 4
+        },
+        "corpus.music-rnb-runs": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 7
+        },
+        "corpus.music-rock-belt": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 2
+        },
+        "corpus.music-sibilant-lyrics": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 7
+        },
+        "corpus.music-soprano-aria": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 6
+        },
+        "corpus.music-stereo-church": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 1
+        },
+        "corpus.music-straight-tone": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 4
+        },
+        "corpus.music-tenor-ballad": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 2
+        },
+        "corpus.sfx-birdsong": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 3
+        },
+        "corpus.sfx-breathing": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 1
+        },
+        "corpus.sfx-choir-ooh": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 6
+        },
+        "corpus.sfx-flute": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 2
+        },
+        "corpus.sfx-room-tone": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 5
+        },
+        "corpus.sfx-whistle": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 5
+        },
+        "corpus.tts-cantonese": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 7
+        },
+        "corpus.tts-child": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 3
+        },
+        "corpus.tts-danish": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 2
+        },
+        "corpus.tts-deep-slow": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 7
+        },
+        "corpus.tts-excited": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 2
+        },
+        "corpus.tts-fast": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 2
+        },
+        "corpus.tts-french": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 2
+        },
+        "corpus.tts-husky": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 1
+        },
+        "corpus.tts-mandarin": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 7
+        },
+        "corpus.tts-nigerian": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 5
+        },
+        "corpus.tts-old-british": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 4
+        },
+        "corpus.tts-pauses": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 6
+        },
+        "corpus.tts-sings-female": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 6
+        },
+        "corpus.tts-whisper": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 3
+        },
+        "corpus.yt-beatbox-z5-hhLzCigU": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 7
+        },
+        "corpus.yt-child-ZdOAo39z77w": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 3
+        },
+        "corpus.yt-choir-o5KwuPUKLZ8": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 7
+        },
+        "corpus.yt-classical-K1pYZGM4uDU": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 7
+        },
+        "corpus.yt-classical-OutQGPa5yHo": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 7
+        },
+        "corpus.yt-folk-GdgUUc6bQAM": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 7
+        },
+        "corpus.yt-folk-t1bs_CkcJJE": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 2
+        },
+        "corpus.yt-folk-wbygdU0C7Lk": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 2
+        },
+        "corpus.yt-humming-9MM5m_TWc5E": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 7
+        },
+        "corpus.yt-humming-EJdetQGxqw4": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 7
+        },
+        "corpus.yt-scales-7YRCwe904OI": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 7
+        },
+        "corpus.yt-scales-t8Nfnk24xoA": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 7
+        },
+        "corpus.yt-solo-female-GhBnO84J3eU": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 1
+        },
+        "corpus.yt-solo-female-KrJUbgaP7U0": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 7
+        },
+        "corpus.yt-solo-female-PE5wLY31Nqk": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 1
+        },
+        "corpus.yt-solo-female-ZNhM0axoz5k": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 7
+        },
+        "corpus.yt-solo-male-177v6Laqhi4": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 6
+        },
+        "corpus.yt-solo-male-bge7DF9Krgs": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 3
+        },
+        "corpus.yt-solo-male-kB-fzGm5Y5w": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 7
+        },
+        "corpus.yt-speech-LJxZi17G0yw": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 2
+        },
+        "corpus.yt-vibrato-uRtx9-AVFSA": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 7
+        },
+        "synth.fast_run": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 1
+        },
+        "synth.sibilant_words": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 1
+        },
+        "synth.tenor_vibrato_stereo": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 2
+        },
+        "synth.wide_vibrato_32k": {
+          "checks": [
+            "render.f0_cents_p95"
+          ],
+          "runs": 4
+        }
+      }
+    },
+    "render.f0_voicing_mismatch": {
+      "tier": "quality",
+      "per_run": {
+        "dither-1": 32,
+        "dither-2": 25,
+        "dither-3": 22,
+        "dither-4": 29,
+        "dither-5": 22,
+        "dither-6": 28,
+        "dither-7": 24
+      },
+      "inputs_max": 32,
+      "unseen_max": 4,
+      "unstable": {
+        "cases.man_nonsense": {
+          "checks": [
+            "render.f0_voicing_mismatch"
+          ],
+          "runs": 5
+        },
+        "cases.miguel": {
+          "checks": [
+            "render.f0_voicing_mismatch"
+          ],
+          "runs": 2
+        },
+        "cases.onset_continuous1_brian": {
+          "checks": [
+            "render.f0_voicing_mismatch"
+          ],
+          "runs": 1
+        },
+        "cases.onset_de13_lukas": {
+          "checks": [
+            "render.f0_voicing_mismatch"
+          ],
+          "runs": 1
+        },
+        "cases.onset_es3_diego": {
+          "checks": [
+            "render.f0_voicing_mismatch"
+          ],
+          "runs": 6
+        },
+        "cases.onset_it14_alice": {
+          "checks": [
+            "render.f0_voicing_mismatch"
+          ],
+          "runs": 4
+        },
+        "cases.onset_phrases2_bill": {
+          "checks": [
+            "render.f0_voicing_mismatch"
+          ],
+          "runs": 4
+        },
+        "cases.onset_plosives1_george": {
+          "checks": [
+            "render.f0_voicing_mismatch"
+          ],
+          "runs": 4
+        },
+        "cases.onset_words_v2_george": {
+          "checks": [
+            "render.f0_voicing_mismatch"
+          ],
+          "runs": 2
+        },
+        "cases.onset_words_v3b_alice": {
+          "checks": [
+            "render.f0_voicing_mismatch"
+          ],
+          "runs": 1
+        },
+        "cases.onset_zh15_shanshan": {
+          "checks": [
+            "render.f0_voicing_mismatch"
+          ],
+          "runs": 7
+        },
+        "cases.sfx_choir_ooh": {
+          "checks": [
+            "render.f0_voicing_mismatch"
+          ],
+          "runs": 5
+        },
+        "cases.sfx_room_tone": {
+          "checks": [
+            "render.f0_voicing_mismatch"
+          ],
+          "runs": 1
+        },
+        "cases.tts_cantonese": {
+          "checks": [
+            "render.f0_voicing_mismatch"
+          ],
+          "runs": 2
+        },
+        "cases.tts_fast": {
+          "checks": [
+            "render.f0_voicing_mismatch"
+          ],
+          "runs": 1
+        },
+        "corpus.music-alto-jazz-scat": {
+          "checks": [
+            "render.f0_voicing_mismatch"
+          ],
+          "runs": 3
+        },
+        "corpus.music-baritone-sea-shanty": {
+          "checks": [
+            "render.f0_voicing_mismatch"
+          ],
+          "runs": 6
+        },
+        "corpus.music-blues-growl": {
+          "checks": [
+            "render.f0_voicing_mismatch"
+          ],
+          "runs": 6
+        },
+        "corpus.music-country-yodel": {
+          "checks": [
+            "render.f0_voicing_mismatch"
+          ],
+          "runs": 2
+        },
+        "corpus.music-mezzo-art-song": {
+          "checks": [
+            "render.f0_voicing_mismatch"
+          ],
+          "runs": 1
+        },
+        "corpus.sfx-breathing": {
+          "checks": [
+            "render.f0_voicing_mismatch"
+          ],
+          "runs": 1
+        },
+        "corpus.sfx-choir-ooh": {
+          "checks": [
+            "render.f0_voicing_mismatch"
+          ],
+          "runs": 6
+        },
+        "corpus.sfx-room-tone": {
+          "checks": [
+            "render.f0_voicing_mismatch"
+          ],
+          "runs": 4
+        },
+        "corpus.tts-cantonese": {
+          "checks": [
+            "render.f0_voicing_mismatch"
+          ],
+          "runs": 3
+        },
+        "corpus.tts-child": {
+          "checks": [
+            "render.f0_voicing_mismatch"
+          ],
+          "runs": 2
+        },
+        "corpus.tts-deep-slow": {
+          "checks": [
+            "render.f0_voicing_mismatch"
+          ],
+          "runs": 3
+        },
+        "corpus.tts-fast": {
+          "checks": [
+            "render.f0_voicing_mismatch"
+          ],
+          "runs": 2
+        },
+        "corpus.tts-husky": {
+          "checks": [
+            "render.f0_voicing_mismatch"
+          ],
+          "runs": 1
+        },
+        "corpus.tts-mandarin": {
+          "checks": [
+            "render.f0_voicing_mismatch"
+          ],
+          "runs": 1
+        },
+        "corpus.tts-pauses": {
+          "checks": [
+            "render.f0_voicing_mismatch"
+          ],
+          "runs": 6
+        },
+        "corpus.yt-beatbox-z5-hhLzCigU": {
+          "checks": [
+            "render.f0_voicing_mismatch"
+          ],
+          "runs": 6
+        },
+        "corpus.yt-child-ZdOAo39z77w": {
+          "checks": [
+            "render.f0_voicing_mismatch"
+          ],
+          "runs": 2
+        },
+        "corpus.yt-choir-o5KwuPUKLZ8": {
+          "checks": [
+            "render.f0_voicing_mismatch"
+          ],
+          "runs": 7
+        },
+        "corpus.yt-classical-K1pYZGM4uDU": {
+          "checks": [
+            "render.f0_voicing_mismatch"
+          ],
+          "runs": 7
+        },
+        "corpus.yt-classical-OutQGPa5yHo": {
+          "checks": [
+            "render.f0_voicing_mismatch"
+          ],
+          "runs": 6
+        },
+        "corpus.yt-folk-GdgUUc6bQAM": {
+          "checks": [
+            "render.f0_voicing_mismatch"
+          ],
+          "runs": 7
+        },
+        "corpus.yt-folk-t1bs_CkcJJE": {
+          "checks": [
+            "render.f0_voicing_mismatch"
+          ],
+          "runs": 1
+        },
+        "corpus.yt-humming-9MM5m_TWc5E": {
+          "checks": [
+            "render.f0_voicing_mismatch"
+          ],
+          "runs": 2
+        },
+        "corpus.yt-humming-EJdetQGxqw4": {
+          "checks": [
+            "render.f0_voicing_mismatch"
+          ],
+          "runs": 7
+        },
+        "corpus.yt-scales-7YRCwe904OI": {
+          "checks": [
+            "render.f0_voicing_mismatch"
+          ],
+          "runs": 6
+        },
+        "corpus.yt-scales-t8Nfnk24xoA": {
+          "checks": [
+            "render.f0_voicing_mismatch"
+          ],
+          "runs": 2
+        },
+        "corpus.yt-solo-female-KrJUbgaP7U0": {
+          "checks": [
+            "render.f0_voicing_mismatch"
+          ],
+          "runs": 6
+        },
+        "corpus.yt-solo-female-ZNhM0axoz5k": {
+          "checks": [
+            "render.f0_voicing_mismatch"
+          ],
+          "runs": 2
+        },
+        "corpus.yt-solo-male-177v6Laqhi4": {
+          "checks": [
+            "render.f0_voicing_mismatch"
+          ],
+          "runs": 6
+        },
+        "corpus.yt-solo-male-bge7DF9Krgs": {
+          "checks": [
+            "render.f0_voicing_mismatch"
+          ],
+          "runs": 3
+        },
+        "corpus.yt-solo-male-kB-fzGm5Y5w": {
+          "checks": [
+            "render.f0_voicing_mismatch"
+          ],
+          "runs": 7
+        },
+        "corpus.yt-speech-LJxZi17G0yw": {
+          "checks": [
+            "render.f0_voicing_mismatch"
+          ],
+          "runs": 5
+        },
+        "corpus.yt-vibrato-uRtx9-AVFSA": {
+          "checks": [
+            "render.f0_voicing_mismatch"
+          ],
+          "runs": 7
+        }
+      }
+    },
+    "intent.pitch_up3.median_error_cents": {
+      "tier": "quality",
+      "per_run": {
+        "dither-1": 3,
+        "dither-2": 2,
+        "dither-3": 2,
+        "dither-4": 2,
+        "dither-5": 2,
+        "dither-6": 1,
+        "dither-7": 0
+      },
+      "inputs_max": 3,
+      "unseen_max": 1,
+      "unstable": {
+        "cases.tts_fast": {
+          "checks": [
+            "intent.pitch_up3.median_error_cents"
+          ],
+          "runs": 1
+        },
+        "corpus.sfx-birdsong": {
+          "checks": [
+            "intent.pitch_up3.median_error_cents"
+          ],
+          "runs": 3
+        },
+        "corpus.sfx-breathing": {
+          "checks": [
+            "intent.pitch_up3.median_error_cents"
+          ],
+          "runs": 3
+        },
+        "corpus.tts-fast": {
+          "checks": [
+            "intent.pitch_up3.median_error_cents"
+          ],
+          "runs": 2
+        },
+        "corpus.yt-child-ZdOAo39z77w": {
+          "checks": [
+            "intent.pitch_up3.median_error_cents"
+          ],
+          "runs": 1
+        },
+        "corpus.yt-solo-male-bge7DF9Krgs": {
+          "checks": [
+            "intent.pitch_up3.median_error_cents"
+          ],
+          "runs": 2
+        }
+      }
+    },
+    "intent.pitch_up3.notes_within_10ct": {
+      "tier": "quality",
+      "per_run": {
+        "dither-1": 2,
+        "dither-2": 1,
+        "dither-3": 0,
+        "dither-4": 1,
+        "dither-5": 0,
+        "dither-6": 0,
+        "dither-7": 0
+      },
+      "inputs_max": 2,
+      "unseen_max": 0,
+      "unstable": {
+        "cases.onset_zh15_shanshan": {
+          "checks": [
+            "intent.pitch_up3.notes_within_10ct"
+          ],
+          "runs": 2
+        },
+        "corpus.sfx-birdsong": {
+          "checks": [
+            "intent.pitch_up3.notes_within_10ct"
+          ],
+          "runs": 2
+        }
+      }
+    },
+    "intent.pitch_down5.median_error_cents": {
+      "tier": "quality",
+      "per_run": {
+        "dither-1": 2,
+        "dither-2": 1,
+        "dither-3": 3,
+        "dither-4": 4,
+        "dither-5": 5,
+        "dither-6": 3,
+        "dither-7": 5
+      },
+      "inputs_max": 5,
+      "unseen_max": 2,
+      "unstable": {
+        "cases.onset_es3_diego": {
+          "checks": [
+            "intent.pitch_down5.median_error_cents"
+          ],
+          "runs": 6
+        },
+        "cases.squeeky_alien": {
+          "checks": [
+            "intent.pitch_down5.median_error_cents"
+          ],
+          "runs": 1
+        },
+        "corpus.sfx-birdsong": {
+          "checks": [
+            "intent.pitch_down5.median_error_cents"
+          ],
+          "runs": 2
+        },
+        "corpus.tts-announcer": {
+          "checks": [
+            "intent.pitch_down5.median_error_cents"
+          ],
+          "runs": 2
+        },
+        "corpus.tts-child": {
+          "checks": [
+            "intent.pitch_down5.median_error_cents"
+          ],
+          "runs": 3
+        },
+        "corpus.yt-child-ZdOAo39z77w": {
+          "checks": [
+            "intent.pitch_down5.median_error_cents"
+          ],
+          "runs": 1
+        },
+        "corpus.yt-folk-t1bs_CkcJJE": {
+          "checks": [
+            "intent.pitch_down5.median_error_cents"
+          ],
+          "runs": 2
+        },
+        "corpus.yt-humming-EJdetQGxqw4": {
+          "checks": [
+            "intent.pitch_down5.median_error_cents"
+          ],
+          "runs": 6
+        }
+      }
+    },
+    "intent.pitch_down5.notes_within_10ct": {
+      "tier": "quality",
+      "per_run": {
+        "dither-1": 4,
+        "dither-2": 4,
+        "dither-3": 5,
+        "dither-4": 5,
+        "dither-5": 3,
+        "dither-6": 3,
+        "dither-7": 1
+      },
+      "inputs_max": 5,
+      "unseen_max": 1,
+      "unstable": {
+        "cases.onset_de13_lukas": {
+          "checks": [
+            "intent.pitch_down5.notes_within_10ct"
+          ],
+          "runs": 1
+        },
+        "cases.onset_es3_diego": {
+          "checks": [
+            "intent.pitch_down5.notes_within_10ct"
+          ],
+          "runs": 4
+        },
+        "cases.onset_zh15_shanshan": {
+          "checks": [
+            "intent.pitch_down5.notes_within_10ct"
+          ],
+          "runs": 2
+        },
+        "cases.tts_fast": {
+          "checks": [
+            "intent.pitch_down5.notes_within_10ct"
+          ],
+          "runs": 1
+        },
+        "corpus.sfx-birdsong": {
+          "checks": [
+            "intent.pitch_down5.notes_within_10ct"
+          ],
+          "runs": 4
+        },
+        "corpus.tts-fast": {
+          "checks": [
+            "intent.pitch_down5.notes_within_10ct"
+          ],
+          "runs": 2
+        },
+        "corpus.tts-husky": {
+          "checks": [
+            "intent.pitch_down5.notes_within_10ct"
+          ],
+          "runs": 1
+        },
+        "corpus.tts-pauses": {
+          "checks": [
+            "intent.pitch_down5.notes_within_10ct"
+          ],
+          "runs": 6
+        },
+        "corpus.yt-beatbox-z5-hhLzCigU": {
+          "checks": [
+            "intent.pitch_down5.notes_within_10ct"
+          ],
+          "runs": 2
+        },
+        "corpus.yt-classical-OutQGPa5yHo": {
+          "checks": [
+            "intent.pitch_down5.notes_within_10ct"
+          ],
+          "runs": 2
+        }
+      }
+    },
+    "intent.modulation0.vibrato_ratio": {
+      "tier": "quality",
+      "per_run": {
+        "dither-1": 2,
+        "dither-2": 1,
+        "dither-3": 2,
+        "dither-4": 2,
+        "dither-5": 2,
+        "dither-6": 2,
+        "dither-7": 1
+      },
+      "inputs_max": 2,
+      "unseen_max": 1,
+      "unstable": {
+        "cases.onset_zh15_shanshan": {
+          "checks": [
+            "intent.modulation0.vibrato_ratio"
+          ],
+          "runs": 4
+        },
+        "corpus.music-blues-growl": {
+          "checks": [
+            "intent.modulation0.vibrato_ratio"
+          ],
+          "runs": 1
+        },
+        "corpus.sfx-breathing": {
+          "checks": [
+            "intent.modulation0.vibrato_ratio"
+          ],
+          "runs": 1
+        },
+        "corpus.yt-choir-o5KwuPUKLZ8": {
+          "checks": [
+            "intent.modulation0.vibrato_ratio"
+          ],
+          "runs": 1
+        },
+        "corpus.yt-solo-female-KrJUbgaP7U0": {
+          "checks": [
+            "intent.modulation0.vibrato_ratio"
+          ],
+          "runs": 3
+        },
+        "corpus.yt-solo-female-ZNhM0axoz5k": {
+          "checks": [
+            "intent.modulation0.vibrato_ratio"
+          ],
+          "runs": 2
+        }
+      }
+    }
+  },
+  "metrics": {
+    "notes.exit_code_mismatch": {
+      "op": "<=",
+      "limit": 0.0,
+      "scopes": 157,
+      "fails": {
+        "dither-1": 0,
+        "dither-2": 0,
+        "dither-3": 0,
+        "dither-4": 0,
+        "dither-5": 0,
+        "dither-6": 0,
+        "dither-7": 0
+      },
+      "worst": 0.0,
+      "worst_p95": 0.0,
+      "worst_p50": 0.0
+    },
+    "notes.cache_inconsistent": {
+      "op": "<=",
+      "limit": 0.0,
+      "scopes": 157,
+      "fails": {
+        "dither-1": 0,
+        "dither-2": 0,
+        "dither-3": 0,
+        "dither-4": 0,
+        "dither-5": 0,
+        "dither-6": 0,
+        "dither-7": 0
+      },
+      "worst": 0.0,
+      "worst_p95": 0.0,
+      "worst_p50": 0.0
+    },
+    "detection.flips": {
+      "op": "<=",
+      "limit": 2.0,
+      "scopes": 157,
+      "fails": {
+        "dither-1": 16,
+        "dither-2": 16,
+        "dither-3": 12,
+        "dither-4": 14,
+        "dither-5": 14,
+        "dither-6": 12,
+        "dither-7": 13
+      },
+      "worst": 18.0,
+      "worst_p95": 5.199999999999989,
+      "worst_p50": 0.0
+    },
+    "detection.coverage": {
+      "op": ">=",
+      "limit": 0.85,
+      "scopes": 157,
+      "fails": {
+        "dither-1": 14,
+        "dither-2": 12,
+        "dither-3": 13,
+        "dither-4": 13,
+        "dither-5": 12,
+        "dither-6": 14,
+        "dither-7": 11
+      },
+      "worst": 0.23723356009070287,
+      "worst_p95": 0.7514856231685978,
+      "worst_p50": 1.0
+    },
+    "context.presence_mismatch": {
+      "op": "<=",
+      "limit": 0.0,
+      "scopes": 157,
+      "fails": {
+        "dither-1": 0,
+        "dither-2": 0,
+        "dither-3": 0,
+        "dither-4": 0,
+        "dither-5": 0,
+        "dither-6": 0,
+        "dither-7": 0
+      },
+      "worst": 0.0,
+      "worst_p95": 0.0,
+      "worst_p50": 0.0
+    },
+    "context.tuning_cents": {
+      "op": "<=",
+      "limit": 2.0,
+      "scopes": 157,
+      "fails": {
+        "dither-1": 37,
+        "dither-2": 38,
+        "dither-3": 33,
+        "dither-4": 38,
+        "dither-5": 45,
+        "dither-6": 39,
+        "dither-7": 40
+      },
+      "worst": 98.0,
+      "worst_p95": 76.19999999999999,
+      "worst_p50": 1.0
+    },
+    "context.bpm_ratio_deviation": {
+      "op": "<=",
+      "limit": 0.005,
+      "scopes": 152,
+      "fails": {
+        "dither-1": 17,
+        "dither-2": 13,
+        "dither-3": 13,
+        "dither-4": 11,
+        "dither-5": 13,
+        "dither-6": 10,
+        "dither-7": 12
+      },
+      "worst": 0.9997007389304526,
+      "worst_p95": 0.28753111079746074,
+      "worst_p50": 0.000010961956740884737
+    },
+    "context.beat_ms_p95": {
+      "op": "<=",
+      "limit": 2.3,
+      "scopes": 152,
+      "fails": {
+        "dither-1": 36,
+        "dither-2": 32,
+        "dither-3": 31,
+        "dither-4": 27,
+        "dither-5": 32,
+        "dither-6": 27,
+        "dither-7": 29
+      },
+      "worst": 13751.45008117912,
+      "worst_p95": 2223.613249747052,
+      "worst_p50": 0.05398455768628185
+    },
+    "context.key_mismatch": {
+      "op": "<=",
+      "limit": 0.0,
+      "scopes": 157,
+      "fails": {
+        "dither-1": 30,
+        "dither-2": 36,
+        "dither-3": 34,
+        "dither-4": 32,
+        "dither-5": 34,
+        "dither-6": 37,
+        "dither-7": 38
+      },
+      "worst": 1.0,
+      "worst_p95": 1.0,
+      "worst_p50": 0.0
+    },
+    "render.exit_code_mismatch": {
+      "op": "<=",
+      "limit": 0.0,
+      "scopes": 1570,
+      "fails": {
+        "dither-1": 0,
+        "dither-2": 0,
+        "dither-3": 0,
+        "dither-4": 0,
+        "dither-5": 0,
+        "dither-6": 0,
+        "dither-7": 0
+      },
+      "worst": 0.0,
+      "worst_p95": 0.0,
+      "worst_p50": 0.0
+    },
+    "render.null_db": {
+      "op": "<=",
+      "limit": -60.0,
+      "scopes": 158,
+      "fails": {
+        "dither-1": 3,
+        "dither-2": 3,
+        "dither-3": 3,
+        "dither-4": 3,
+        "dither-5": 3,
+        "dither-6": 3,
+        "dither-7": 3
+      },
+      "worst": -47.17374876682715,
+      "worst_p95": -68.22666654233866,
+      "worst_p50": -80.23712390007765
+    },
+    "render.null_window_db": {
+      "op": "<=",
+      "limit": -40.0,
+      "scopes": 158,
+      "fails": {
+        "dither-1": 0,
+        "dither-2": 0,
+        "dither-3": 0,
+        "dither-4": 0,
+        "dither-5": 0,
+        "dither-6": 0,
+        "dither-7": 0
+      },
+      "worst": -47.103655035824346,
+      "worst_p95": -68.05517588254196,
+      "worst_p50": -80.01821999244342
+    },
+    "render.lsd_db_mean": {
+      "op": "<=",
+      "limit": 1.5,
+      "scopes": 946,
+      "fails": {
+        "dither-1": 18,
+        "dither-2": 7,
+        "dither-3": 8,
+        "dither-4": 15,
+        "dither-5": 12,
+        "dither-6": 9,
+        "dither-7": 7
+      },
+      "worst": 3.979723340297348,
+      "worst_p95": 0.9818880049122636,
+      "worst_p50": 0.06904455067144466
+    },
+    "render.lsd_db_p95": {
+      "op": "<=",
+      "limit": 4.0,
+      "scopes": 946,
+      "fails": {
+        "dither-1": 13,
+        "dither-2": 2,
+        "dither-3": 5,
+        "dither-4": 7,
+        "dither-5": 5,
+        "dither-6": 7,
+        "dither-7": 5
+      },
+      "worst": 6.131250199244408,
+      "worst_p95": 3.092239170348782,
+      "worst_p50": 0.2798082080438068
+    },
+    "render.f0_cents_p50": {
+      "op": "<=",
+      "limit": 0.5,
+      "scopes": 946,
+      "fails": {
+        "dither-1": 39,
+        "dither-2": 42,
+        "dither-3": 38,
+        "dither-4": 37,
+        "dither-5": 28,
+        "dither-6": 41,
+        "dither-7": 32
+      },
+      "worst": 12.698765998825365,
+      "worst_p95": 0.34937099299645524,
+      "worst_p50": 0.0017272449251777289
+    },
+    "render.f0_cents_p95": {
+      "op": "<=",
+      "limit": 3.0,
+      "scopes": 946,
+      "fails": {
+        "dither-1": 147,
+        "dither-2": 134,
+        "dither-3": 141,
+        "dither-4": 141,
+        "dither-5": 134,
+        "dither-6": 142,
+        "dither-7": 134
+      },
+      "worst": 1204.658298076379,
+      "worst_p95": 12.894155773566572,
+      "worst_p50": 0.05609469316277685
+    },
+    "render.f0_voicing_mismatch": {
+      "op": "<=",
+      "limit": 0.03,
+      "scopes": 946,
+      "fails": {
+        "dither-1": 53,
+        "dither-2": 37,
+        "dither-3": 38,
+        "dither-4": 44,
+        "dither-5": 37,
+        "dither-6": 45,
+        "dither-7": 37
+      },
+      "worst": 0.9333333333333333,
+      "worst_p95": 0.033827227439576675,
+      "worst_p50": 0.0
+    },
+    "render.loudness_lu": {
+      "op": "<=",
+      "limit": 0.1,
+      "scopes": 946,
+      "fails": {
+        "dither-1": 0,
+        "dither-2": 0,
+        "dither-3": 0,
+        "dither-4": 0,
+        "dither-5": 0,
+        "dither-6": 0,
+        "dither-7": 0
+      },
+      "worst": 0.0014791404580378753,
+      "worst_p95": 0.0,
+      "worst_p50": 0.0
+    },
+    "render.length_frames": {
+      "op": "<=",
+      "limit": 0.0,
+      "scopes": 946,
+      "fails": {
+        "dither-1": 0,
+        "dither-2": 0,
+        "dither-3": 0,
+        "dither-4": 0,
+        "dither-5": 0,
+        "dither-6": 0,
+        "dither-7": 0
+      },
+      "worst": 0.0,
+      "worst_p95": 0.0,
+      "worst_p50": 0.0
+    },
+    "identity.input_null_db": {
+      "op": "<=",
+      "limit": -60.0,
+      "scopes": 157,
+      "fails": {
+        "dither-1": 0,
+        "dither-2": 0,
+        "dither-3": 0,
+        "dither-4": 0,
+        "dither-5": 0,
+        "dither-6": 0,
+        "dither-7": 0
+      },
+      "worst": -160.91624521620474,
+      "worst_p95": -161.95245249909536,
+      "worst_p50": -174.5989743022835
+    },
+    "identity.input_null_window_db": {
+      "op": "<=",
+      "limit": -40.0,
+      "scopes": 157,
+      "fails": {
+        "dither-1": 0,
+        "dither-2": 0,
+        "dither-3": 0,
+        "dither-4": 0,
+        "dither-5": 0,
+        "dither-6": 0,
+        "dither-7": 0
+      },
+      "worst": -144.6937309051759,
+      "worst_p95": -150.45160613121968,
+      "worst_p50": -159.2136716993129
+    },
+    "identity.input_length_frames": {
+      "op": "<=",
+      "limit": 0.0,
+      "scopes": 157,
+      "fails": {
+        "dither-1": 0,
+        "dither-2": 0,
+        "dither-3": 0,
+        "dither-4": 0,
+        "dither-5": 0,
+        "dither-6": 0,
+        "dither-7": 0
+      },
+      "worst": 0.0,
+      "worst_p95": 0.0,
+      "worst_p50": 0.0
+    },
+    "intent.identity.median_error_cents": {
+      "op": "<=",
+      "limit": 2.0,
+      "scopes": 103,
+      "fails": {
+        "dither-1": 0,
+        "dither-2": 0,
+        "dither-3": 0,
+        "dither-4": 0,
+        "dither-5": 0,
+        "dither-6": 0,
+        "dither-7": 0
+      },
+      "worst": 0.5106180471402695,
+      "worst_p95": 0.22439241372971974,
+      "worst_p50": 0.003201255625299382
+    },
+    "intent.identity.notes_within_10ct": {
+      "op": ">=",
+      "limit": 0.9,
+      "scopes": 103,
+      "fails": {
+        "dither-1": 0,
+        "dither-2": 0,
+        "dither-3": 0,
+        "dither-4": 0,
+        "dither-5": 0,
+        "dither-6": 0,
+        "dither-7": 0
+      },
+      "worst": 0.75,
+      "worst_p95": 0.9803606557377049,
+      "worst_p50": 1.0
+    },
+    "intent.identity.truth_median_error_cents": {
+      "op": "<=",
+      "limit": 2.0,
+      "scopes": 20,
+      "fails": {
+        "dither-1": 0,
+        "dither-2": 0,
+        "dither-3": 0,
+        "dither-4": 0,
+        "dither-5": 0,
+        "dither-6": 0,
+        "dither-7": 0
+      },
+      "worst": 0.028418610825156065,
+      "worst_p95": 0.005004466873697328,
+      "worst_p50": 0.0010320076833068015
+    },
+    "intent.identity.truth_notes_within_10ct": {
+      "op": ">=",
+      "limit": 0.9,
+      "scopes": 20,
+      "fails": {
+        "dither-1": 0,
+        "dither-2": 0,
+        "dither-3": 0,
+        "dither-4": 0,
+        "dither-5": 0,
+        "dither-6": 0,
+        "dither-7": 0
+      },
+      "worst": 1.0,
+      "worst_p95": 1.0,
+      "worst_p50": 1.0
+    },
+    "intent.pitch_up3.median_error_cents": {
+      "op": "<=",
+      "limit": 3.0,
+      "scopes": 150,
+      "fails": {
+        "dither-1": 3,
+        "dither-2": 2,
+        "dither-3": 2,
+        "dither-4": 2,
+        "dither-5": 2,
+        "dither-6": 1,
+        "dither-7": 0
+      },
+      "worst": 303.8176721977452,
+      "worst_p95": 3.9810165372570507,
+      "worst_p50": 0.3990296562551521
+    },
+    "intent.pitch_up3.notes_within_10ct": {
+      "op": ">=",
+      "limit": 0.9,
+      "scopes": 150,
+      "fails": {
+        "dither-1": 2,
+        "dither-2": 1,
+        "dither-3": 0,
+        "dither-4": 1,
+        "dither-5": 0,
+        "dither-6": 0,
+        "dither-7": 0
+      },
+      "worst": 0.0,
+      "worst_p95": 0.5354545454545454,
+      "worst_p50": 0.9166666666666666
+    },
+    "intent.pitch_up3.truth_median_error_cents": {
+      "op": "<=",
+      "limit": 3.0,
+      "scopes": 20,
+      "fails": {
+        "dither-1": 0,
+        "dither-2": 0,
+        "dither-3": 0,
+        "dither-4": 0,
+        "dither-5": 0,
+        "dither-6": 0,
+        "dither-7": 0
+      },
+      "worst": 0.6491993993104188,
+      "worst_p95": 0.548206395090847,
+      "worst_p50": 0.05517937577315024
+    },
+    "intent.pitch_up3.truth_notes_within_10ct": {
+      "op": ">=",
+      "limit": 0.9,
+      "scopes": 20,
+      "fails": {
+        "dither-1": 0,
+        "dither-2": 0,
+        "dither-3": 0,
+        "dither-4": 0,
+        "dither-5": 0,
+        "dither-6": 0,
+        "dither-7": 0
+      },
+      "worst": 1.0,
+      "worst_p95": 1.0,
+      "worst_p50": 1.0
+    },
+    "intent.pitch_down5.median_error_cents": {
+      "op": "<=",
+      "limit": 3.0,
+      "scopes": 150,
+      "fails": {
+        "dither-1": 2,
+        "dither-2": 1,
+        "dither-3": 3,
+        "dither-4": 4,
+        "dither-5": 5,
+        "dither-6": 3,
+        "dither-7": 5
+      },
+      "worst": 500.0,
+      "worst_p95": 9.420467622216878,
+      "worst_p50": 0.5660912767029913
+    },
+    "intent.pitch_down5.notes_within_10ct": {
+      "op": ">=",
+      "limit": 0.9,
+      "scopes": 149,
+      "fails": {
+        "dither-1": 4,
+        "dither-2": 4,
+        "dither-3": 5,
+        "dither-4": 5,
+        "dither-5": 3,
+        "dither-6": 3,
+        "dither-7": 1
+      },
+      "worst": 0.0,
+      "worst_p95": 0.31794871794871793,
+      "worst_p50": 0.8
+    },
+    "intent.pitch_down5.truth_median_error_cents": {
+      "op": "<=",
+      "limit": 3.0,
+      "scopes": 20,
+      "fails": {
+        "dither-1": 0,
+        "dither-2": 0,
+        "dither-3": 0,
+        "dither-4": 0,
+        "dither-5": 0,
+        "dither-6": 0,
+        "dither-7": 0
+      },
+      "worst": 1.3109427023468925,
+      "worst_p95": 0.9771837880798105,
+      "worst_p50": 0.1607701164230093
+    },
+    "intent.pitch_down5.truth_notes_within_10ct": {
+      "op": ">=",
+      "limit": 0.9,
+      "scopes": 20,
+      "fails": {
+        "dither-1": 0,
+        "dither-2": 0,
+        "dither-3": 0,
+        "dither-4": 0,
+        "dither-5": 0,
+        "dither-6": 0,
+        "dither-7": 0
+      },
+      "worst": 0.75,
+      "worst_p95": 0.9875,
+      "worst_p50": 1.0
+    },
+    "intent.formant_up250.median_error_cents": {
+      "op": "<=",
+      "limit": 2.0,
+      "scopes": 150,
+      "fails": {
+        "dither-1": 0,
+        "dither-2": 0,
+        "dither-3": 0,
+        "dither-4": 0,
+        "dither-5": 0,
+        "dither-6": 0,
+        "dither-7": 0
+      },
+      "worst": 1.630498732425167,
+      "worst_p95": 1.0094673177872209,
+      "worst_p50": 0.04740904144045999
+    },
+    "intent.formant_up250.notes_within_10ct": {
+      "op": ">=",
+      "limit": 0.9,
+      "scopes": 150,
+      "fails": {
+        "dither-1": 0,
+        "dither-2": 0,
+        "dither-3": 0,
+        "dither-4": 0,
+        "dither-5": 0,
+        "dither-6": 0,
+        "dither-7": 0
+      },
+      "worst": 0.5,
+      "worst_p95": 0.838648860958366,
+      "worst_p50": 1.0
+    },
+    "intent.formant_up250.truth_median_error_cents": {
+      "op": "<=",
+      "limit": 2.0,
+      "scopes": 20,
+      "fails": {
+        "dither-1": 0,
+        "dither-2": 0,
+        "dither-3": 0,
+        "dither-4": 0,
+        "dither-5": 0,
+        "dither-6": 0,
+        "dither-7": 0
+      },
+      "worst": 0.1077503634637651,
+      "worst_p95": 0.016793472808444745,
+      "worst_p50": 0.002714556484534114
+    },
+    "intent.formant_up250.truth_notes_within_10ct": {
+      "op": ">=",
+      "limit": 0.9,
+      "scopes": 20,
+      "fails": {
+        "dither-1": 0,
+        "dither-2": 0,
+        "dither-3": 0,
+        "dither-4": 0,
+        "dither-5": 0,
+        "dither-6": 0,
+        "dither-7": 0
+      },
+      "worst": 1.0,
+      "worst_p95": 1.0,
+      "worst_p50": 1.0
+    },
+    "intent.modulation0.vibrato_ratio": {
+      "op": "<=",
+      "limit": 0.5,
+      "scopes": 126,
+      "fails": {
+        "dither-1": 2,
+        "dither-2": 1,
+        "dither-3": 2,
+        "dither-4": 2,
+        "dither-5": 2,
+        "dither-6": 2,
+        "dither-7": 1
+      },
+      "worst": 3.101918730900012,
+      "worst_p95": 0.9383760572287418,
+      "worst_p50": 0.12495594462350151
+    },
+    "intent.drift0.drift_ratio": {
+      "op": "<=",
+      "limit": 0.6,
+      "scopes": 24,
+      "fails": {
+        "dither-1": 0,
+        "dither-2": 0,
+        "dither-3": 0,
+        "dither-4": 0,
+        "dither-5": 0,
+        "dither-6": 0,
+        "dither-7": 0
+      },
+      "worst": 1.936061851057024,
+      "worst_p95": 1.3164900271951439,
+      "worst_p50": 0.4162788776374613
+    },
+    "intent.center100_snap.median_grid_deviation_cents": {
+      "op": "<=",
+      "limit": 10.0,
+      "scopes": 150,
+      "fails": {
+        "dither-1": 13,
+        "dither-2": 16,
+        "dither-3": 10,
+        "dither-4": 8,
+        "dither-5": 14,
+        "dither-6": 17,
+        "dither-7": 14
+      },
+      "worst": 32.89782511987505,
+      "worst_p95": 25.73690973724728,
+      "worst_p50": 7.675455729312489
+    },
+    "intent.quantize16.anchor_grid_distance": {
+      "op": "<=",
+      "limit": 0.15,
+      "scopes": 115,
+      "fails": {
+        "dither-1": 0,
+        "dither-2": 1,
+        "dither-3": 2,
+        "dither-4": 1,
+        "dither-5": 0,
+        "dither-6": 0,
+        "dither-7": 1
+      },
+      "worst": 0.2738490482383593,
+      "worst_p95": 0.08038256302106277,
+      "worst_p50": 0.015903449468006592
+    },
+    "intent.quantize16.grid_distance_ratio": {
+      "op": "<=",
+      "limit": 0.7,
+      "scopes": 99,
+      "fails": {
+        "dither-1": 0,
+        "dither-2": 0,
+        "dither-3": 0,
+        "dither-4": 1,
+        "dither-5": 0,
+        "dither-6": 2,
+        "dither-7": 2
+      },
+      "worst": 0.8332488567288612,
+      "worst_p95": 0.5567337590661264,
+      "worst_p50": 0.1004369091179207
+    },
+    "intent.leveling.median_error_cents": {
+      "op": "<=",
+      "limit": 2.0,
+      "scopes": 150,
+      "fails": {
+        "dither-1": 0,
+        "dither-2": 0,
+        "dither-3": 0,
+        "dither-4": 0,
+        "dither-5": 0,
+        "dither-6": 0,
+        "dither-7": 0
+      },
+      "worst": 1.0004623618442565e-7,
+      "worst_p95": 2.3233019419421893e-8,
+      "worst_p50": 1.7435013432987034e-9
+    },
+    "intent.leveling.notes_within_10ct": {
+      "op": ">=",
+      "limit": 0.9,
+      "scopes": 150,
+      "fails": {
+        "dither-1": 0,
+        "dither-2": 0,
+        "dither-3": 0,
+        "dither-4": 0,
+        "dither-5": 0,
+        "dither-6": 0,
+        "dither-7": 0
+      },
+      "worst": 1.0,
+      "worst_p95": 1.0,
+      "worst_p50": 1.0
+    },
+    "intent.leveling.truth_median_error_cents": {
+      "op": "<=",
+      "limit": 2.0,
+      "scopes": 20,
+      "fails": {
+        "dither-1": 0,
+        "dither-2": 0,
+        "dither-3": 0,
+        "dither-4": 0,
+        "dither-5": 0,
+        "dither-6": 0,
+        "dither-7": 0
+      },
+      "worst": 0.02857237194348272,
+      "worst_p95": 0.0049556763295186285,
+      "worst_p50": 0.0010079434377985308
+    },
+    "intent.leveling.truth_notes_within_10ct": {
+      "op": ">=",
+      "limit": 0.9,
+      "scopes": 20,
+      "fails": {
+        "dither-1": 0,
+        "dither-2": 0,
+        "dither-3": 0,
+        "dither-4": 0,
+        "dither-5": 0,
+        "dither-6": 0,
+        "dither-7": 0
+      },
+      "worst": 1.0,
+      "worst_p95": 1.0,
+      "worst_p50": 1.0
+    },
+    "intent.leveling.level_spread_ratio": {
+      "op": "<=",
+      "limit": 0.8,
+      "scopes": 104,
+      "fails": {
+        "dither-1": 0,
+        "dither-2": 0,
+        "dither-3": 0,
+        "dither-4": 0,
+        "dither-5": 0,
+        "dither-6": 0,
+        "dither-7": 0
+      },
+      "worst": 1.2842489384908178,
+      "worst_p95": 0.9174324253408853,
+      "worst_p50": 0.49258698159826164
+    },
+    "truth.note_f_drop": {
+      "op": "<=",
+      "limit": 0.1,
+      "scopes": 20,
+      "fails": {
+        "dither-1": 0,
+        "dither-2": 0,
+        "dither-3": 0,
+        "dither-4": 0,
+        "dither-5": 0,
+        "dither-6": 0,
+        "dither-7": 0
+      },
+      "worst": 0.0,
+      "worst_p95": 0.0,
+      "worst_p50": 0.0
+    }
+  }
+}

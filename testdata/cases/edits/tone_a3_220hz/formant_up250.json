@@ -1,0 +1,11 @@
+{
+ "schema_version": 1,
+ "notes": {
+  "0": {
+   "formant_cents": 250.0
+  },
+  "1": {
+   "formant_cents": 250.0
+  }
+ }
+}

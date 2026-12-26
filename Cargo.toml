@@ -1,0 +1,96 @@
+[workspace]
+members = [".", "testkit", "eval", "bindings/browser", "bindings/node"]
+
+[package]
+name = "intone"
+version = "0.1.0"
+edition = "2024"
+# The cache's file locks need Rust 1.89.
+rust-version = "1.89"
+description = "Melodic note detection and note-level re-rendering of vocal recordings"
+license = "MIT"
+# What programs use is the npm package; this crate's API changes as they need.
+publish = false
+
+[features]
+default = ["cli"]
+# The `intone` command line; `--no-default-features` drops `clap` and `symphonia`.
+cli = ["dep:clap", "decode"]
+# Loading files other than WAVE. A host that decodes its own audio needs none of it.
+decode = ["dep:symphonia"]
+
+[[bin]]
+name = "intone"
+path = "src/main.rs"
+required-features = ["cli"]
+
+[dependencies]
+bincode = "1"
+clap = { version = "4.6.9", features = ["derive"], optional = true }
+realfft = "3.5.1"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = { version = "1.0.154", features = ["preserve_order", "float_roundtrip"] }
+sha2 = "0.11.1"
+symphonia = { version = "0.6.1", optional = true, default-features = false, features = ["mp3", "aac", "isomp4", "flac", "ogg", "vorbis", "wav", "pcm", "aiff", "alac"] }
+thiserror = "2.0.21"
+
+# `util::par` asks macOS for its performance cores (`sysctlbyname`).
+[target.'cfg(target_os = "macos")'.dependencies]
+libc = "0.2.191"
+
+[dev-dependencies]
+# Shared test helpers.
+intone-testkit = { path = "testkit" }
+# Golden and ground-truth tests.
+intone-eval = { path = "eval" }
+
+# Unwinding: a panic exits with status 101, and `util::par` re-raises worker panics.
+[profile.release]
+opt-level = 3
+debug = 1
+codegen-units = 1
+lto = "fat"
+panic = "unwind"
+
+[profile.test]
+opt-level = 1
+
+[lints]
+workspace = true
+
+[workspace.lints.rust]
+# Every public item is documented, and nothing else is bare `pub`.
+missing_docs = "warn"
+unreachable_pub = "warn"
+
+[workspace.lints.clippy]
+# Every `unsafe` block / impl states the invariant it relies on in a `// SAFETY:` comment.
+undocumented_unsafe_blocks = "warn"
+# Lossless widenings are written `f64::from(x)`, so every remaining `as` narrows on purpose.
+cast_lossless = "warn"
+# A NaN check is written out (`x.is_nan() || x <= y`), not hidden in `!(x > y)`.
+neg_cmp_op_on_partial_ord = "warn"
+# Pedantic lints hold, except these:
+pedantic = { level = "warn", priority = -1 }
+# Numeric code converts between sample counts, grid points and float values on purpose.
+cast_possible_truncation = "allow"
+cast_possible_wrap = "allow"
+cast_precision_loss = "allow"
+cast_sign_loss = "allow"
+# `(a + b) * 0.5` and `f64::midpoint` can differ in the last bit, and results are pinned.
+manual_midpoint = "allow"
+# Exact float comparisons are intended where they appear.
+float_cmp = "allow"
+# Math names (`t0`/`t1`, `p01`/`p012`) are the clearest in numeric code.
+many_single_char_names = "allow"
+similar_names = "allow"
+# `use Enum::*` over a large enum's variants reads better than a list of them.
+enum_glob_use = "allow"
+# `assert!(v.is_empty())` reads better than `assert_eq!(v, [] as [T; 0])`.
+assert_is_empty = "allow"
+
+[profile.web]
+inherits = "release"
+debug = false
+strip = true
+panic = "abort"
