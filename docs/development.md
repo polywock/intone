@@ -34,6 +34,17 @@ Test it as the native command is tested with
 `NOTEBEND_CANDIDATE_BIN=$PWD/bindings/node/notebend.js cargo test --test cli --test golden` from the root.
 `tests/inputs.rs` is for the native build, as it holds the command to this library bit for bit.
 
+### Releasing it
+
+Set the version in `bindings/node/package.json` and the root `Cargo.toml`, commit, and push a tag of it once
+CI has passed on that commit:
+
+```
+git tag v0.2.0 && git push origin v0.2.0
+```
+
+`.github/workflows/publish.yml` builds it, runs its tests and publishes it to npm, as the tag's version.
+
 ## Repository layout
 
 * `src/` is the `notebend` crate: the library, and the command line in `src/cli` (the `cli` feature).

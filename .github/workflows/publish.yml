@@ -1,0 +1,33 @@
+name: Publish
+
+# A tag that's the version in bindings/node/package.json, as v0.2.0, puts that version on npm. There's no
+# token: npm trusts this file, by its name, in this repository (the package's settings there).
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  npm:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: bindings/node
+    steps:
+      - uses: actions/checkout@v4
+      - name: The tag is the package's version
+        run: test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-wasip1
+      # npm takes this from 11.5.1, which Node 24 has.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      # Builds it and runs its tests first, by prepublishOnly.
+      - name: Publish
+        run: npm publish
