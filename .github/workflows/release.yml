@@ -1,0 +1,62 @@
+name: Release
+
+# Publishes to npm the version a tag names, as v0.2.0, when it's pushed. npm takes it on GitHub's word that it comes from
+# this workflow in this repository (npm's trusted publishing), so there's no token, and the package says where it was
+# built. The workflow's file name is what npm was told to trust: renaming it stops releases.
+on:
+  push:
+    tags: ["v*"]
+  # A tag whose run failed for a reason that wasn't the code, npm being down say, is published again from here.
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: The tag to publish, such as v0.2.0
+        required: true
+
+permissions:
+  contents: read
+
+# One release of a version at a time.
+concurrency: release-${{ inputs.tag || github.ref_name }}
+
+env:
+  TAG: ${{ inputs.tag || github.ref_name }}
+
+jobs:
+  test:
+    name: Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ env.TAG }}
+      - name: The tag is the package's version
+        run: test "$TAG" = "v$(node -p "require('./bindings/node/package.json').version")"
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test --release --locked --workspace -- --include-ignored
+
+  publish:
+    name: Publish to npm
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # For npm to be told, by GitHub, that this is this workflow in this repository.
+      id-token: write
+    steps:
+      # A checkout of its own and no cache, so that nothing another run left is built or run here, where it can publish.
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ env.TAG }}
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-wasip1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      # Trusted publishing needs npm 11.5.1 or later.
+      - run: npm install -g npm@11
+      # Builds it and runs its tests first, by prepublishOnly.
+      - run: npm publish
+        working-directory: bindings/node

@@ -43,7 +43,7 @@ CI has passed on that commit:
 git tag v0.2.0 && git push origin v0.2.0
 ```
 
-`.github/workflows/publish.yml` builds it, runs its tests and publishes it to npm, as the tag's version.
+`.github/workflows/release.yml` tests it, builds it and publishes it to npm, as the tag's version.
 
 ## Repository layout
 
