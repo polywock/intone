@@ -806,7 +806,7 @@ fn breaths(notes: &[Note]) -> impl Iterator<Item = NoiseEvent> + '_ {
     const DUR_S: f64 = 0.3;
     notes.windows(2).filter_map(|pair| {
         let (from, to) = (pair[0].start_s + pair[0].dur_s, pair[1].start_s);
-        (to - from >= 0.4).then(|| NoiseEvent {
+        (to - from >= 0.4).then_some(NoiseEvent {
             kind: NoiseKind::Breath,
             start_s: (from + to - DUR_S) / 2.0,
             dur_s: DUR_S,

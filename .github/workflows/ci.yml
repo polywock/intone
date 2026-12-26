@@ -25,12 +25,14 @@ jobs:
         run: cargo fmt --all -- --check
       - name: Build
         run: cargo build --workspace --all-targets
-      - name: Clippy
-        run: cargo clippy --workspace --all-targets -- -D warnings
       # Tests compare within tolerances, so they agree across platforms.
       # Release, so the slow inputs (`--include-ignored`) fit.
       - name: Test
-        run: cargo test --release --workspace -- --include-ignored
+        run: cargo test --release --workspace --no-fail-fast -- --include-ignored
+      # Last, as a new Rust can bring a new lint, which says nothing of the tests.
+      - name: Clippy
+        if: ${{ !cancelled() }}
+        run: cargo clippy --workspace --all-targets --keep-going -- -D warnings
 
   # One file runs everywhere, so it's built once and tested on each.
   npm-build:

@@ -681,7 +681,7 @@ fn mean_cents(f0_cents: &[Option<f64>], lo: f64, hi: f64) -> Option<f64> {
         }
         t += TRACK_STEP_S;
     }
-    (cnt > 0).then(|| sum / cnt as f64)
+    (cnt > 0).then_some(sum / cnt as f64)
 }
 
 /// Truth notes from `f0_cents`. A same-pitch legato note continues the previous note; its
