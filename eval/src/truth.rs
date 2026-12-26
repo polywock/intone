@@ -117,7 +117,8 @@ pub(crate) fn score(truth: &GroundTruth, det: &Detection, onset_tol_ms: f64, pit
     }
     let inter = grid_t.iter().zip(&grid_d).filter(|(a, b)| **a && **b).count();
     let union = grid_t.iter().zip(&grid_d).filter(|(a, b)| **a || **b).count();
-    let sibilant_iou = (!truth.sibilants.is_empty()).then(|| if union > 0 { inter as f64 / union as f64 } else { 0.0 });
+    let sibilant_iou =
+        (!truth.sibilants.is_empty()).then_some(if union > 0 { inter as f64 / union as f64 } else { 0.0 });
 
     let ctx = &det.context;
     let tuning = (ctx.tuning_a440 - truth.tuning_cents).rem_euclid(100.0);
