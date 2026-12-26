@@ -1,9 +1,9 @@
 [workspace]
-members = [".", "testkit", "eval", "bindings/browser", "bindings/node"]
+members = [".", "testkit", "eval", "bindings/live", "bindings/node"]
 
 [package]
 name = "notebend"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 # The cache's file locks need Rust 1.89.
 rust-version = "1.89"

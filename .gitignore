@@ -40,6 +40,7 @@ corpus/reports/
 
 # The npm package's build, and copies of it packed to try
 /bindings/node/notebend.wasm
+/bindings/node/live.wasm
 /bindings/node/LICENSE
 /bindings/node/THIRD-PARTY-NOTICES
 *.tgz

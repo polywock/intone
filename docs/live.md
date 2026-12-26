@@ -1,7 +1,7 @@
 # Live tuning
 
 Use `notebend stream` for a raw audio pipe, `notebend::live::Processor` inside an audio callback, or
-[`bindings/browser`](../bindings/browser/README.md) in a web page. All three use the same engine.
+[`notebend/live`](../bindings/node/README.md#as-its-sung) in a web page. All three use the same engine.
 Feed it a single melodic part. A stereo pair shares one pitch estimate and the two channels
 stay aligned.
 
@@ -58,7 +58,7 @@ Rust callback avoids the extra pipe buffering.
 
 ## Embed the live processor
 
-The crate isn't published. This is how `bindings/browser` uses it.
+The crate isn't published. This is how `bindings/live` uses it.
 
 ```rust
 use notebend::live::{Processor, Settings};

@@ -20,12 +20,13 @@ cargo build --release --locked     # produces target/release/notebend
 JavaScript around it. `notebend.js` is the command: its options, help and errors are all this crate's.
 `index.js` is a library of `notes` and `beats` for programs that decode their own audio, over the
 functions in its `src/lib.rs`. `wasi.js` answers the system calls: it knows files, streams and the
-clock and nothing of Notebend.
+clock and nothing of Notebend. `live.js` is `notebend/live`, over `bindings/live`: the live tuner by itself, small
+enough for a web page and with no system calls to answer.
 
 ```
-rustup target add wasm32-wasip1
+rustup target add wasm32-wasip1 wasm32-unknown-unknown
 cd bindings/node
-npm run build                      # notebend.wasm, which isn't committed
+npm run build                      # notebend.wasm and live.wasm, which aren't committed
 npm test                           # paths, streams, exit codes and the library
 npm pack                           # the package, as someone would install it
 ```
@@ -48,7 +49,7 @@ git tag v0.2.0 && git push origin v0.2.0
 ## Repository layout
 
 * `src/` is the `notebend` crate: the library, and the command line in `src/cli` (the `cli` feature).
-* `bindings/` has a crate for each other place it runs: `node` and `browser`. Each only passes
+* `bindings/` has a crate for each other place it runs: `node`, and `live` for `notebend/live`. Each only passes
   samples, settings and files along. What Notebend hears or renders belongs in `src/`.
 * `tests/`, `testdata/`, `testkit/`, `eval/`, `corpus/` and `tools/` are for developing it.
 

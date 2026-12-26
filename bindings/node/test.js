@@ -9,6 +9,7 @@ import {after, test} from 'node:test';
 import {fileURLToPath} from 'node:url';
 // By its name, as whoever installs it has it.
 import {beats, notes} from 'notebend';
+import {Tuner} from 'notebend/live';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const audio = join(here, '..', '..', 'testdata', 'audio');
@@ -147,4 +148,65 @@ test('as a library, throws what it can’t do', () => {
 	assert.throws(() => take.render({pitch: 3}), /unknown field `pitch`/);
 	assert.throws(() => notes([new Float32Array(5), new Float32Array(6)], RATE), /different lengths/);
 	assert.throws(() => notes([], RATE), /One or two channels/);
+});
+
+const live = new WebAssembly.Module(readFileSync(fileURLToPath(import.meta.resolve('notebend/live.wasm'))));
+/** What it makes of a voice given a block at a time, as an AudioWorklet does, or in blocks of another length. */
+const tuned = (settings, voice, {block = 128, ...options} = {}) => {
+	const tuner = new Tuner(live, RATE, options);
+	tuner.set(settings);
+	const made = voice.map((side) => new Float32Array(side.length));
+	const part = (sides, at) => sides.map((side) => side.subarray(at, at + block));
+	for (let at = 0; at < voice[0].length; at += block) tuner.process(part(voice, at), part(made, at));
+	return {tuner, made};
+};
+
+test('live, tunes to a scale, moves the voice, and says what it hears', () => {
+	const voice = sing(6930, 6930);
+	const heard = (settings) => sung(notes(tuned(settings, [voice]).made, RATE))[0];
+	assert.equal(heard({retune: 0}), 6900);
+	assert.equal(heard({retune: 0, scale: [10]}), 7000);
+	assert.equal(heard({retune: 0, tuning: 40}), 6940);
+	assert.equal(heard({retune: 0, amount: 0}), 6930);
+	assert.equal(heard({retune: 0, pitch_cents: 300}), 7200);
+	const {tuner} = tuned({retune: 0}, [voice.subarray(0, 0.4 * RATE)]);
+	assert.ok(Math.abs(tuner.hz - 440 * 2 ** (30 / 1200)) < 1, `${tuner.hz}`);
+	assert.ok(Math.abs(tuner.cents + 30) < 3, `${tuner.cents}`);
+	assert.equal(tuned({}, [new Float32Array(4800)]).tuner.hz, null);
+});
+
+test('live, is as late as it says, in blocks of any length, over its input or beside it', () => {
+	const voice = sing(6900);
+	for (const formants of [false, true]) {
+		const {tuner, made} = tuned({amount: 0}, [voice], {formants});
+		assert.equal(tuner.latency, 576 + (formants ? 1024 : 0));
+		// With nothing to change, what comes out is what went in, that much later.
+		for (let at = 0; at + tuner.latency < voice.length; at++) assert.ok(Math.abs(made[0][at + tuner.latency] - voice[at]) < 1e-6);
+		for (const block of [100, 128 * 3 + 1, voice.length]) assert.deepEqual(tuned({amount: 0}, [voice], {formants, block}).made, made);
+	}
+	const over = voice.slice();
+	const tuner = new Tuner(live, RATE);
+	tuner.process([over]);
+	assert.deepEqual(over, tuned({}, [voice]).made[0]);
+	// No channels is silence, and what was on its way still comes.
+	const rest = [new Float32Array(576).fill(1), new Float32Array(576).fill(1)];
+	const flushed = new Tuner(live, RATE);
+	flushed.process([voice.slice(0.2 * RATE, 0.2 * RATE + 576)]);
+	flushed.process([], rest);
+	assert.ok(rest[0].some((sample) => Math.abs(sample) > 0.05) && rest.every((side) => side.every((sample) => Math.abs(sample) < 1)));
+	assert.deepEqual(rest[0], rest[1]);
+});
+
+test('live, refuses what it can’t do and keeps the settings it had', () => {
+	const tuner = new Tuner(live, RATE);
+	tuner.set({retune: 0});
+	assert.throws(() => tuner.set({retune: 5000}), /retune is 0 to 1000, and not 5000/);
+	assert.throws(() => tuner.set({pitch_cents: 700, size: 3}), /There's no size/);
+	assert.throws(() => tuner.set({amount: NaN}), RangeError);
+	for (const scale of [[], [12], ['A']]) assert.throws(() => tuner.set({scale}), /pitch classes/);
+	assert.throws(() => tuner.set({formant_cents: 100}), /formants: true/);
+	assert.throws(() => new Tuner(live, 4000), /and not 4000/);
+	const voice = [sing(6930)];
+	tuner.process(voice);
+	assert.deepEqual(voice, tuned({retune: 0}, [sing(6930)]).made);
 });

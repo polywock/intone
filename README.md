@@ -72,7 +72,8 @@ the rest of what it does.
 ## Tuning as it's sung
 
 `notebend stream` tunes raw audio as it arrives, 12 ms behind: see [docs/live.md](docs/live.md).
-[bindings/browser](bindings/browser/README.md) is the same tuner as the Global Speed browser extension uses it.
+In a web page it's `import {Tuner} from 'notebend/live'`, a file of 100 KB by itself:
+[how](bindings/node/README.md#as-its-sung).
 
 ## Limitations
 

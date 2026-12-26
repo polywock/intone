@@ -1,14 +1,19 @@
 {
   "name": "notebend",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Melodic note detection and note-level re-rendering of vocal recordings",
   "keywords": ["audio", "pitch", "vocals", "singing", "notes", "autotune", "beats", "wasm", "cli"],
   "license": "MIT",
   "repository": { "type": "git", "url": "git+https://github.com/polywock/notebend.git", "directory": "bindings/node" },
   "type": "module",
   "bin": { "notebend": "notebend.js" },
-  "exports": { "types": "./index.d.ts", "default": "./index.js" },
-  "files": ["index.js", "index.d.ts", "notebend.js", "wasi.js", "notebend.wasm", "LICENSE", "THIRD-PARTY-NOTICES"],
+  "exports": {
+    ".": { "types": "./index.d.ts", "default": "./index.js" },
+    "./live": { "types": "./live.d.ts", "default": "./live.js" },
+    "./live.wasm": "./live.wasm",
+    "./package.json": "./package.json"
+  },
+  "files": ["index.js", "index.d.ts", "live.js", "live.d.ts", "live.wasm", "notebend.js", "wasi.js", "notebend.wasm", "LICENSE", "THIRD-PARTY-NOTICES"],
   "engines": { "node": ">=20" },
   "scripts": {
     "build": "node build.js",

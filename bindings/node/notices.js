@@ -1,4 +1,4 @@
-// THIRD-PARTY-NOTICES, for what's compiled into notebend.wasm: each library's licence as its author wrote it, and where its
+// THIRD-PARTY-NOTICES, for what's compiled into notebend.wasm and live.wasm: each library's licence as its author wrote it, and where its
 // source is, which Symphonia's licence asks for.
 import {execFileSync} from 'node:child_process';
 import {readFileSync, readdirSync} from 'node:fs';
@@ -10,8 +10,8 @@ const FILES = {MIT: /^licen[sc]e-mit/i, Zlib: /^licen[sc]e-zlib/i, 'Apache-2.0':
 
 const cargo = (root, ...args) => execFileSync('cargo', args, {cwd: root, maxBuffer: 1e9, encoding: 'utf8'});
 
-/** The packages compiled into the file, but for this repository's own: what's run to build it, as a macro is, isn't in it. */
-function compiledIn(root) {
+/** The packages compiled into them, but for this repository's own: what's run to build it, as a macro is, isn't in it. */
+function compiledIn(root, made) {
 	const {packages, resolve} = JSON.parse(cargo(root, 'metadata', '--locked', '--format-version', '1', '--filter-platform', 'wasm32-wasip1'));
 	const byId = new Map(packages.map((it) => [it.id, it]));
 	const nodes = new Map(resolve.nodes.map((it) => [it.id, it]));
@@ -22,7 +22,7 @@ function compiledIn(root) {
 		found.add(id);
 		for (const {pkg, dep_kinds: kinds} of nodes.get(id).deps) if (kinds.some(({kind}) => kind === null)) visit(pkg);
 	};
-	visit(packages.find(({name}) => name === 'notebend-node').id);
+	for (const one of made) visit(packages.find(({name}) => name === one).id);
 	return [...found].map((id) => byId.get(id)).filter(({source}) => source).sort((a, b) => a.name.localeCompare(b.name));
 }
 
@@ -36,9 +36,10 @@ function licenceOf({name, license, manifest_path: manifest}) {
 	return {taken, text: file && readFileSync(join(folder, file), 'utf8').replace(/\r\n/g, '\n').trim()};
 }
 
-export function notices(root) {
+/** For everything the packages called `made` have compiled into them. */
+export function notices(root, made) {
 	const texts = new Map();
-	for (const it of compiledIn(root)) {
+	for (const it of compiledIn(root, made)) {
 		const {taken, text} = licenceOf(it);
 		const said = `${it.name} ${it.version}, ${taken}: https://crates.io/crates/${it.name}/${it.version}${it.repository ? `, ${it.repository}` : ''}`;
 		const key = text ?? `${taken}, as its package says. It comes with no text of its own${it.authors.length ? `, by ${it.authors.join(', ')}` : ''}.`;
@@ -51,7 +52,7 @@ export function notices(root) {
 	texts.set(`Copyright (c) 2005-2020 Rich Felker, et al.\nCopyright (c) wasi-libc contributors\n\n${terms}`, ['wasi-libc and the parts of musl in it, MIT: https://github.com/WebAssembly/wasi-libc']);
 	const line = '-'.repeat(80);
 	return [
-		'notebend.wasm has these libraries compiled into it, unchanged. Each is its authors\', under the licence below it, and\nits source is at the address beside it.',
+		'notebend.wasm and live.wasm have these libraries compiled into them, unchanged. Each is its authors\', under the licence below it, and\nits source is at the address beside it.',
 		...[...texts].map(([text, of]) => `${of.join('\n')}\n\n${text}`),
 	].join(`\n\n${line}\n\n`) + '\n';
 }

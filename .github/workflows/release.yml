@@ -50,7 +50,7 @@ jobs:
           ref: refs/tags/${{ env.TAG }}
       - uses: dtolnay/rust-toolchain@stable
         with:
-          targets: wasm32-wasip1
+          targets: wasm32-wasip1, wasm32-unknown-unknown
       - uses: actions/setup-node@v4
         with:
           node-version: 24
